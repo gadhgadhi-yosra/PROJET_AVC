@@ -1,0 +1,97 @@
+run,split,key,group,n,dice
+cnn,ID,lesion_size,1-10 mL,91,0.3999080522370243
+cnn,ID,lesion_size,10-50 mL,49,0.6461612555139907
+cnn,ID,lesion_size,< 1 mL,50,0.20289108792214294
+cnn,ID,lesion_size,> 50 mL,35,0.8110769017011276
+cnn,ID,stage,acute (< 7 d),12,0.2166954998858742
+cnn,ID,stage,chronic (> 180 d),88,0.48111085082625155
+cnn,ID,stage,subacute (7-180 d),67,0.4778185948153493
+cnn,ID,stage,unknown,58,0.5109281638867645
+cnn,OOD,lesion_size,1-10 mL,91,0.4389615943029543
+cnn,OOD,lesion_size,10-50 mL,66,0.7040894950383633
+cnn,OOD,lesion_size,< 1 mL,70,0.19910969467695933
+cnn,OOD,lesion_size,> 50 mL,60,0.8424996166525378
+cnn,OOD,stage,acute (< 7 d),26,0.16732680087066898
+cnn,OOD,stage,chronic (> 180 d),224,0.5628386073662394
+cnn,OOD,stage,subacute (7-180 d),8,0.6336902570898397
+cnn,OOD,stage,unknown,29,0.531282774180914
+test,ID,lesion_size,1-10 mL,91,0.4402743209510626
+test,ID,lesion_size,10-50 mL,49,0.5781429262416397
+test,ID,lesion_size,< 1 mL,50,0.25862016534362503
+test,ID,lesion_size,> 50 mL,35,0.7769659662969128
+test,ID,stage,acute (< 7 d),12,0.21856484360251294
+test,ID,stage,chronic (> 180 d),88,0.5026675087978045
+test,ID,stage,subacute (7-180 d),67,0.4579631283542294
+test,ID,stage,unknown,58,0.5340988824618952
+test,OOD,lesion_size,1-10 mL,91,0.46954763253642734
+test,OOD,lesion_size,10-50 mL,66,0.6888708784836229
+test,OOD,lesion_size,< 1 mL,70,0.2128503270343075
+test,OOD,lesion_size,> 50 mL,60,0.823119483207309
+test,OOD,stage,acute (< 7 d),26,0.22419557462470668
+test,OOD,stage,chronic (> 180 d),224,0.5649982125791613
+test,OOD,stage,subacute (7-180 d),8,0.5242813868329985
+test,OOD,stage,unknown,29,0.5482092680322609
+final-unet,ID,lesion_size,1-10 mL,91,0.533982907285719
+final-unet,ID,lesion_size,10-50 mL,49,0.7165102195978373
+final-unet,ID,lesion_size,< 1 mL,50,0.46086859531791363
+final-unet,ID,lesion_size,> 50 mL,35,0.8486751532003672
+final-unet,ID,stage,acute (< 7 d),12,0.4298940398030698
+final-unet,ID,stage,chronic (> 180 d),88,0.613284787113031
+final-unet,ID,stage,subacute (7-180 d),67,0.5668547097057179
+final-unet,ID,stage,unknown,58,0.6783008647816606
+final-unet,OOD,lesion_size,1-10 mL,91,0.574830030800949
+final-unet,OOD,lesion_size,10-50 mL,66,0.7706785190828128
+final-unet,OOD,lesion_size,< 1 mL,70,0.46716263661274593
+final-unet,OOD,lesion_size,> 50 mL,60,0.8669604902033486
+final-unet,OOD,stage,acute (< 7 d),26,0.31495171394736554
+final-unet,OOD,stage,chronic (> 180 d),224,0.6880953391998587
+final-unet,OOD,stage,subacute (7-180 d),8,0.7527483390329679
+final-unet,OOD,stage,unknown,29,0.6741117855786748
+final-resenc,ID,lesion_size,1-10 mL,91,0.5171205030688825
+final-resenc,ID,lesion_size,10-50 mL,49,0.7104085150733951
+final-resenc,ID,lesion_size,< 1 mL,50,0.43146662389965257
+final-resenc,ID,lesion_size,> 50 mL,35,0.8494935699417867
+final-resenc,ID,stage,acute (< 7 d),12,0.4276787274564884
+final-resenc,ID,stage,chronic (> 180 d),88,0.6107377922181683
+final-resenc,ID,stage,subacute (7-180 d),67,0.5493578394750952
+final-resenc,ID,stage,unknown,58,0.6463714391603756
+final-resenc,OOD,lesion_size,1-10 mL,91,0.574502092299528
+final-resenc,OOD,lesion_size,10-50 mL,66,0.7804391276051683
+final-resenc,OOD,lesion_size,< 1 mL,70,0.4658755280360427
+final-resenc,OOD,lesion_size,> 50 mL,60,0.8643222767070403
+final-resenc,OOD,stage,acute (< 7 d),26,0.31002282793403857
+final-resenc,OOD,stage,chronic (> 180 d),224,0.6884619449539567
+final-resenc,OOD,stage,subacute (7-180 d),8,0.772684920163594
+final-resenc,OOD,stage,unknown,29,0.6828188906504654
+opt-unet,ID,lesion_size,1-10 mL,91,0.5441712039989962
+opt-unet,ID,lesion_size,10-50 mL,49,0.7465071641719152
+opt-unet,ID,lesion_size,< 1 mL,50,0.4598692821619699
+opt-unet,ID,lesion_size,> 50 mL,35,0.8569483228463518
+opt-unet,ID,stage,acute (< 7 d),12,0.4339211164751124
+opt-unet,ID,stage,chronic (> 180 d),88,0.6245449419773726
+opt-unet,ID,stage,subacute (7-180 d),67,0.5857642592910383
+opt-unet,ID,stage,unknown,58,0.6839977991697176
+opt-unet,OOD,lesion_size,1-10 mL,91,0.6102915611309311
+opt-unet,OOD,lesion_size,10-50 mL,66,0.789875944025065
+opt-unet,OOD,lesion_size,< 1 mL,70,0.5090236202573871
+opt-unet,OOD,lesion_size,> 50 mL,60,0.878342600122266
+opt-unet,OOD,stage,acute (< 7 d),26,0.329834287363408
+opt-unet,OOD,stage,chronic (> 180 d),224,0.7183663821015467
+opt-unet,OOD,stage,subacute (7-180 d),8,0.8311403154862025
+opt-unet,OOD,stage,unknown,29,0.6848851795805986
+opt-resenc,ID,lesion_size,1-10 mL,91,0.5385751430304588
+opt-resenc,ID,lesion_size,10-50 mL,49,0.7406033815505139
+opt-resenc,ID,lesion_size,< 1 mL,50,0.4462583949306076
+opt-resenc,ID,lesion_size,> 50 mL,35,0.8640826582442624
+opt-resenc,ID,stage,acute (< 7 d),12,0.4475210401718655
+opt-resenc,ID,stage,chronic (> 180 d),88,0.636278124844669
+opt-resenc,ID,stage,subacute (7-180 d),67,0.5666919468500957
+opt-resenc,ID,stage,unknown,58,0.6642177343013248
+opt-resenc,OOD,lesion_size,1-10 mL,91,0.6035469589307576
+opt-resenc,OOD,lesion_size,10-50 mL,66,0.7935915044280075
+opt-resenc,OOD,lesion_size,< 1 mL,70,0.5055350956212408
+opt-resenc,OOD,lesion_size,> 50 mL,60,0.8796006737516985
+opt-resenc,OOD,stage,acute (< 7 d),26,0.32743895746293217
+opt-resenc,OOD,stage,chronic (> 180 d),224,0.7139990482332274
+opt-resenc,OOD,stage,subacute (7-180 d),8,0.8260051025407182
+opt-resenc,OOD,stage,unknown,29,0.7036575570665963

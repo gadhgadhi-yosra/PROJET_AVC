@@ -1,0 +1,14 @@
+{
+ "epochs": 1000,
+ "hours": 9.75,
+ "lr": 0.005,
+ "tta": 1,
+ "planner": "nnUNetPlannerResEncM",
+ "resume_from": "atlas3-nnunet-final-resenc",
+ "compile": false,
+ "keep_latest": true,
+ "restart": true,
+ "warmup": 5,
+ "oversample": 0.5,
+ "val_iters": 25
+}
