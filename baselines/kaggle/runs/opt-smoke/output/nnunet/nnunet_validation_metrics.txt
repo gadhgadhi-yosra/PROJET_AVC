@@ -1,0 +1,40 @@
+nnU-Net v2 baseline - nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres, fold 0
+==============================================================================
+epochs run: 156   mean epoch time: 3.0 min
+last pseudo Dice (val patches): 0.7452   best EMA pseudo Dice: 0.8061000108718872
+
+nnU-Net summary.json (ID val, foreground_mean): Dice 0.5445  IoU 0.4260
+
+Overall (cases with a non-empty reference mask; HD95 also excludes empty predictions)
+------------------------------------------------------------------------------
+ID   n=10   centres=2   Dice 0.544 ± 0.302 (median 0.565) | HD95 17.9 mm (median) | AVD 3.9 mL | lesion F1 0.674 | count diff 1.1
+OOD  n=10   centres=1   Dice 0.796 ± 0.185 (median 0.866) | HD95 3.6 mm (median) | AVD 4.5 mL | lesion F1 0.857 | count diff 0.8
+
+Generalisation gap  Dice(ID) - Dice(OOD) = -0.251  [95% bootstrap CI -0.454, -0.046]  Mann-Whitney p = 0.0312
+
+By lesion size
+------------------------------------------------------------------------------
+                   n   dice  hd95_mm  abs_vol_diff_ml  lesion_f1  lesion_count_diff
+split lesion_size                                                                  
+ID    < 1 mL       2  0.413   23.057            2.120      0.583               0.50
+      1-10 mL      7  0.544   20.933            2.560      0.724               1.00
+      > 50 mL      1  0.812    8.775           16.889      0.500               3.00
+OOD   < 1 mL       2  0.668   33.853            0.154      0.700               2.00
+      1-10 mL      2  0.653    6.204            1.738      1.000               0.50
+      10-50 mL     2  0.819    4.298            2.873      0.750               1.00
+      > 50 mL      4  0.920    3.432            8.958      0.917               0.25
+
+By stage (days post stroke)
+------------------------------------------------------------------------------
+                          n   dice  hd95_mm  abs_vol_diff_ml  lesion_f1  lesion_count_diff
+split stage                                                                               
+ID    chronic (> 180 d)  10  0.544   20.142            3.905      0.674                1.1
+OOD   chronic (> 180 d)  10  0.796   10.244            4.536      0.857                0.8
+
+By centre
+------------------------------------------------------------------------------
+             n   dice  hd95_mm  abs_vol_diff_ml  lesion_f1  lesion_count_diff
+split site                                                                   
+ID    R001   8  0.476   19.765            4.621      0.634              1.125
+      R002   2  0.818   21.653            1.042      0.833              1.000
+OOD   R003  10  0.796   10.244            4.536      0.857              0.800
