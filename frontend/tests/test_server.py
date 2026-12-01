@@ -42,7 +42,7 @@ class FrontendTest(unittest.TestCase):
     def test_technique_results_from_contract_file(self):
         import json, tempfile
         from server import technique_results, ROOT
-        splits = json.loads((ROOT / 'splits.json').read_text())
+        splits = json.loads((ROOT / 'splits.json').read_text(encoding='utf-8'))
         id_case, ood_case = splits['id_test'][0], splits['ood_test'][0]
         with tempfile.TemporaryDirectory(dir=ROOT / 'frontend' / 'tests') as folder:
             path = Path(folder) / 'results.csv'
@@ -62,7 +62,7 @@ class FrontendTest(unittest.TestCase):
         self.assertEqual(data['weeks'][-1]['weeks'], 'S13–S14')
         from server import ROOT
         import json
-        expected = json.loads((ROOT / 'integration/reports/verification.json').read_text())['pipeline_tests']['passed']
+        expected = json.loads((ROOT / 'integration/reports/verification.json').read_text(encoding='utf-8'))['pipeline_tests']['passed']
         self.assertEqual(data['tests'], expected)
 
     def test_pages_and_files(self):

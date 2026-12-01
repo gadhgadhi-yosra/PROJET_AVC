@@ -22,14 +22,14 @@ def run(t1, supplied_mask, uncertainty, atlas, brain, position):
         unc = aligned(uncertainty, image) if uncertainty else None
         regions = aligned(atlas, image) if atlas else None
         labels_path = os.environ.get('AVC_ATLAS_LABELS')
-        labels = json.loads(Path(labels_path).read_text()) if labels_path else None
+        labels = json.loads(Path(labels_path).read_text(encoding='utf-8')) if labels_path else None
         report = summarize(image, mask, unc, regions, labels)
         report['provenance'] = provenance
         report['ood'] = {'status':'Référence et masque cérébral prétraité requis', 'alert':None}
         reference = os.environ.get('AVC_REFERENCE_HISTOGRAMS')
         if brain and reference: report['ood'] = ood_distance(image, x, brain, reference)
         output = Path(tempfile.mkdtemp(prefix='avc-report-'))/'rapport.json'
-        output.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
+        output.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
         return plot_slices(image,x,mask,position), report, str(output)
     except (ValueError, OSError, KeyError) as error:
         raise gr.Error(str(error)) from error

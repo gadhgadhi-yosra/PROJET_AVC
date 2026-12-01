@@ -44,12 +44,12 @@ def main():
     cortical,subcortical=arrays
     combined=np.where(cortical>0,cortical,np.where(subcortical>0,subcortical+100,0)).astype(np.uint16)
     nib.save(nib.Nifti1Image(combined,template.affine),out/'atlas_labels.nii.gz')
-    (out/'labels.json').write_text(json.dumps(labels,ensure_ascii=False,indent=2))
+    (out/'labels.json').write_text(json.dumps(labels,ensure_ascii=False,indent=2),encoding='utf-8')
     provenance=dict(template='MNI152NLin6Asym',resolution_mm=2,atlas='Harvard–Oxford maxprob thr25',
         combination='Labels corticaux prioritaires ; labels sous-corticaux +100 dans les autres voxels',
         sources=records,reference='https://nilearn.github.io/stable/modules/generated/nilearn.datasets.fetch_atlas_harvard_oxford.html',
         registration_review_required=True)
-    (out/'provenance.json').write_text(json.dumps(provenance,indent=2))
+    (out/'provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8')
     print('Atlas prêt :',out)
 
 

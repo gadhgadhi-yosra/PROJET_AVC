@@ -37,6 +37,15 @@ Définir `AVC_C8_PYTHON=.venv-dl\Scripts\python.exe`, ou laisser la recherche au
 sans `AVC_C8_PYTHON`, le pont prend le premier interpréteur qui existe parmi
 `.venv-integration/bin/python`, `.venv-integration\Scripts\python.exe` et
 `.venv-dl\Scripts\python.exe`.
+Définir aussi `MPLCONFIGDIR=%TEMP%\avc-mpl` (le défaut `/tmp/avc-mpl` vise macOS/Linux).
+Lancement depuis la racine du dépôt (PowerShell), après `demo\setup_viewer.py` :
+
+```powershell
+$env:MPLCONFIGDIR = "$env:TEMP\avc-mpl"; $env:GRADIO_ANALYTICS_ENABLED = "False"
+$env:AVC_PREDICT_ADAPTER = "c8_bridge:predict"   # facultatif : modèle C8
+.venv-demo\Scripts\python.exe demo\app.py          # démo : http://127.0.0.1:7860
+.venv-demo\Scripts\python.exe frontend\server.py   # frontend : http://127.0.0.1:8000
+```
 
 Le rapport précise s’il s’agit d’un masque fourni ou d’une prédiction. Il donne le volume
 en mL (déterminant de l’affine / 1000), les régions si un atlas est disponible, et les

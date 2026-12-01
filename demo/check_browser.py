@@ -34,7 +34,7 @@ def main():
         report=dict(browser='Chrome headless / WebGL SwiftShader',gradio_report_ml=2.091,
                     niivue_loaded=True,render_3d_clicked=True,page_errors=errors,
                     scope='Phantom synthétique et masque fourni ; aucune inférence de modèle')
-        (output/'browser_report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+        (output/'browser_report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding='utf-8')
         browser.close()
         if errors:raise RuntimeError(errors)
         print(json.dumps(report,indent=2,ensure_ascii=False))
