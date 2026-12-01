@@ -154,7 +154,8 @@ S7 met en relation la distance au train du pli et l'erreur $1 - \mathrm{Dice}$ p
 Une validation leave-one-center-out produit des prédictions hors calibration.
 La régression et le seuil d'alerte sont ajustés uniquement sur les autres centres de validation.
 La différence de Dice par rapport au test ID est rapportée séparément.
-Sans les résultats C3 de C1, ni corrélation empirique ni performance d'alerte ne peuvent être annoncées.
+Ce protocole n'a pas été exécuté : aucune performance d'alerte n'est annoncée.
+Le chapitre RQ3 rapporte seulement des corrélations descriptives entre distance et Dice (section « Distance de domaine »), sans prédiction leave-one-center-out.
 
 S8 compare les associations du centre et du délai post-AVC par modèles linéaires emboîtés sur les mêmes cas complets.
 Le délai est transformé par $\log(1 + \textrm{jours})$.
@@ -165,14 +166,16 @@ Le protocole n'établit pas une relation causale.
 \section{Caractéristiques du réseau (C6 v2)}
 \label{sec:yosra-c6}
 
-La version C6 v2 mesure le décalage dans l'espace appris par le réseau plutôt que sur les
-intensités. Le modèle C8 (U-Net 3D, augmentation d'intensité, pli 0) est gelé et utilisé en
-mode évaluation, sans gradient et sans masque lésionnel. Pour chaque sujet, la sortie du
-bottleneck, la couche que lit le classifieur de centre de DANN, est moyennée dans l'espace :
-on obtient un vecteur de 320 valeurs par scan.
-L'entrée est le volume C1 complet, complété par des zéros jusqu'à un multiple de 16. Le réseau
+La version C6 v2 doit mesurer le décalage dans l'espace appris par le réseau plutôt que sur les
+intensités. Cette extraction est prévue mais pas encore réalisée : le dépôt contient le calcul des
+distances (\nolinkurl{analysis/network_features.py}), mais ni l'extracteur du modèle C8 ni les
+caractéristiques extraites. Le modèle C8 (U-Net 3D, augmentation d'intensité, pli 0) sera gelé et
+utilisé en mode évaluation, sans gradient et sans masque lésionnel. Pour chaque sujet, la sortie du
+bottleneck, la couche que lit le classifieur de centre de DANN, sera moyennée dans l'espace :
+on obtiendra un vecteur de 320 valeurs par scan.
+L'entrée sera le volume C1 complet, complété par des zéros jusqu'à un multiple de 16. Le réseau
 a été entraîné sur des patchs $96^3$ : sur le volume entier, les normalisations d'instance
-portent sur une autre étendue. La même règle est appliquée à tous les scans, ce qui garde la
+porteront sur une autre étendue. La même règle sera appliquée à tous les scans, ce qui gardera la
 comparaison entre centres cohérente.
 
 La comparaison d'empreinte baseline / augmentation / DANN demande les checkpoints baseline et
@@ -224,14 +227,15 @@ lésionnel de 27,058~mL (27\,058 voxels de 1~mm$^3$). Cette valeur concorde avec
 prédit lors de l'évaluation du modèle : 27,054~mL dans le fichier \texttt{resultats\_ood\_test.csv}
 de la run intensité, conservé hors du dépôt. Sur le sujet OOD R031\_sub-r031s006\_ses-1, envoyé
 sans masque à l'interface web, le modèle prédit 33,8~mL pour 27,7~mL annotés, soit un Dice de
-0,745, en environ 35~s sur processeur. Ces deux cas vérifient le branchement ; ils ne constituent
+0,745 calculé par la démonstration dans la grille d'origine de l'IRM (0,744 dans la grille de 1~mm
+lors de l'évaluation du modèle), en environ 35~s sur processeur. Ces deux cas vérifient le branchement ; ils ne constituent
 pas une évaluation. Le modèle ne produit pas de carte d'incertitude. Cinq tests couvrent les
 erreurs du pont (\texttt{tests/test\_c8\_bridge.py}).
 
 \section{Discussion et travaux à terminer}
 \label{sec:yosra-discussion}
 
-Les principales limites actuelles sont la quarantaine QC à relire collectivement, le faible nombre de centres pour calibrer un prédicteur d'échec, la dépendance des distances aux effectifs, les métadonnées manquantes et l'absence locale des checkpoints et des Dice correspondant à C1 v2.
+Les principales limites actuelles sont la quarantaine QC à relire collectivement, le faible nombre de centres pour calibrer un prédicteur d'échec, la dépendance des distances aux effectifs, les métadonnées manquantes et l'absence des Dice correspondant à C1 v2.
 Les résultats RQ3 du pli 0 et le checkpoint C8 sont désormais disponibles (chapitre RQ3,
 conclusion). Les analyses S7 et S8 sur C1 v2 attendent encore les Dice par sujet, y compris
 sur la validation, qui sert à calibrer le seuil d'alerte sans consulter le test. L'empreinte
@@ -347,9 +351,16 @@ Deux sujets SOOP portent l'avertissement de fichier de métadonnées vide : cet 
 Les effectifs d'exclusion utilisent tout l'inventaire ; les pourcentages de métadonnées utilisent seulement les sujets retenus de chaque centre.
 Pour R032, sans sujet retenu, les taux sont non définis plutôt que nuls.
 Les colonnes inconnues ne sont pas assimilées à des masques non vides.
+La figure~\ref{fig:yosra-qc} résume ces effectifs par centre.
 Le tableau détaillé, la figure, les motifs d'exclusion et les avertissements sont disponibles dans \nolinkurl{analysis/reports/qc_by_center/} (\nolinkurl{summary.json}, \nolinkurl{qc_by_center.csv}, \nolinkurl{exclusion_reasons.csv}, \nolinkurl{metadata_warnings.csv}).
-% La figure qc_by_center.png (55 centres sur trois panneaux) n'est pas insérée : à la largeur de la page, son texte
-% ferait environ 3 pt. Elle reste disponible dans analysis/reports/qc_by_center/.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{figures/qc_by_center.png}
+  \caption{Contrôle qualité par centre (55 centres) : sujets retenus, exclus et en erreur ; part des délais post-AVC absents ou invalides parmi les retenus ; masques vides parmi les retenus. N/A : centre sans sujet retenu (R032). Figure produite par \nolinkurl{analysis/qc_by_center_figure.py} à partir de \nolinkurl{qc_by_center.csv}.}
+  \label{fig:yosra-qc}
+\end{figure}
+
 \section{Vérification de l'intégration}
 \label{sec:yosra-verification}
 
