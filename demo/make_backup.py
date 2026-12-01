@@ -28,7 +28,7 @@ def main():
     out=Path('docs/pipeline/demo_secours_synthetique.gif')
     frames[0].save(out,save_all=True,append_images=frames[1:],duration=200,loop=0)
     import json
-    (root/'report.json').write_text(json.dumps(summarize(image,mask),indent=2))
+    (root/'report.json').write_text(json.dumps(summarize(image,mask),indent=2),encoding='utf-8')
     print(out)
 
 

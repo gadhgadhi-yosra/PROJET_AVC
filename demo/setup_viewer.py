@@ -7,7 +7,7 @@ from urllib.request import urlopen
 
 def main():
     root=Path(__file__).resolve().parent
-    manifest=json.loads((root/'vendor_manifest.json').read_text())
+    manifest=json.loads((root/'vendor_manifest.json').read_text(encoding='utf-8'))
     target=root/'vendor/niivue.es.js'
     if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest()==manifest['sha256']:
         print('NiiVue vérifié :',manifest['version']);return

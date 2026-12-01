@@ -62,7 +62,7 @@ def clean(value):
 
 def read_json(relative):
     path = ROOT / relative
-    return json.loads(path.read_text()) if path.exists() else None
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
 
 
 def read_csv(relative):
@@ -70,7 +70,7 @@ def read_csv(relative):
     if not path.exists():
         return []
     rows = []
-    with path.open(newline='') as handle:
+    with path.open(newline='', encoding='utf-8') as handle:
         for row in csv.DictReader(handle):
             parsed = {}
             for key, value in row.items():
@@ -174,10 +174,10 @@ def technique_results(relative=RESULTS_C1, splits_relative='splits.json'):
     path, splits_path = ROOT / relative, ROOT / splits_relative
     if not path.is_file() or not splits_path.is_file():
         return None
-    splits = json.loads(splits_path.read_text())
+    splits = json.loads(splits_path.read_text(encoding='utf-8'))
     role_of = {c: 'ID' for c in splits.get('id_test', [])}
     role_of.update({c: 'OOD' for c in splits.get('ood_test', [])})
-    with path.open(newline='') as handle:
+    with path.open(newline='', encoding='utf-8') as handle:
         reader = csv.DictReader(handle)
         missing = RESULT_COLUMNS - set(reader.fieldnames or [])
         if missing:
@@ -276,7 +276,7 @@ def weekly_plan(relative='docs/pipeline/SUIVI_SEMAINES.md'):
     if not path.exists():
         return []
     rows = []
-    for line in path.read_text().splitlines():
+    for line in path.read_text(encoding='utf-8').splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if len(cells) == 2 and cells[0].startswith('S') and cells[0][1:2].isdigit():
             rows.append(dict(weeks=cells[0], text=cells[1]))
