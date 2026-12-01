@@ -31,6 +31,13 @@ Vérifié le 17 novembre 2026 sur `sub-r031s006` (centre OOD R031) : Dice 0,745,
 pas une évaluation. Le modèle ne produit pas de carte d’incertitude.
 Variables facultatives : `AVC_C8_PYTHON`, `PROJET_AVC_MODELE`, `AVC_C8_TIMEOUT`.
 
+### Windows
+
+Définir `AVC_C8_PYTHON=.venv-dl\Scripts\python.exe`, ou laisser la recherche automatique :
+sans `AVC_C8_PYTHON`, le pont prend le premier interpréteur qui existe parmi
+`.venv-integration/bin/python`, `.venv-integration\Scripts\python.exe` et
+`.venv-dl\Scripts\python.exe`.
+
 Le rapport précise s’il s’agit d’un masque fourni ou d’une prédiction. Il donne le volume
 en mL (déterminant de l’affine / 1000), les régions si un atlas est disponible, et les
 moyennes d’incertitude si une carte est disponible. Un masque vide est accepté. Les
