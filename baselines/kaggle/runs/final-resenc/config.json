@@ -1,0 +1,8 @@
+{
+ "epochs": 1000,
+ "hours": 8.0,
+ "tta": 0,
+ "planner": "nnUNetPlannerResEncM",
+ "compile": false,
+ "keep_latest": true
+}

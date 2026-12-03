@@ -104,4 +104,10 @@ Each brain voxel is classified as lesion / not lesion from **11 hand-made featur
 
 ## Files
 
-`preprocessing/` (split + data fixes, arrays), `training/` (`train_cnn.py`, `train_ml.py`), `results/make_results.py` → `outputs/results.txt` and `outputs/fig1–3`, `nnunet_full/` (full nnU-Net, later), `common.py` (shared metrics), `run_all.sh` (everything in order).
+`preprocessing/` (split + data fixes, arrays), `training/` (`train_cnn.py`, `train_ml.py`), `results/make_results.py` → `outputs/results.txt` and `outputs/fig1–3`, `nnunet_full/` (full nnU-Net), `kaggle/` (3D nnU-Net trained on Kaggle, see below), `common.py` (shared metrics), `run_all.sh` (everything in order).
+
+## Update: 3D nnU-Net trained on Kaggle
+
+The full 3D nnU-Net was later trained on Kaggle GPUs (2 × T4), on the same split. Best model, plain 3D U-Net after
+an 8 h session plus a 9.75 h optimisation session: **Dice 0.618 ID / 0.683 OOD**, +0.15 over the 2.5D CNN above.
+Code, Kaggle kernels of both models (U-Net and ResEnc U-Net), metrics and charts: [`kaggle/`](kaggle/README.md).

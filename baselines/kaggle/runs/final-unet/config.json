@@ -1,0 +1,7 @@
+{
+ "epochs": 1000,
+ "hours": 8.0,
+ "tta": 0,
+ "compile": false,
+ "keep_latest": true
+}

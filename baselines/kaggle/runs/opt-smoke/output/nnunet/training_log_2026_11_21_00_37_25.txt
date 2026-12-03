@@ -1,0 +1,78 @@
+
+#######################################################################
+Please cite the following paper when using nnU-Net:
+Isensee, F., Jaeger, P. F., Kohl, S. A., Petersen, J., & Maier-Hein, K. H. (2021). nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation. Nature methods, 18(2), 203-211.
+#######################################################################
+ 
+2026-11-21 00:37:27.074940: do_dummy_2d_data_aug: False 
+2026-11-21 00:37:27.077826: Using splits from existing split file: /tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/splits_final.json 
+2026-11-21 00:37:27.078847: The split file contains 5 splits. 
+2026-11-21 00:37:27.079147: Desired fold for training: 0 
+2026-11-21 00:37:27.079443: This split has 903 training and 10 validation cases. 
+
+This is the configuration used by this training:
+Configuration name: 3d_fullres
+ {'data_identifier': 'nnUNetPlans_3d_fullres', 'preprocessor_name': 'DefaultPreprocessor', 'batch_size': 2, 'patch_size': [128, 128, 128], 'median_image_size_in_voxels': [148.0, 167.0, 137.0], 'spacing': [1.0, 1.0, 1.0], 'normalization_schemes': ['ZScoreNormalization'], 'use_mask_for_norm': [True], 'resampling_fn_data': 'resample_data_or_seg_to_shape', 'resampling_fn_seg': 'resample_data_or_seg_to_shape', 'resampling_fn_data_kwargs': {'is_seg': False, 'order': 3, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_seg_kwargs': {'is_seg': True, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'resampling_fn_probabilities': 'resample_data_or_seg_to_shape', 'resampling_fn_probabilities_kwargs': {'is_seg': False, 'order': 1, 'order_z': 0, 'force_separate_z': None}, 'architecture': {'network_class_name': 'dynamic_network_architectures.architectures.unet.PlainConvUNet', 'arch_kwargs': {'n_stages': 6, 'features_per_stage': [32, 64, 128, 256, 320, 320], 'conv_op': 'torch.nn.modules.conv.Conv3d', 'kernel_sizes': [[3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3], [3, 3, 3]], 'strides': [[1, 1, 1], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2]], 'n_conv_per_stage': [2, 2, 2, 2, 2, 2], 'n_conv_per_stage_decoder': [2, 2, 2, 2, 2], 'conv_bias': True, 'norm_op': 'torch.nn.modules.instancenorm.InstanceNorm3d', 'norm_op_kwargs': {'eps': 1e-05, 'affine': True}, 'dropout_op': None, 'dropout_op_kwargs': None, 'nonlin': 'torch.nn.LeakyReLU', 'nonlin_kwargs': {'inplace': True}}, '_kw_requires_import': ['conv_op', 'norm_op', 'dropout_op', 'nonlin']}, 'batch_dice': False} 
+ 
+These are the global plan.json settings:
+ {'dataset_name': 'Dataset601_ATLAS3', 'plans_name': 'nnUNetPlans_Kaggle', 'original_median_spacing_after_transp': [1.0, 1.0, 1.0], 'original_median_shape_after_transp': [149, 169, 138], 'image_reader_writer': 'NibabelIOWithReorient', 'transpose_forward': [0, 1, 2], 'transpose_backward': [0, 1, 2], 'experiment_planner_used': 'ExperimentPlanner', 'label_manager': 'LabelManager', 'foreground_intensity_properties_per_channel': {'0': {'max': 3207762.25, 'mean': 12334.734839722707, 'median': 294.1766662597656, 'min': 0.0, 'percentile_00_5': 11.000840187072754, 'percentile_99_5': 913148.75, 'std': 107555.77245211971}}} 
+ 
+2026-11-21 00:37:28.917354: Unable to plot network architecture: 
+2026-11-21 00:37:28.918410: No module named 'hiddenlayer' 
+2026-11-21 00:37:30.079757: NNK: start epoch 152, lr 0.005, restart True, warmup 5, oversample 0.5, val iters 10, tta True, budget 9.00 h 
+2026-11-21 00:37:30.084227:  
+2026-11-21 00:37:30.086740: Epoch 152 
+2026-11-21 00:37:30.087709: Current learning rate: 0.00083 
+2026-11-21 00:38:00.864604: train_loss -0.5709 
+2026-11-21 00:38:00.865322: val_loss -0.5759 
+2026-11-21 00:38:00.865740: Pseudo dice [np.float32(0.7753)] 
+2026-11-21 00:38:00.866063: Epoch time: 30.78 s 
+2026-11-21 00:38:02.465686:  
+2026-11-21 00:38:02.466075: Epoch 153 
+2026-11-21 00:38:02.466510: Current learning rate: 0.00116 
+2026-11-21 00:38:18.410911: train_loss -0.62 
+2026-11-21 00:38:18.411526: val_loss -0.4567 
+2026-11-21 00:38:18.411854: Pseudo dice [np.float32(0.7165)] 
+2026-11-21 00:38:18.412166: Epoch time: 15.95 s 
+2026-11-21 00:38:20.027108:  
+2026-11-21 00:38:20.027706: Epoch 154 
+2026-11-21 00:38:20.028046: Current learning rate: 0.00093 
+2026-11-21 00:38:36.458574: train_loss -0.49 
+2026-11-21 00:38:36.459191: val_loss -0.5287 
+2026-11-21 00:38:36.459628: Pseudo dice [np.float32(0.6867)] 
+2026-11-21 00:38:36.460141: Epoch time: 16.43 s 
+2026-11-21 00:38:37.921587: time budget: 23 s/epoch -> num_epochs 155 -> 156 
+2026-11-21 00:38:37.923073:  
+2026-11-21 00:38:37.923534: Epoch 155 
+2026-11-21 00:38:37.923846: Current learning rate: 0.00096 
+2026-11-21 00:38:55.370096: train_loss -0.5641 
+2026-11-21 00:38:55.370882: val_loss -0.5965 
+2026-11-21 00:38:55.371252: Pseudo dice [np.float32(0.7452)] 
+2026-11-21 00:38:55.371647: Epoch time: 17.45 s 
+2026-11-21 00:38:57.915303: Training done. 
+2026-11-21 00:38:57.954514: Using splits from existing split file: /tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/splits_final.json 
+2026-11-21 00:38:57.958750: The split file contains 5 splits. 
+2026-11-21 00:38:57.961688: Desired fold for training: 0 
+2026-11-21 00:38:57.962150: This split has 903 training and 10 validation cases. 
+2026-11-21 00:38:57.963179: predicting r001s001 
+2026-11-21 00:38:58.033476: r001s001, shape torch.Size([1, 150, 181, 134]), rank 0 
+2026-11-21 00:39:10.629473: predicting r001s013 
+2026-11-21 00:39:10.723273: r001s013, shape torch.Size([1, 143, 176, 143]), rank 0 
+2026-11-21 00:39:18.718411: predicting r001s021 
+2026-11-21 00:39:18.734078: r001s021, shape torch.Size([1, 155, 179, 129]), rank 0 
+2026-11-21 00:39:26.965583: predicting r001s025 
+2026-11-21 00:39:26.978997: r001s025, shape torch.Size([1, 142, 167, 132]), rank 0 
+2026-11-21 00:39:35.475552: predicting r001s027 
+2026-11-21 00:39:35.548681: r001s027, shape torch.Size([1, 150, 174, 134]), rank 0 
+2026-11-21 00:39:44.497990: predicting r001s032 
+2026-11-21 00:39:44.541678: r001s032, shape torch.Size([1, 154, 172, 138]), rank 0 
+2026-11-21 00:39:53.850043: predicting r001s039 
+2026-11-21 00:39:53.871335: r001s039, shape torch.Size([1, 153, 167, 143]), rank 0 
+2026-11-21 00:40:03.157952: predicting r001s040 
+2026-11-21 00:40:03.179697: r001s040, shape torch.Size([1, 153, 167, 143]), rank 0 
+2026-11-21 00:40:11.957198: predicting r002s001 
+2026-11-21 00:40:11.972672: r002s001, shape torch.Size([1, 143, 173, 138]), rank 0 
+2026-11-21 00:40:20.392885: predicting r002s005 
+2026-11-21 00:40:20.407220: r002s005, shape torch.Size([1, 142, 158, 150]), rank 0 
+2026-11-21 00:40:49.733499: Validation complete 
+2026-11-21 00:40:49.733858: Mean Validation Dice:  0.5444827798394529 
