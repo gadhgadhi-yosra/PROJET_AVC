@@ -1,0 +1,12 @@
+{
+  "source": "Entraînements nnU-Net v2 sur Kaggle (2 GPU T4), repris du rapport, chapitre 5, tableau tab:nnunet",
+  "split": "Découpage historique (225 patients ID, 287 OOD), distinct du split v2",
+  "models": [
+    {"model": "CNN 2.5D ResNet-34 (baseline)", "epochs": null, "dice_ID": 0.474, "dice_OOD": 0.526},
+    {"model": "U-Net 3D, 8 h", "epochs": 152, "dice_ID": 0.606, "dice_OOD": 0.655},
+    {"model": "ResEnc U-Net 3D, 8 h", "epochs": 94, "dice_ID": 0.592, "dice_OOD": 0.656},
+    {"model": "U-Net 3D, 8 h + optimisation", "epochs": 317, "dice_ID": 0.618, "dice_OOD": 0.683},
+    {"model": "ResEnc U-Net 3D, 8 h + optimisation", "epochs": 219, "dice_ID": 0.613, "dice_OOD": 0.681}
+  ],
+  "gain_3d_vs_2d": {"dice": 0.15, "ci_low": 0.13, "ci_high": 0.17, "share_patients_better": 0.86}
+}

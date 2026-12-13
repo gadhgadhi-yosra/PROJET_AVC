@@ -90,6 +90,28 @@ def respond(payload):
     return JSONResponse(clean(payload))
 
 
+def fingerprint_main():
+    """Reconnaissance du centre (random forest, exactitude équilibrée), comme dans le rapport (chapitre 4)."""
+    rows = read_csv('analysis/reports/site_fingerprint_s6.csv')
+    pick = lambda stage, n: next((r['balanced_accuracy'] for r in rows if r['stage'] == stage
+                                  and r['model'] == 'random forest' and f'{n} classes' in r['features']), None)
+    return pick('avant', 32), pick('après', 30)
+
+
+RQ3 = 'adaptation/outputs/rq3'
+
+
+def rq3_results():
+    """Résultats finaux RQ3 (pli 0, split v2) et adaptation continue, lus dans adaptation/outputs/rq3."""
+    table = read_csv(f'{RQ3}/tableau_rq3.csv')
+    resume = read_json(f'{RQ3}/adaptation_continue/resume.json') or {}
+    continual = [dict(strategy=k, dice_prequentiel=v.get('dice_prequentiel'), dice_id_depart=v.get('dice_id_depart'),
+                      dice_id_fin=v.get('dice_id_fin'), oubli_id=v.get('oubli_id'))
+                 for k, v in (resume.get('strategies') or {}).items()]
+    return dict(path=f'{RQ3}/tableau_rq3.csv', table=table, continual=continual,
+                lots=resume.get('lots'), promotions=resume.get('promotions'), centres=resume.get('centres', []))
+
+
 app = FastAPI(title='AVC · Domain shift', docs_url='/api/docs', redoc_url=None)
 
 
@@ -112,10 +134,11 @@ def overview():
                    checkpoints=verification.get('trained_checkpoints_present')),
         shift=dict(before=post.get('relative_distance_median_before'),
                    after=post.get('relative_distance_median_after'),
-                   fingerprint_before=scores.get('random forest_avant_32', {}).get('balanced_accuracy'),
-                   fingerprint_after=scores.get('random forest_apres_30', {}).get('balanced_accuracy'),
+                   fingerprint_before=fingerprint_main()[0],
+                   fingerprint_after=fingerprint_main()[1],
                    chance=fingerprint.get('chance')),
         best_model=best,
+        rq3=rq3_results(),
     ))
 
 
@@ -149,6 +172,7 @@ def shift():
         distances=read_csv('analysis/reports/center_distances_v1.csv'),
         sites=read_csv('analysis/reports/site_stats_before_after.csv'),
         fingerprint=read_json('analysis/reports/s6_uncertainty/summary.json'),
+        fingerprint_main=fingerprint_main(),
     ))
 
 
@@ -158,6 +182,8 @@ def models():
         baselines=read_csv('baselines/outputs/results.csv'),
         historical=read_csv('analysis/reports/s8_historical/model_summary.csv'),
         temporal=read_json('analysis/reports/s8_historical/summary.json'),
+        nnunet=read_json('integration/reports/nnunet_historique.json'),
+        rq3=rq3_results(),
     ))
 
 
@@ -209,9 +235,11 @@ def adaptation():
         verification=read_json('integration/reports/verification.json'),
         readiness=read_json('integration/reports/remaining_readiness.json'),
         held_out_sites=calibration.get('held_out_sites', []),
+        ood_centers=(read_json('splits.json') or {}).get('ood_centers'),
         training_sites=len(calibration.get('training_sites', [])),
         splits=calibration.get('splits'),
         results=technique_results(),
+        rq3=rq3_results(),
         expected=dict(path=RESULTS_C1, columns=['model', 'technique', 'fold', 'case_id', 'site', 'dice']),
     ))
 
@@ -260,13 +288,13 @@ def conclusions():
     return respond(dict(
         counts=qc.get('counts', {}), centers=qc.get('centers_retained'), exclusions=read_csv('analysis/reports/qc_by_center/exclusion_reasons.csv'),
         shift=dict(before=post.get('relative_distance_median_before'), after=post.get('relative_distance_median_after'),
-                   fp_before=scores.get('random forest_avant_32', {}).get('balanced_accuracy'),
-                   fp_after=scores.get('random forest_apres_30', {}).get('balanced_accuracy'), chance=fp.get('chance'),
+                   fp_before=fingerprint_main()[0], fp_after=fingerprint_main()[1], chance=fp.get('chance'),
                    eta_max_after=max((v for k, v in (post.get('eta_squared') or {}).items() if k.startswith('z_')), default=None)),
         best=best, temporal=temporal,
         tests=verification.get('total_passed'), checkpoints=verification.get('trained_checkpoints_present'),
         experiments=readiness.get('experiments', {}), team_review_pending=release.get('team_review_pending'),
         adaptation_results=technique_results(),
+        rq3=rq3_results(),
     ))
 
 
@@ -279,7 +307,9 @@ def weekly_plan(relative='docs/pipeline/SUIVI_SEMAINES.md'):
     for line in path.read_text(encoding='utf-8').splitlines():
         cells = [c.strip() for c in line.strip().strip('|').split('|')]
         if len(cells) == 2 and cells[0].startswith('S') and cells[0][1:2].isdigit():
-            rows.append(dict(weeks=cells[0], text=cells[1]))
+            # Affichage sans noms de membres (le fichier de suivi reste inchangé).
+            text = cells[1].replace(' de Fayfa', '').replace(' d’Anas', '')
+            rows.append(dict(weeks=cells[0], text=text))
     return rows
 
 
@@ -337,6 +367,64 @@ def save_upload(upload, folder, name):
     return target
 
 
+def compte_rendu_pdf(report, slices_png):
+    """Compte rendu d'analyse A4 (PDF) : date, coupes avec la lésion, volume, régions et avertissement."""
+    from datetime import datetime
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.image as mpimg
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(8.27, 11.69))
+    fig.patch.set_facecolor('white')
+    violet, gris = '#5b21b6', '#4b5563'
+    fig.text(.07, .95, 'Compte rendu d\u2019analyse', fontsize=22, weight='bold', color=violet)
+    fig.text(.07, .925, 'Projet AVC \u2014 segmentation des l\u00e9sions d\u2019AVC sur IRM T1', fontsize=11, color=gris)
+    fig.text(.93, .95, datetime.now().strftime('%d/%m/%Y %H:%M'), fontsize=10, color=gris, ha='right')
+    fig.add_artist(plt.Line2D([.07, .93], [.912, .912], color=violet, linewidth=1.5))
+    ax = fig.add_axes([.07, .56, .86, .33])
+    ax.imshow(mpimg.imread(io.BytesIO(slices_png), format='png'))
+    ax.axis('off')
+    fig.text(.5, .545, 'Coupes sagittale, coronale et axiale \u2014 l\u00e9sion en surimpression', fontsize=9,
+             color=gris, ha='center', style='italic')
+    fmt = lambda v, d=2: f'{v:.{d}f}'.replace('.', ',')
+    lignes = [
+        ('Volume de la l\u00e9sion', f"{fmt(report['lesion_volume_ml'])} mL"),
+        ('Nombre de voxels l\u00e9sionnels', f"{report['lesion_voxels']:,}".replace(',', '\u202f')),
+        ('Dimensions de l\u2019IRM', ' \u00d7 '.join(str(v) for v in report['shape']) + ' voxels'),
+        ('Taille d\u2019un voxel', ' \u00d7 '.join(fmt(v) for v in report['voxel_mm']) + ' mm'),
+        ('Origine du masque', 'Mod\u00e8le final (U-Net 3D, augmentation d\u2019intensit\u00e9)'
+         if report['provenance'].startswith('Pr\u00e9diction') else 'Masque fourni par l\u2019utilisateur'),
+    ]
+    u = report.get('uncertainty')
+    if u:
+        lignes.append(('Incertitude moyenne', fmt(u['mean_volume'], 4)))
+    y = .50
+    fig.text(.07, y, 'R\u00e9sultats', fontsize=14, weight='bold', color=violet)
+    for label, value in lignes:
+        y -= .032
+        fig.text(.09, y, label, fontsize=11, color=gris)
+        fig.text(.45, y, value, fontsize=11, weight='bold')
+    regions = sorted((r for r in (report.get('regions') or []) if r['label'] != 0),
+                     key=lambda r: -r['volume_ml'])[:6]
+    if regions:
+        y -= .05
+        fig.text(.07, y, 'R\u00e9gions c\u00e9r\u00e9brales touch\u00e9es', fontsize=14, weight='bold', color=violet)
+        for r in regions:
+            y -= .028
+            fig.text(.09, y, f"\u2022 {r['name']}", fontsize=10.5)
+            fig.text(.75, y, f"{fmt(r['volume_ml'])} mL", fontsize=10.5, ha='right')
+    fig.add_artist(matplotlib.patches.FancyBboxPatch((.07, .04), .86, .07, boxstyle='round,pad=0.01',
+                   transform=fig.transFigure, facecolor='#fef3c7', edgecolor='#d97706'))
+    fig.text(.5, .085, '\u26a0 Outil de recherche, non valid\u00e9 pour un usage clinique.', fontsize=11,
+             weight='bold', color='#92400e', ha='center')
+    fig.text(.5, .058, 'Ce compte rendu ne remplace ni un diagnostic m\u00e9dical ni l\u2019avis d\u2019un radiologue.',
+             fontsize=10, color='#92400e', ha='center')
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format='pdf')
+    plt.close(fig)
+    return buffer.getvalue()
+
+
 @app.post('/api/analyze')
 def analyze(t1: UploadFile = File(...), mask: UploadFile | None = File(None),
             uncertainty: UploadFile | None = File(None), position: float = 0.5):
@@ -369,6 +457,7 @@ def analyze(t1: UploadFile = File(...), mask: UploadFile | None = File(None),
         import matplotlib.pyplot as plt
         plt.close(figure)
         report['slices_png'] = base64.b64encode(buffer.getvalue()).decode()
+        report['report_pdf'] = base64.b64encode(compte_rendu_pdf(report, buffer.getvalue())).decode()
         return respond(report)
     except (ValueError, OSError, KeyError) as error:
         raise HTTPException(400, str(error)) from error

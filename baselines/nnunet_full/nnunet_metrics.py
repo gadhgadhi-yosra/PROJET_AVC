@@ -9,7 +9,7 @@ Per case: Dice, HD95 (mm), absolute volume difference (mL), lesion-wise F1, lesi
 Cases with an empty reference mask have no Dice/HD95 and are reported separately.
 
 Writes outputs/nnunet_validation_metrics_cases.csv and outputs/nnunet_validation_metrics.txt.
-Usage: nnunet/.venv/Scripts/python nnunet/nnunet_full/nnunet_metrics.py [TRAINER]
+Usage: nnunet/.venv/Scripts/python nnunet/nnunet_full/nnunet_metrics.py [TRAINER] [PLANS]
 """
 import json
 import re
@@ -26,7 +26,8 @@ from scipy.stats import mannwhitneyu
 HERE = Path(__file__).resolve().parents[1]  # nnunet/ root
 DATASET = "Dataset601_ATLAS3"
 TRAINER = sys.argv[1] if len(sys.argv) > 1 else "nnUNetTrainer_100epochs"
-MODEL = f"{TRAINER}__nnUNetPlans_4GB__3d_fullres"
+PLANS = sys.argv[2] if len(sys.argv) > 2 else "nnUNetPlans_4GB"
+MODEL = f"{TRAINER}__{PLANS}__3d_fullres"
 FOLD_DIR = HERE / "nnUNet_results" / DATASET / MODEL / "fold_0"
 PRED = {"ID": FOLD_DIR / "validation", "OOD": HERE / "predictions_ood" / f"{MODEL}_fold0"}
 GT = {"ID": HERE / "nnUNet_raw" / DATASET / "labelsTr", "OOD": HERE / "nnUNet_raw" / DATASET / "labelsTs"}

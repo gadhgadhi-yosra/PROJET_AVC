@@ -1,0 +1,1140 @@
+{
+ "overall": [
+  {
+   "run": "cnn",
+   "split": "ID",
+   "n": 225,
+   "dice": 0.4737,
+   "lo": 0.4331,
+   "hi": 0.5138,
+   "median": 0.5568,
+   "f1": 0.34,
+   "hd95_med": 21.4995,
+   "avd": 5.3541
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "n": 287,
+   "dice": 0.5258,
+   "lo": 0.4886,
+   "hi": 0.5617,
+   "median": 0.6681,
+   "f1": 0.3296,
+   "hd95_med": 11.747,
+   "avd": 6.2757
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "n": 225,
+   "dice": 0.4823,
+   "lo": 0.4422,
+   "hi": 0.5217,
+   "median": 0.5433,
+   "f1": 0.4607,
+   "hd95_med": 14.7978,
+   "avd": 7.6949
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "n": 287,
+   "dice": 0.5313,
+   "lo": 0.4945,
+   "hi": 0.5666,
+   "median": 0.6702,
+   "f1": 0.4689,
+   "hd95_med": 9.8361,
+   "avd": 6.4119
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "n": 225,
+   "dice": 0.6064,
+   "lo": 0.5696,
+   "hi": 0.6408,
+   "median": 0.7014,
+   "f1": 0.6001,
+   "hd95_med": 9.4995,
+   "avd": 5.333
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "n": 287,
+   "dice": 0.6547,
+   "lo": 0.6239,
+   "hi": 0.6847,
+   "median": 0.7729,
+   "f1": 0.6046,
+   "hd95_med": 5.3769,
+   "avd": 6.016
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "n": 225,
+   "dice": 0.5919,
+   "lo": 0.5531,
+   "hi": 0.6276,
+   "median": 0.6895,
+   "f1": 0.5524,
+   "hd95_med": 10.0558,
+   "avd": 5.1589
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "n": 287,
+   "dice": 0.656,
+   "lo": 0.6248,
+   "hi": 0.6854,
+   "median": 0.7597,
+   "f1": 0.5932,
+   "hd95_med": 5.1962,
+   "avd": 5.1914
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "n": 225,
+   "dice": 0.6182,
+   "lo": 0.5802,
+   "hi": 0.6532,
+   "median": 0.7236,
+   "f1": 0.6468,
+   "hd95_med": 9.0,
+   "avd": 4.9227
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "n": 287,
+   "dice": 0.6829,
+   "lo": 0.6536,
+   "hi": 0.7118,
+   "median": 0.7895,
+   "f1": 0.7019,
+   "hd95_med": 4.6217,
+   "avd": 4.9343
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "n": 225,
+   "dice": 0.6127,
+   "lo": 0.5743,
+   "hi": 0.6498,
+   "median": 0.7332,
+   "f1": 0.607,
+   "hd95_med": 10.4403,
+   "avd": 4.5749
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "n": 287,
+   "dice": 0.6811,
+   "lo": 0.6513,
+   "hi": 0.7102,
+   "median": 0.7858,
+   "f1": 0.6549,
+   "hd95_med": 5.0,
+   "avd": 4.7425
+  }
+ ],
+ "unet: 8h -> opt": {
+  "ID": {
+   "n": 225,
+   "a": 0.6064378020053467,
+   "b": 0.6181559378491258,
+   "diff": 0.0117181358437792,
+   "lo": 0.0012985281979082286,
+   "hi": 0.021498134652515374,
+   "p": 3.2517913973062265e-06,
+   "b_better": 0.6488888888888888,
+   "f1_a": 0.6001091240643891,
+   "f1_b": 0.6467749251474743
+  },
+  "OOD": {
+   "n": 287,
+   "a": 0.6546805889806451,
+   "b": 0.6829287588638399,
+   "diff": 0.028248169883194875,
+   "lo": 0.020348791857216015,
+   "hi": 0.03681408752193303,
+   "p": 1.1666974819690775e-19,
+   "b_better": 0.7491289198606271,
+   "f1_a": 0.6045996008273115,
+   "f1_b": 0.7019172872281252
+  },
+  "all": {
+   "n": 512,
+   "a": 0.6334801454856409,
+   "b": 0.6544641402538582,
+   "diff": 0.020983994768217287,
+   "lo": 0.01428160008271245,
+   "hi": 0.027356479154317964,
+   "p": 1.1306809842295226e-22,
+   "b_better": 0.705078125,
+   "f1_a": 0.6026262467811053,
+   "f1_b": 0.6776848038919017
+  }
+ },
+ "resenc: 8h -> opt": {
+  "ID": {
+   "n": 225,
+   "a": 0.5918826184924882,
+   "b": 0.6126920733192289,
+   "diff": 0.02080945482674074,
+   "lo": 0.007584543826499435,
+   "hi": 0.03481584071721256,
+   "p": 7.538308465064631e-08,
+   "b_better": 0.6311111111111111,
+   "f1_a": 0.5523657323484128,
+   "f1_b": 0.6069673132091338
+  },
+  "OOD": {
+   "n": 287,
+   "a": 0.6559557365370855,
+   "b": 0.6810568281307883,
+   "diff": 0.025101091593702624,
+   "lo": 0.016906062579580466,
+   "hi": 0.03354109632162262,
+   "p": 2.566280294954748e-17,
+   "b_better": 0.7282229965156795,
+   "f1_a": 0.5932329534714622,
+   "f1_b": 0.6548909739573809
+  },
+  "all": {
+   "n": 512,
+   "a": 0.6277986045838932,
+   "b": 0.6510137229889896,
+   "diff": 0.023215118405096324,
+   "lo": 0.015459465681621164,
+   "hi": 0.03085735508496313,
+   "p": 7.296359736559581e-23,
+   "b_better": 0.685546875,
+   "f1_a": 0.5752737254388722,
+   "f1_b": 0.6338307714801239
+  }
+ },
+ "opt: unet -> resenc": {
+  "ID": {
+   "n": 225,
+   "a": 0.6181559378491258,
+   "b": 0.6126920733192289,
+   "diff": -0.005463864529896973,
+   "lo": -0.018044912178876365,
+   "hi": 0.005860187132680317,
+   "p": 0.4171316178316302,
+   "b_better": 0.49333333333333335,
+   "f1_a": 0.6467749251474743,
+   "f1_b": 0.6069673132091338
+  },
+  "OOD": {
+   "n": 287,
+   "a": 0.6829287588638399,
+   "b": 0.6810568281307883,
+   "diff": -0.0018719307330517917,
+   "lo": -0.0111640073608436,
+   "hi": 0.00657927884397742,
+   "p": 0.6622355262166826,
+   "b_better": 0.49825783972125437,
+   "f1_a": 0.7019172872281252,
+   "f1_b": 0.6548909739573809
+  },
+  "all": {
+   "n": 512,
+   "a": 0.6544641402538582,
+   "b": 0.6510137229889896,
+   "diff": -0.003450417264868522,
+   "lo": -0.01112830963347596,
+   "hi": 0.0036093401401208853,
+   "p": 0.3979803732626582,
+   "b_better": 0.49609375,
+   "f1_a": 0.6776848038919017,
+   "f1_b": 0.6338307714801239
+  }
+ },
+ "cnn -> opt-unet": {
+  "ID": {
+   "n": 225,
+   "a": 0.4737145787973394,
+   "b": 0.6181559378491258,
+   "diff": 0.14444135905178643,
+   "lo": 0.11829019421837535,
+   "hi": 0.17173728722416087,
+   "p": 6.76245141780215e-26,
+   "b_better": 0.8222222222222222,
+   "f1_a": 0.339956087352365,
+   "f1_b": 0.6467749251474743
+  },
+  "OOD": {
+   "n": 287,
+   "a": 0.5257946598628579,
+   "b": 0.6829287588638399,
+   "diff": 0.157134099000982,
+   "lo": 0.1325621381540437,
+   "hi": 0.18373561814761552,
+   "p": 4.507065688599111e-39,
+   "b_better": 0.89198606271777,
+   "f1_a": 0.32964282791316923,
+   "f1_b": 0.7019172872281252
+  },
+  "all": {
+   "n": 512,
+   "a": 0.5029079054883625,
+   "b": 0.6544641402538581,
+   "diff": 0.15155623476549568,
+   "lo": 0.13333516251537483,
+   "hi": 0.16943872922719053,
+   "p": 4.508262771963299e-63,
+   "b_better": 0.861328125,
+   "f1_a": 0.3341750220026595,
+   "f1_b": 0.6776848038919017
+  }
+ },
+ "breakdown": [
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.3999
+  },
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 49,
+   "dice": 0.6462
+  },
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 50,
+   "dice": 0.2029
+  },
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 35,
+   "dice": 0.8111
+  },
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 12,
+   "dice": 0.2167
+  },
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 88,
+   "dice": 0.4811
+  },
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 67,
+   "dice": 0.4778
+  },
+  {
+   "run": "cnn",
+   "split": "ID",
+   "key": "stage",
+   "group": "unknown",
+   "n": 58,
+   "dice": 0.5109
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.439
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 66,
+   "dice": 0.7041
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 70,
+   "dice": 0.1991
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 60,
+   "dice": 0.8425
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 26,
+   "dice": 0.1673
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 224,
+   "dice": 0.5628
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 8,
+   "dice": 0.6337
+  },
+  {
+   "run": "cnn",
+   "split": "OOD",
+   "key": "stage",
+   "group": "unknown",
+   "n": 29,
+   "dice": 0.5313
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.4403
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 49,
+   "dice": 0.5781
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 50,
+   "dice": 0.2586
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 35,
+   "dice": 0.777
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 12,
+   "dice": 0.2186
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 88,
+   "dice": 0.5027
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 67,
+   "dice": 0.458
+  },
+  {
+   "run": "test",
+   "split": "ID",
+   "key": "stage",
+   "group": "unknown",
+   "n": 58,
+   "dice": 0.5341
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.4695
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 66,
+   "dice": 0.6889
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 70,
+   "dice": 0.2129
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 60,
+   "dice": 0.8231
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 26,
+   "dice": 0.2242
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 224,
+   "dice": 0.565
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 8,
+   "dice": 0.5243
+  },
+  {
+   "run": "test",
+   "split": "OOD",
+   "key": "stage",
+   "group": "unknown",
+   "n": 29,
+   "dice": 0.5482
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.534
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 49,
+   "dice": 0.7165
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 50,
+   "dice": 0.4609
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 35,
+   "dice": 0.8487
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 12,
+   "dice": 0.4299
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 88,
+   "dice": 0.6133
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 67,
+   "dice": 0.5669
+  },
+  {
+   "run": "final-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "unknown",
+   "n": 58,
+   "dice": 0.6783
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.5748
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 66,
+   "dice": 0.7707
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 70,
+   "dice": 0.4672
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 60,
+   "dice": 0.867
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 26,
+   "dice": 0.315
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 224,
+   "dice": 0.6881
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 8,
+   "dice": 0.7527
+  },
+  {
+   "run": "final-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "unknown",
+   "n": 29,
+   "dice": 0.6741
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.5171
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 49,
+   "dice": 0.7104
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 50,
+   "dice": 0.4315
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 35,
+   "dice": 0.8495
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 12,
+   "dice": 0.4277
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 88,
+   "dice": 0.6107
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 67,
+   "dice": 0.5494
+  },
+  {
+   "run": "final-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "unknown",
+   "n": 58,
+   "dice": 0.6464
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.5745
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 66,
+   "dice": 0.7804
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 70,
+   "dice": 0.4659
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 60,
+   "dice": 0.8643
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 26,
+   "dice": 0.31
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 224,
+   "dice": 0.6885
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 8,
+   "dice": 0.7727
+  },
+  {
+   "run": "final-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "unknown",
+   "n": 29,
+   "dice": 0.6828
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.5442
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 49,
+   "dice": 0.7465
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 50,
+   "dice": 0.4599
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 35,
+   "dice": 0.8569
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 12,
+   "dice": 0.4339
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 88,
+   "dice": 0.6245
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 67,
+   "dice": 0.5858
+  },
+  {
+   "run": "opt-unet",
+   "split": "ID",
+   "key": "stage",
+   "group": "unknown",
+   "n": 58,
+   "dice": 0.684
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.6103
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 66,
+   "dice": 0.7899
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 70,
+   "dice": 0.509
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 60,
+   "dice": 0.8783
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 26,
+   "dice": 0.3298
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 224,
+   "dice": 0.7184
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 8,
+   "dice": 0.8311
+  },
+  {
+   "run": "opt-unet",
+   "split": "OOD",
+   "key": "stage",
+   "group": "unknown",
+   "n": 29,
+   "dice": 0.6849
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.5386
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 49,
+   "dice": 0.7406
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 50,
+   "dice": 0.4463
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 35,
+   "dice": 0.8641
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 12,
+   "dice": 0.4475
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 88,
+   "dice": 0.6363
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 67,
+   "dice": 0.5667
+  },
+  {
+   "run": "opt-resenc",
+   "split": "ID",
+   "key": "stage",
+   "group": "unknown",
+   "n": 58,
+   "dice": 0.6642
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "1-10 mL",
+   "n": 91,
+   "dice": 0.6035
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "10-50 mL",
+   "n": 66,
+   "dice": 0.7936
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "< 1 mL",
+   "n": 70,
+   "dice": 0.5055
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "lesion_size",
+   "group": "> 50 mL",
+   "n": 60,
+   "dice": 0.8796
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "acute (< 7 d)",
+   "n": 26,
+   "dice": 0.3274
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "chronic (> 180 d)",
+   "n": 224,
+   "dice": 0.714
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "subacute (7-180 d)",
+   "n": 8,
+   "dice": 0.826
+  },
+  {
+   "run": "opt-resenc",
+   "split": "OOD",
+   "key": "stage",
+   "group": "unknown",
+   "n": 29,
+   "dice": 0.7037
+  }
+ ],
+ "run:final-unet": {
+  "minutes": 496.5,
+  "epochs": 152,
+  "train_end_min": 481.6,
+  "val_end_min": 486.8,
+  "ood_minutes": 10.2,
+  "epoch_s": 183.894
+ },
+ "run:final-resenc": {
+  "minutes": 501.7,
+  "epochs": 94,
+  "train_end_min": 486.2,
+  "val_end_min": 492.8,
+  "ood_minutes": 11.4,
+  "epoch_s": 301.38800000000003
+ },
+ "run:opt-unet": {
+  "minutes": 632.0,
+  "epochs": 317,
+  "train_end_min": 589.4,
+  "val_end_min": 620.3,
+  "ood_minutes": 38.6,
+  "epoch_s": 209.36800000000002
+ },
+ "run:opt-resenc": {
+  "minutes": 637.8,
+  "epochs": 219,
+  "train_end_min": 584.3,
+  "val_end_min": 624.0,
+  "ood_minutes": 49.6,
+  "epoch_s": 273.736
+ },
+ "curve:opt-unet": {
+  "start": 152,
+  "end": 316,
+  "new_epochs": 165,
+  "gap_last10": 0.046029999999999995,
+  "pd_last10_old": 0.81286,
+  "pd_last10": 0.8316100000000001,
+  "train_last10_old": -0.58329,
+  "train_last10": -0.6382000000000001,
+  "val_last10_old": -0.5665000000000001,
+  "val_last10": -0.5921699999999999,
+  "lr_max_new": 0.00486,
+  "epoch_s_new": 209.1210909090909,
+  "pd_quartiles_new": [
+   0.8099300000000001,
+   0.8073,
+   0.7859
+  ]
+ },
+ "curve:opt-resenc": {
+  "start": 94,
+  "end": 218,
+  "new_epochs": 125,
+  "gap_last10": 0.05926999999999999,
+  "pd_last10_old": 0.80336,
+  "pd_last10": 0.82549,
+  "train_last10_old": -0.59233,
+  "train_last10": -0.6542699999999999,
+  "val_last10_old": -0.55833,
+  "val_last10": -0.595,
+  "lr_max_new": 0.00482,
+  "epoch_s_new": 275.01351999999997,
+  "pd_quartiles_new": [
+   0.78925,
+   0.8183999999999999,
+   0.81928
+  ]
+ }
+}

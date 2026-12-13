@@ -1,0 +1,16 @@
+{
+ "epochs": 155,
+ "hours": 9.0,
+ "lr": 0.005,
+ "iters": 20,
+ "tta": 1,
+ "ood_limit": 10,
+ "val_limit": 10,
+ "resume_from": "atlas3-nnunet-final-unet",
+ "compile": false,
+ "keep_latest": true,
+ "restart": true,
+ "warmup": 5,
+ "oversample": 0.5,
+ "val_iters": 10
+}
