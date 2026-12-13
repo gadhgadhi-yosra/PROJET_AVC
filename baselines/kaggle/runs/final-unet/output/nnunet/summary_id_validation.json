@@ -1,0 +1,3642 @@
+{
+    "foreground_mean": {
+        "Dice": 0.6037544488991283,
+        "FN": 5276.358407079646,
+        "FP": 6199.203539823009,
+        "IoU": 0.4828428171311359,
+        "TN": 12531400.238938052,
+        "TP": 22796.03982300885,
+        "n_pred": 28995.243362831858,
+        "n_ref": 28072.398230088496
+    },
+    "mean": {
+        "1": {
+            "Dice": 0.6037544488991283,
+            "FN": 5276.358407079646,
+            "FP": 6199.203539823009,
+            "IoU": 0.4828428171311359,
+            "TN": 12531400.238938052,
+            "TP": 22796.03982300885,
+            "n_pred": 28995.243362831858,
+            "n_ref": 28072.398230088496
+        }
+    },
+    "metric_per_case": [
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8197596476108397,
+                    "FN": 20570,
+                    "FP": 9546,
+                    "IoU": 0.6945700898561895,
+                    "TN": 6571067,
+                    "TP": 68486,
+                    "n_pred": 78032,
+                    "n_ref": 89056
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.4844047032317116,
+                    "FN": 448,
+                    "FP": 14198,
+                    "IoU": 0.3196134906624547,
+                    "TN": 7270066,
+                    "TP": 6880,
+                    "n_pred": 21078,
+                    "n_ref": 7328
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s013.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s013.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5670133729569093,
+                    "FN": 833,
+                    "FP": 624,
+                    "IoU": 0.3956864371630029,
+                    "TN": 6304829,
+                    "TP": 954,
+                    "n_pred": 1578,
+                    "n_ref": 1787
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s021.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s021.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8808600634473035,
+                    "FN": 456,
+                    "FP": 220,
+                    "IoU": 0.7870866141732283,
+                    "TN": 5603650,
+                    "TP": 2499,
+                    "n_pred": 2719,
+                    "n_ref": 2955
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s025.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s025.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.49196850393700786,
+                    "FN": 185,
+                    "FP": 1428,
+                    "IoU": 0.3262322472848789,
+                    "TN": 7512606,
+                    "TP": 781,
+                    "n_pred": 2209,
+                    "n_ref": 966
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s027.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s027.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.20176480570167996,
+                    "FN": 4248,
+                    "FP": 5160,
+                    "IoU": 0.11220156648107955,
+                    "TN": 7190619,
+                    "TP": 1189,
+                    "n_pred": 6349,
+                    "n_ref": 5437
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s032.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s032.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.26853572031751394,
+                    "FN": 115,
+                    "FP": 4216,
+                    "IoU": 0.15509168942645338,
+                    "TN": 14150650,
+                    "TP": 795,
+                    "n_pred": 5011,
+                    "n_ref": 910
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s039.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s039.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.003755597284414271,
+                    "FN": 1899,
+                    "FP": 4998,
+                    "IoU": 0.0018813314037626628,
+                    "TN": 14148866,
+                    "TP": 13,
+                    "n_pred": 5011,
+                    "n_ref": 1912
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r001s040.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r001s040.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7823144265430736,
+                    "FN": 2011,
+                    "FP": 948,
+                    "IoU": 0.6424601256645722,
+                    "TN": 8127852,
+                    "TP": 5317,
+                    "n_pred": 6265,
+                    "n_ref": 7328
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r002s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r002s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7652035959809624,
+                    "FN": 156,
+                    "FP": 1620,
+                    "IoU": 0.6197002141327623,
+                    "TN": 8818274,
+                    "TP": 2894,
+                    "n_pred": 4514,
+                    "n_ref": 3050
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r002s005.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r002s005.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7927133769025339,
+                    "FN": 6320,
+                    "FP": 3227,
+                    "IoU": 0.6566074383137904,
+                    "TN": 10538598,
+                    "TP": 18255,
+                    "n_pred": 21482,
+                    "n_ref": 24575
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r002s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r002s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8114025904100984,
+                    "FN": 1513,
+                    "FP": 17402,
+                    "IoU": 0.6826555264747333,
+                    "TN": 7943468,
+                    "TP": 40689,
+                    "n_pred": 58091,
+                    "n_ref": 42202
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r004s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r004s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9311571874440888,
+                    "FN": 1754,
+                    "FP": 5172,
+                    "IoU": 0.8711825317114905,
+                    "TN": 7690234,
+                    "TP": 46840,
+                    "n_pred": 52012,
+                    "n_ref": 48594
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r004s022.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r004s022.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7590230819709549,
+                    "FN": 1972,
+                    "FP": 14920,
+                    "IoU": 0.6116335210943786,
+                    "TN": 7559705,
+                    "TP": 26603,
+                    "n_pred": 41523,
+                    "n_ref": 28575
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r004s023.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r004s023.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.902002964439839,
+                    "FN": 10199,
+                    "FP": 4743,
+                    "IoU": 0.8214985425526832,
+                    "TN": 5274692,
+                    "TP": 68766,
+                    "n_pred": 73509,
+                    "n_ref": 78965
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r004s027.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r004s027.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9342975760010713,
+                    "FN": 5349,
+                    "FP": 4463,
+                    "IoU": 0.8766964914044435,
+                    "TN": 7100344,
+                    "TP": 69764,
+                    "n_pred": 74227,
+                    "n_ref": 75113
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r004s032.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r004s032.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9216844105303984,
+                    "FN": 9597,
+                    "FP": 8374,
+                    "IoU": 0.8547445845457484,
+                    "TN": 7338680,
+                    "TP": 105749,
+                    "n_pred": 114123,
+                    "n_ref": 115346
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r004s035.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r004s035.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9055844986747098,
+                    "FN": 2358,
+                    "FP": 741,
+                    "IoU": 0.8274594955737431,
+                    "TN": 6874023,
+                    "TP": 14862,
+                    "n_pred": 15603,
+                    "n_ref": 17220
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r004s037.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r004s037.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5274996910147077,
+                    "FN": 3337,
+                    "FP": 486,
+                    "IoU": 0.35823401040792346,
+                    "TN": 12186811,
+                    "TP": 2134,
+                    "n_pred": 2620,
+                    "n_ref": 5471
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r008s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r008s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8677098150782361,
+                    "FN": 24,
+                    "FP": 69,
+                    "IoU": 0.7663316582914573,
+                    "TN": 12320370,
+                    "TP": 305,
+                    "n_pred": 374,
+                    "n_ref": 329
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6246246246246246,
+                    "FN": 383,
+                    "FP": 117,
+                    "IoU": 0.45414847161572053,
+                    "TN": 12319852,
+                    "TP": 416,
+                    "n_pred": 533,
+                    "n_ref": 799
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s005.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s005.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7558139534883721,
+                    "FN": 1,
+                    "FP": 923,
+                    "IoU": 0.6074766355140186,
+                    "TN": 12318414,
+                    "TP": 1430,
+                    "n_pred": 2353,
+                    "n_ref": 1431
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s010.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s010.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5454761339349323,
+                    "FN": 1266,
+                    "FP": 2562,
+                    "IoU": 0.3750204081632653,
+                    "TN": 12314643,
+                    "TP": 2297,
+                    "n_pred": 4859,
+                    "n_ref": 3563
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s011.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s011.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.2874617737003058,
+                    "FN": 199,
+                    "FP": 34,
+                    "IoU": 0.16785714285714284,
+                    "TN": 12320488,
+                    "TP": 47,
+                    "n_pred": 81,
+                    "n_ref": 246
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 420,
+                    "FP": 467,
+                    "IoU": 0.0,
+                    "TN": 12319881,
+                    "TP": 0,
+                    "n_pred": 467,
+                    "n_ref": 420
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s013.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s013.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.07432747628673612,
+                    "FN": 440,
+                    "FP": 5513,
+                    "IoU": 0.038598191214470286,
+                    "TN": 12314576,
+                    "TP": 239,
+                    "n_pred": 5752,
+                    "n_ref": 679
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s014.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s014.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 136,
+                    "FP": 28,
+                    "IoU": 0.0,
+                    "TN": 12320604,
+                    "TP": 0,
+                    "n_pred": 28,
+                    "n_ref": 136
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s015.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s015.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5750325357893683,
+                    "FN": 767,
+                    "FP": 3478,
+                    "IoU": 0.40354081776029227,
+                    "TN": 12313651,
+                    "TP": 2872,
+                    "n_pred": 6350,
+                    "n_ref": 3639
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s021.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s021.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.04595404595404595,
+                    "FN": 1027,
+                    "FP": 1838,
+                    "IoU": 0.023517382413087935,
+                    "TN": 12317834,
+                    "TP": 69,
+                    "n_pred": 1907,
+                    "n_ref": 1096
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s030.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s030.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.254608632866265,
+                    "FN": 1201,
+                    "FP": 31834,
+                    "IoU": 0.14587480931819943,
+                    "TN": 12282091,
+                    "TP": 5642,
+                    "n_pred": 37476,
+                    "n_ref": 6843
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s037.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s037.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6041473228102755,
+                    "FN": 4755,
+                    "FP": 2919,
+                    "IoU": 0.4328159645232816,
+                    "TN": 12307238,
+                    "TP": 5856,
+                    "n_pred": 8775,
+                    "n_ref": 10611
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s040.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s040.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.44673295454545453,
+                    "FN": 1523,
+                    "FP": 35,
+                    "IoU": 0.28760859625057156,
+                    "TN": 12318581,
+                    "TP": 629,
+                    "n_pred": 664,
+                    "n_ref": 2152
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s051.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s051.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5909980430528375,
+                    "FN": 29,
+                    "FP": 180,
+                    "IoU": 0.41944444444444445,
+                    "TN": 12320408,
+                    "TP": 151,
+                    "n_pred": 331,
+                    "n_ref": 180
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s062.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s062.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.31125986134353334,
+                    "FN": 1866,
+                    "FP": 1015,
+                    "IoU": 0.18431483578708946,
+                    "TN": 12317236,
+                    "TP": 651,
+                    "n_pred": 1666,
+                    "n_ref": 2517
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s071.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s071.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.30192644483362524,
+                    "FN": 1078,
+                    "FP": 915,
+                    "IoU": 0.1778052805280528,
+                    "TN": 12318344,
+                    "TP": 431,
+                    "n_pred": 1346,
+                    "n_ref": 1509
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s078.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s078.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.40614886731391586,
+                    "FN": 725,
+                    "FP": 9,
+                    "IoU": 0.2548223350253807,
+                    "TN": 12319783,
+                    "TP": 251,
+                    "n_pred": 260,
+                    "n_ref": 976
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s087.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s087.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.148047229791099,
+                    "FN": 1249,
+                    "FP": 627,
+                    "IoU": 0.07994114762138303,
+                    "TN": 12318729,
+                    "TP": 163,
+                    "n_pred": 790,
+                    "n_ref": 1412
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s090.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s090.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.42700729927007297,
+                    "FN": 1,
+                    "FP": 313,
+                    "IoU": 0.271461716937355,
+                    "TN": 12320337,
+                    "TP": 117,
+                    "n_pred": 430,
+                    "n_ref": 118
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s095.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s095.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.10358565737051793,
+                    "FN": 141,
+                    "FP": 84,
+                    "IoU": 0.0546218487394958,
+                    "TN": 12320530,
+                    "TP": 13,
+                    "n_pred": 97,
+                    "n_ref": 154
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s100.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s100.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7397684353909975,
+                    "FN": 1005,
+                    "FP": 3198,
+                    "IoU": 0.5870099243391962,
+                    "TN": 12310591,
+                    "TP": 5974,
+                    "n_pred": 9172,
+                    "n_ref": 6979
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s105.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s105.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8556692866617831,
+                    "FN": 3483,
+                    "FP": 11097,
+                    "IoU": 0.7477465008045122,
+                    "TN": 12262969,
+                    "TP": 43219,
+                    "n_pred": 54316,
+                    "n_ref": 46702
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s108.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s108.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5535032504385512,
+                    "FN": 334,
+                    "FP": 3993,
+                    "IoU": 0.3826508774432872,
+                    "TN": 12313759,
+                    "TP": 2682,
+                    "n_pred": 6675,
+                    "n_ref": 3016
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r009s115.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r009s115.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6919945725915875,
+                    "FN": 74,
+                    "FP": 607,
+                    "IoU": 0.529045643153527,
+                    "TN": 11532890,
+                    "TP": 765,
+                    "n_pred": 1372,
+                    "n_ref": 839
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r010s008.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r010s008.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.3308270676691729,
+                    "FN": 991,
+                    "FP": 77,
+                    "IoU": 0.1981981981981982,
+                    "TN": 11533004,
+                    "TP": 264,
+                    "n_pred": 341,
+                    "n_ref": 1255
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r010s009.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r010s009.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.794,
+                    "FN": 166,
+                    "FP": 40,
+                    "IoU": 0.6583747927031509,
+                    "TN": 11533733,
+                    "TP": 397,
+                    "n_pred": 437,
+                    "n_ref": 563
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r010s011.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r010s011.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7521270561542824,
+                    "FN": 0,
+                    "FP": 437,
+                    "IoU": 0.6027272727272728,
+                    "TN": 11533236,
+                    "TP": 663,
+                    "n_pred": 1100,
+                    "n_ref": 663
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r010s026.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r010s026.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7160493827160493,
+                    "FN": 1,
+                    "FP": 91,
+                    "IoU": 0.5576923076923077,
+                    "TN": 11534128,
+                    "TP": 116,
+                    "n_pred": 207,
+                    "n_ref": 117
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r010s029.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r010s029.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6434859154929577,
+                    "FN": 661,
+                    "FP": 149,
+                    "IoU": 0.4743672939649578,
+                    "TN": 12319227,
+                    "TP": 731,
+                    "n_pred": 880,
+                    "n_ref": 1392
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r011s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r011s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6582336706531738,
+                    "FN": 1319,
+                    "FP": 167,
+                    "IoU": 0.49057250599931435,
+                    "TN": 12317851,
+                    "TP": 1431,
+                    "n_pred": 1598,
+                    "n_ref": 2750
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r011s008.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r011s008.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8094063476401907,
+                    "FN": 1067,
+                    "FP": 92,
+                    "IoU": 0.6798342541436464,
+                    "TN": 12317148,
+                    "TP": 2461,
+                    "n_pred": 2553,
+                    "n_ref": 3528
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r011s010.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r011s010.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.667119934729399,
+                    "FN": 2333,
+                    "FP": 115,
+                    "IoU": 0.500510099979596,
+                    "TN": 12315867,
+                    "TP": 2453,
+                    "n_pred": 2568,
+                    "n_ref": 4786
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r011s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r011s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8063921327596804,
+                    "FN": 277,
+                    "FP": 38,
+                    "IoU": 0.6755921730175077,
+                    "TN": 12319797,
+                    "TP": 656,
+                    "n_pred": 694,
+                    "n_ref": 933
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r011s017.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r011s017.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8,
+                    "FN": 1,
+                    "FP": 32,
+                    "IoU": 0.6666666666666666,
+                    "TN": 12320669,
+                    "TP": 66,
+                    "n_pred": 98,
+                    "n_ref": 67
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r011s026.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r011s026.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.31399317406143346,
+                    "FN": 386,
+                    "FP": 16,
+                    "IoU": 0.1862348178137652,
+                    "TN": 12582418,
+                    "TP": 92,
+                    "n_pred": 108,
+                    "n_ref": 478
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r014s010.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r014s010.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.25879537295572397,
+                    "FN": 119,
+                    "FP": 9172,
+                    "IoU": 0.14863007422340327,
+                    "TN": 12571999,
+                    "TP": 1622,
+                    "n_pred": 10794,
+                    "n_ref": 1741
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r017s101.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r017s101.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8575170767292261,
+                    "FN": 6425,
+                    "FP": 19357,
+                    "IoU": 0.7505732114352054,
+                    "TN": 12479547,
+                    "TP": 77583,
+                    "n_pred": 96940,
+                    "n_ref": 84008
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r017s110.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r017s110.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7808056248486953,
+                    "FN": 2906,
+                    "FP": 17919,
+                    "IoU": 0.6404275157124111,
+                    "TN": 12524996,
+                    "TP": 37091,
+                    "n_pred": 55010,
+                    "n_ref": 39997
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r017s116.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r017s116.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8144433299899699,
+                    "FN": 40,
+                    "FP": 145,
+                    "IoU": 0.6869712351945855,
+                    "TN": 12582321,
+                    "TP": 406,
+                    "n_pred": 551,
+                    "n_ref": 446
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r017s118.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r017s118.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8772632111716935,
+                    "FN": 692,
+                    "FP": 4643,
+                    "IoU": 0.7813614196139502,
+                    "TN": 12558511,
+                    "TP": 19066,
+                    "n_pred": 23709,
+                    "n_ref": 19758
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r018s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r018s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 1417,
+                    "FP": 87,
+                    "IoU": 0.0,
+                    "TN": 12581408,
+                    "TP": 0,
+                    "n_pred": 87,
+                    "n_ref": 1417
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r018s005.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r018s005.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 174,
+                    "FP": 500,
+                    "IoU": 0.0,
+                    "TN": 7168026,
+                    "TP": 0,
+                    "n_pred": 500,
+                    "n_ref": 174
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r019s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r019s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.2394678492239468,
+                    "FN": 272,
+                    "FP": 71,
+                    "IoU": 0.13602015113350127,
+                    "TN": 7973283,
+                    "TP": 54,
+                    "n_pred": 125,
+                    "n_ref": 326
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r019s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r019s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8656782473998672,
+                    "FN": 565,
+                    "FP": 42,
+                    "IoU": 0.7631681623097932,
+                    "TN": 8331917,
+                    "TP": 1956,
+                    "n_pred": 1998,
+                    "n_ref": 2521
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r019s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r019s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8148378402331389,
+                    "FN": 162901,
+                    "FP": 121237,
+                    "IoU": 0.6875327848751343,
+                    "TN": 35964423,
+                    "TP": 625199,
+                    "n_pred": 746436,
+                    "n_ref": 788100
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r023s005.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r023s005.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8645392354756875,
+                    "FN": 4750,
+                    "FP": 12497,
+                    "IoU": 0.7613994798295611,
+                    "TN": 32940388,
+                    "TP": 55037,
+                    "n_pred": 67534,
+                    "n_ref": 59787
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r023s010.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r023s010.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5629800307219662,
+                    "FN": 11985,
+                    "FP": 533,
+                    "IoU": 0.39176910742918225,
+                    "TN": 30791739,
+                    "TP": 8063,
+                    "n_pred": 8596,
+                    "n_ref": 20048
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r023s015.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r023s015.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8357502219591595,
+                    "FN": 59,
+                    "FP": 496,
+                    "IoU": 0.7178444331469243,
+                    "TN": 11532369,
+                    "TP": 1412,
+                    "n_pred": 1908,
+                    "n_ref": 1471
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r024s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r024s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8973293140832408,
+                    "FN": 10289,
+                    "FP": 9125,
+                    "IoU": 0.8137781529371139,
+                    "TN": 11430084,
+                    "TP": 84838,
+                    "n_pred": 93963,
+                    "n_ref": 95127
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r024s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r024s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.42468772961058043,
+                    "FN": 86,
+                    "FP": 697,
+                    "IoU": 0.269589552238806,
+                    "TN": 11533264,
+                    "TP": 289,
+                    "n_pred": 986,
+                    "n_ref": 375
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r024s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r024s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8227322714534038,
+                    "FN": 3474,
+                    "FP": 1523,
+                    "IoU": 0.6988489121918882,
+                    "TN": 11517743,
+                    "TP": 11596,
+                    "n_pred": 13119,
+                    "n_ref": 15070
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r024s018.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r024s018.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.2266023432115782,
+                    "FN": 101,
+                    "FP": 5510,
+                    "IoU": 0.1277786413803824,
+                    "TN": 9823967,
+                    "TP": 822,
+                    "n_pred": 6332,
+                    "n_ref": 923
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r028s003.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r028s003.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8493635500995922,
+                    "FN": 4439,
+                    "FP": 13182,
+                    "IoU": 0.7381684720426752,
+                    "TN": 9763101,
+                    "TP": 49678,
+                    "n_pred": 62860,
+                    "n_ref": 54117
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r028s010.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r028s010.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.76620294599018,
+                    "FN": 702,
+                    "FP": 5012,
+                    "IoU": 0.621012137693175,
+                    "TN": 9815323,
+                    "TP": 9363,
+                    "n_pred": 14375,
+                    "n_ref": 10065
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r028s013.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r028s013.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.784226958723603,
+                    "FN": 3415,
+                    "FP": 5362,
+                    "IoU": 0.6450438791604319,
+                    "TN": 9805673,
+                    "TP": 15950,
+                    "n_pred": 21312,
+                    "n_ref": 19365
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r028s020.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r028s020.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8628157940859811,
+                    "FN": 1950,
+                    "FP": 9008,
+                    "IoU": 0.758730018935224,
+                    "TN": 9784982,
+                    "TP": 34460,
+                    "n_pred": 43468,
+                    "n_ref": 36410
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r028s022.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r028s022.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.4373983739837398,
+                    "FN": 1209,
+                    "FP": 867,
+                    "IoU": 0.27991675338189387,
+                    "TN": 9827517,
+                    "TP": 807,
+                    "n_pred": 1674,
+                    "n_ref": 2016
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s005.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s005.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7079055197835751,
+                    "FN": 5277,
+                    "FP": 13186,
+                    "IoU": 0.5478744245273778,
+                    "TN": 9789564,
+                    "TP": 22373,
+                    "n_pred": 35559,
+                    "n_ref": 27650
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s006.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s006.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.566353884456466,
+                    "FN": 1315,
+                    "FP": 97444,
+                    "IoU": 0.39504441041347627,
+                    "TN": 9667150,
+                    "TP": 64491,
+                    "n_pred": 161935,
+                    "n_ref": 65806
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s007.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s007.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8566428467259735,
+                    "FN": 860,
+                    "FP": 1106,
+                    "IoU": 0.749234693877551,
+                    "TN": 9822560,
+                    "TP": 5874,
+                    "n_pred": 6980,
+                    "n_ref": 6734
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s020.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s020.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6161890007745934,
+                    "FN": 741,
+                    "FP": 1241,
+                    "IoU": 0.4452840750069969,
+                    "TN": 9826827,
+                    "TP": 1591,
+                    "n_pred": 2832,
+                    "n_ref": 2332
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s021.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s021.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8335042735042735,
+                    "FN": 176,
+                    "FP": 311,
+                    "IoU": 0.7145369284876905,
+                    "TN": 9828694,
+                    "TP": 1219,
+                    "n_pred": 1530,
+                    "n_ref": 1395
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s027.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s027.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.41520912547528516,
+                    "FN": 1486,
+                    "FP": 52,
+                    "IoU": 0.2619961612284069,
+                    "TN": 9828316,
+                    "TP": 546,
+                    "n_pred": 598,
+                    "n_ref": 2032
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s031.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s031.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7303519449589838,
+                    "FN": 1941,
+                    "FP": 1116,
+                    "IoU": 0.5752396832013339,
+                    "TN": 9823203,
+                    "TP": 4140,
+                    "n_pred": 5256,
+                    "n_ref": 6081
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r031s037.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r031s037.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5968097880278717,
+                    "FN": 7382,
+                    "FP": 127267,
+                    "IoU": 0.4253235113357006,
+                    "TN": 50097344,
+                    "TP": 99655,
+                    "n_pred": 226922,
+                    "n_ref": 107037
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r035s004.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r035s004.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7850334617724599,
+                    "FN": 406,
+                    "FP": 1714,
+                    "IoU": 0.6461358704723752,
+                    "TN": 50325657,
+                    "TP": 3871,
+                    "n_pred": 5585,
+                    "n_ref": 4277
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r035s005.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r035s005.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.007577807848443843,
+                    "FN": 215,
+                    "FP": 7119,
+                    "IoU": 0.0038033143167617496,
+                    "TN": 50324286,
+                    "TP": 28,
+                    "n_pred": 7147,
+                    "n_ref": 243
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r035s009.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r035s009.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8418365084292619,
+                    "FN": 22012,
+                    "FP": 2953,
+                    "IoU": 0.7268719093256313,
+                    "TN": 10001140,
+                    "TP": 66439,
+                    "n_pred": 69392,
+                    "n_ref": 88451
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s005.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s005.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.817083692838654,
+                    "FN": 287,
+                    "FP": 137,
+                    "IoU": 0.6907366885485048,
+                    "TN": 10091173,
+                    "TP": 947,
+                    "n_pred": 1084,
+                    "n_ref": 1234
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s006.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s006.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 348,
+                    "FP": 376,
+                    "IoU": 0.0,
+                    "TN": 10091820,
+                    "TP": 0,
+                    "n_pred": 376,
+                    "n_ref": 348
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s007.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s007.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.41280234078018013,
+                    "FN": 8631,
+                    "FP": 40336,
+                    "IoU": 0.26008250351319906,
+                    "TN": 10026365,
+                    "TP": 17212,
+                    "n_pred": 57548,
+                    "n_ref": 25843
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s008.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s008.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8050810337275515,
+                    "FN": 444,
+                    "FP": 446,
+                    "IoU": 0.6737536656891495,
+                    "TN": 10089816,
+                    "TP": 1838,
+                    "n_pred": 2284,
+                    "n_ref": 2282
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s011.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s011.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9009553586937641,
+                    "FN": 1845,
+                    "FP": 1006,
+                    "IoU": 0.8197622961183462,
+                    "TN": 10076726,
+                    "TP": 12967,
+                    "n_pred": 13973,
+                    "n_ref": 14812
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s015.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s015.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6899328859060403,
+                    "FN": 200,
+                    "FP": 262,
+                    "IoU": 0.5266393442622951,
+                    "TN": 10091568,
+                    "TP": 514,
+                    "n_pred": 776,
+                    "n_ref": 714
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s024.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s024.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.01874447391688771,
+                    "FN": 2707,
+                    "FP": 2842,
+                    "IoU": 0.009460906818993217,
+                    "TN": 10086942,
+                    "TP": 53,
+                    "n_pred": 2895,
+                    "n_ref": 2760
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s031.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s031.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6168741355463347,
+                    "FN": 1073,
+                    "FP": 35,
+                    "IoU": 0.446,
+                    "TN": 10090544,
+                    "TP": 892,
+                    "n_pred": 927,
+                    "n_ref": 1965
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s041.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s041.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7446080618771381,
+                    "FN": 3668,
+                    "FP": 1483,
+                    "IoU": 0.593127962085308,
+                    "TN": 10079884,
+                    "TP": 7509,
+                    "n_pred": 8992,
+                    "n_ref": 11177
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s047.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s047.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6037514654161782,
+                    "FN": 216,
+                    "FP": 460,
+                    "IoU": 0.4324097397145256,
+                    "TN": 10091353,
+                    "TP": 515,
+                    "n_pred": 975,
+                    "n_ref": 731
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s057.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s057.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7224038786785433,
+                    "FN": 18194,
+                    "FP": 1502,
+                    "IoU": 0.565439943517783,
+                    "TN": 10047220,
+                    "TP": 25628,
+                    "n_pred": 27130,
+                    "n_ref": 43822
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s063.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s063.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 350,
+                    "FP": 396,
+                    "IoU": 0.0,
+                    "TN": 10091798,
+                    "TP": 0,
+                    "n_pred": 396,
+                    "n_ref": 350
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s068.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s068.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.06578947368421052,
+                    "FN": 394,
+                    "FP": 316,
+                    "IoU": 0.034013605442176874,
+                    "TN": 10485025,
+                    "TP": 25,
+                    "n_pred": 341,
+                    "n_ref": 419
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s074.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s074.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7994241788004484,
+                    "FN": 10283,
+                    "FP": 24968,
+                    "IoU": 0.665867298578199,
+                    "TN": 9987044,
+                    "TP": 70249,
+                    "n_pred": 95217,
+                    "n_ref": 80532
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s077.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s077.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.34497816593886466,
+                    "FN": 615,
+                    "FP": 885,
+                    "IoU": 0.20844327176781002,
+                    "TN": 10090649,
+                    "TP": 395,
+                    "n_pred": 1280,
+                    "n_ref": 1010
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s079.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s079.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.030534351145038167,
+                    "FN": 2305,
+                    "FP": 1251,
+                    "IoU": 0.015503875968992248,
+                    "TN": 10088932,
+                    "TP": 56,
+                    "n_pred": 1307,
+                    "n_ref": 2361
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s080.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s080.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5181598062953995,
+                    "FN": 326,
+                    "FP": 1664,
+                    "IoU": 0.34967320261437906,
+                    "TN": 10089484,
+                    "TP": 1070,
+                    "n_pred": 2734,
+                    "n_ref": 1396
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r038s096.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r038s096.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0012373174956693887,
+                    "FN": 266,
+                    "FP": 7806,
+                    "IoU": 0.000619041723412158,
+                    "TN": 10477683,
+                    "TP": 5,
+                    "n_pred": 7811,
+                    "n_ref": 271
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s014.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s014.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8313026365293896,
+                    "FN": 11723,
+                    "FP": 29080,
+                    "IoU": 0.7113070179783072,
+                    "TN": 10344423,
+                    "TP": 100534,
+                    "n_pred": 129614,
+                    "n_ref": 112257
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s015.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s015.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8266378573342578,
+                    "FN": 38368,
+                    "FP": 2391,
+                    "IoU": 0.7045036031725318,
+                    "TN": 10347826,
+                    "TP": 97175,
+                    "n_pred": 99566,
+                    "n_ref": 135543
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s028.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s028.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7409631232224032,
+                    "FN": 8447,
+                    "FP": 12865,
+                    "IoU": 0.5885158226015098,
+                    "TN": 10433967,
+                    "TP": 30481,
+                    "n_pred": 43346,
+                    "n_ref": 38928
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s029.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s029.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8668547565335705,
+                    "FN": 37873,
+                    "FP": 7337,
+                    "IoU": 0.7649988044619559,
+                    "TN": 10293378,
+                    "TP": 147172,
+                    "n_pred": 154509,
+                    "n_ref": 185045
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s031.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s031.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8571064014392712,
+                    "FN": 10261,
+                    "FP": 938,
+                    "IoU": 0.749944178984504,
+                    "TN": 10440974,
+                    "TP": 33587,
+                    "n_pred": 34525,
+                    "n_ref": 43848
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s033.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s033.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6229163110883541,
+                    "FN": 12083,
+                    "FP": 1173,
+                    "IoU": 0.4523445569097294,
+                    "TN": 10461555,
+                    "TP": 10949,
+                    "n_pred": 12122,
+                    "n_ref": 23032
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s039.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s039.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8124295998824624,
+                    "FN": 13767,
+                    "FP": 1553,
+                    "IoU": 0.6841106849767,
+                    "TN": 10437262,
+                    "TP": 33178,
+                    "n_pred": 34731,
+                    "n_ref": 46945
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s042.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s042.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8721234938035679,
+                    "FN": 38390,
+                    "FP": 6310,
+                    "IoU": 0.7732437806907188,
+                    "TN": 10288632,
+                    "TP": 152428,
+                    "n_pred": 158738,
+                    "n_ref": 190818
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s044.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s044.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8402555910543131,
+                    "FN": 485,
+                    "FP": 115,
+                    "IoU": 0.7245179063360881,
+                    "TN": 10483582,
+                    "TP": 1578,
+                    "n_pred": 1693,
+                    "n_ref": 2063
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s045.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s045.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8074324324324325,
+                    "FN": 71,
+                    "FP": 43,
+                    "IoU": 0.6770538243626062,
+                    "TN": 10485407,
+                    "TP": 239,
+                    "n_pred": 282,
+                    "n_ref": 310
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s046.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s046.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5238095238095238,
+                    "FN": 382,
+                    "FP": 1898,
+                    "IoU": 0.3548387096774194,
+                    "TN": 10482226,
+                    "TP": 1254,
+                    "n_pred": 3152,
+                    "n_ref": 1636
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s048.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s048.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8449263004019978,
+                    "FN": 910,
+                    "FP": 363,
+                    "IoU": 0.7314912465724531,
+                    "TN": 10481019,
+                    "TP": 3468,
+                    "n_pred": 3831,
+                    "n_ref": 4378
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s052.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s052.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8135135451133534,
+                    "FN": 29178,
+                    "FP": 2722,
+                    "IoU": 0.6856492476275879,
+                    "TN": 10384281,
+                    "TP": 69579,
+                    "n_pred": 72301,
+                    "n_ref": 98757
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s053.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s053.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.23886925795053005,
+                    "FN": 1524,
+                    "FP": 630,
+                    "IoU": 0.13563402889245585,
+                    "TN": 10483268,
+                    "TP": 338,
+                    "n_pred": 968,
+                    "n_ref": 1862
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s057.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s057.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.27556200145032633,
+                    "FN": 883,
+                    "FP": 116,
+                    "IoU": 0.159798149705635,
+                    "TN": 10484571,
+                    "TP": 190,
+                    "n_pred": 306,
+                    "n_ref": 1073
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s063.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s063.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8183659689399054,
+                    "FN": 176,
+                    "FP": 93,
+                    "IoU": 0.6925714285714286,
+                    "TN": 14417045,
+                    "TP": 606,
+                    "n_pred": 699,
+                    "n_ref": 782
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s074.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s074.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9100284774776192,
+                    "FN": 16398,
+                    "FP": 6476,
+                    "IoU": 0.8349103244199054,
+                    "TN": 10347205,
+                    "TP": 115681,
+                    "n_pred": 122157,
+                    "n_ref": 132079
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r040s076.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r040s076.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9011613368696786,
+                    "FN": 8525,
+                    "FP": 15586,
+                    "IoU": 0.8201034119990748,
+                    "TN": 10233973,
+                    "TP": 109916,
+                    "n_pred": 125502,
+                    "n_ref": 118441
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r042s008.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r042s008.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.753130133235992,
+                    "FN": 1346,
+                    "FP": 5417,
+                    "IoU": 0.6040166286082324,
+                    "TN": 10350921,
+                    "TP": 10316,
+                    "n_pred": 15733,
+                    "n_ref": 11662
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r042s009.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r042s009.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9312942178614527,
+                    "FN": 10540,
+                    "FP": 6882,
+                    "IoU": 0.8714224564200209,
+                    "TN": 10232502,
+                    "TP": 118076,
+                    "n_pred": 124958,
+                    "n_ref": 128616
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r042s018.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r042s018.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6641622839969947,
+                    "FN": 2259,
+                    "FP": 423,
+                    "IoU": 0.49718785151856015,
+                    "TN": 10362666,
+                    "TP": 2652,
+                    "n_pred": 3075,
+                    "n_ref": 4911
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r042s021.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r042s021.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8550549204214302,
+                    "FN": 28305,
+                    "FP": 13724,
+                    "IoU": 0.7468086772652518,
+                    "TN": 10202003,
+                    "TP": 123968,
+                    "n_pred": 137692,
+                    "n_ref": 152273
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r042s025.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r042s025.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.914439031548992,
+                    "FN": 17042,
+                    "FP": 9777,
+                    "IoU": 0.8423654296025486,
+                    "TN": 10197866,
+                    "TP": 143315,
+                    "n_pred": 153092,
+                    "n_ref": 160357
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r042s028.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r042s028.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.2826986164598488,
+                    "FN": 386,
+                    "FP": 4643,
+                    "IoU": 0.16461794019933554,
+                    "TN": 10361980,
+                    "TP": 991,
+                    "n_pred": 5634,
+                    "n_ref": 1377
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r042s034.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r042s034.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.26770851027688125,
+                    "FN": 1903,
+                    "FP": 2408,
+                    "IoU": 0.15454010590311826,
+                    "TN": 12577813,
+                    "TP": 788,
+                    "n_pred": 3196,
+                    "n_ref": 2691
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r044s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r044s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8439550407942032,
+                    "FN": 1671,
+                    "FP": 1064,
+                    "IoU": 0.7300365215674662,
+                    "TN": 19957869,
+                    "TP": 7396,
+                    "n_pred": 8460,
+                    "n_ref": 9067
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r045s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r045s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8582847626977519,
+                    "FN": 235,
+                    "FP": 616,
+                    "IoU": 0.7517502917152858,
+                    "TN": 19964572,
+                    "TP": 2577,
+                    "n_pred": 3193,
+                    "n_ref": 2812
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r046s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r046s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7288401253918495,
+                    "FN": 523,
+                    "FP": 169,
+                    "IoU": 0.5733662145499383,
+                    "TN": 19966378,
+                    "TP": 930,
+                    "n_pred": 1099,
+                    "n_ref": 1453
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r046s008.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r046s008.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 61,
+                    "FP": 86,
+                    "IoU": 0.0,
+                    "TN": 5308269,
+                    "TP": 0,
+                    "n_pred": 86,
+                    "n_ref": 61
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r050s006.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r050s006.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 122,
+                    "FP": 80,
+                    "IoU": 0.0,
+                    "TN": 4423478,
+                    "TP": 0,
+                    "n_pred": 80,
+                    "n_ref": 122
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r050s008.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r050s008.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.4745762711864407,
+                    "FN": 50,
+                    "FP": 74,
+                    "IoU": 0.3111111111111111,
+                    "TN": 4128588,
+                    "TP": 56,
+                    "n_pred": 130,
+                    "n_ref": 106
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r050s013.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r050s013.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.13935982639359826,
+                    "FN": 524,
+                    "FP": 24858,
+                    "IoU": 0.07489885920472354,
+                    "TN": 11875063,
+                    "TP": 2055,
+                    "n_pred": 26913,
+                    "n_ref": 2579
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r052s001.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r052s001.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.730718954248366,
+                    "FN": 336,
+                    "FP": 76,
+                    "IoU": 0.5756951596292482,
+                    "TN": 12695029,
+                    "TP": 559,
+                    "n_pred": 635,
+                    "n_ref": 895
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r052s007.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r052s007.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.40641539695268647,
+                    "FN": 1232,
+                    "FP": 2469,
+                    "IoU": 0.25503220611916266,
+                    "TN": 11897532,
+                    "TP": 1267,
+                    "n_pred": 3736,
+                    "n_ref": 2499
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r052s011.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r052s011.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.39086818131928436,
+                    "FN": 15503,
+                    "FP": 39995,
+                    "IoU": 0.2429062534104551,
+                    "TN": 12622696,
+                    "TP": 17806,
+                    "n_pred": 57801,
+                    "n_ref": 33309
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r052s017.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r052s017.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6785185185185185,
+                    "FN": 178,
+                    "FP": 39,
+                    "IoU": 0.5134529147982063,
+                    "TN": 11902054,
+                    "TP": 229,
+                    "n_pred": 268,
+                    "n_ref": 407
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r052s018.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r052s018.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7145888594164457,
+                    "FN": 7653,
+                    "FP": 6335,
+                    "IoU": 0.5559224102352456,
+                    "TN": 11871001,
+                    "TP": 17511,
+                    "n_pred": 23846,
+                    "n_ref": 25164
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r052s019.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r052s019.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8414927246919375,
+                    "FN": 9337,
+                    "FP": 18692,
+                    "IoU": 0.7263594650004881,
+                    "TN": 11800070,
+                    "TP": 74401,
+                    "n_pred": 93093,
+                    "n_ref": 83738
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r052s033.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r052s033.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5047619047619047,
+                    "FN": 77,
+                    "FP": 27,
+                    "IoU": 0.3375796178343949,
+                    "TN": 9830243,
+                    "TP": 53,
+                    "n_pred": 80,
+                    "n_ref": 130
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r053s039.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r053s039.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7719118400820092,
+                    "FN": 117,
+                    "FP": 328,
+                    "IoU": 0.6285475792988314,
+                    "TN": 8026962,
+                    "TP": 753,
+                    "n_pred": 1081,
+                    "n_ref": 870
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r056s003.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r056s003.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6783677051338306,
+                    "FN": 549,
+                    "FP": 184,
+                    "IoU": 0.5132802124833997,
+                    "TN": 8026654,
+                    "TP": 773,
+                    "n_pred": 957,
+                    "n_ref": 1322
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r056s015.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r056s015.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.18371837183718373,
+                    "FN": 860,
+                    "FP": 3592,
+                    "IoU": 0.10115081768625075,
+                    "TN": 8023207,
+                    "TP": 501,
+                    "n_pred": 4093,
+                    "n_ref": 1361
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r056s017.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r056s017.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8197467893250752,
+                    "FN": 70,
+                    "FP": 1909,
+                    "IoU": 0.6945516283377065,
+                    "TN": 11790001,
+                    "TP": 4500,
+                    "n_pred": 6409,
+                    "n_ref": 4570
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r057s042.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r057s042.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9267425951919831,
+                    "FN": 3330,
+                    "FP": 13162,
+                    "IoU": 0.8634858618634528,
+                    "TN": 11675672,
+                    "TP": 104316,
+                    "n_pred": 117478,
+                    "n_ref": 107646
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r057s045.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r057s045.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8999400838825644,
+                    "FN": 70,
+                    "FP": 264,
+                    "IoU": 0.818082788671024,
+                    "TN": 11794644,
+                    "TP": 1502,
+                    "n_pred": 1766,
+                    "n_ref": 1572
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r057s049.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r057s049.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7963575231157187,
+                    "FN": 6201,
+                    "FP": 8335,
+                    "IoU": 0.6616229805856884,
+                    "TN": 19925042,
+                    "TP": 28422,
+                    "n_pred": 36757,
+                    "n_ref": 34623
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r058s041.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r058s041.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6020729600650341,
+                    "FN": 1388,
+                    "FP": 6444,
+                    "IoU": 0.4306898306316784,
+                    "TN": 19954243,
+                    "TP": 5925,
+                    "n_pred": 12369,
+                    "n_ref": 7313
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r058s044.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r058s044.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6937543188220912,
+                    "FN": 22072,
+                    "FP": 6735,
+                    "IoU": 0.5311055407253077,
+                    "TN": 19906564,
+                    "TP": 32629,
+                    "n_pred": 39364,
+                    "n_ref": 54701
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r058s054.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r058s054.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.518270442337025,
+                    "FN": 26268,
+                    "FP": 2788,
+                    "IoU": 0.3497739784272479,
+                    "TN": 19923314,
+                    "TP": 15630,
+                    "n_pred": 18418,
+                    "n_ref": 41898
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r058s056.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r058s056.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.3060656649972176,
+                    "FN": 245,
+                    "FP": 1002,
+                    "IoU": 0.18068331143232588,
+                    "TN": 19966478,
+                    "TP": 275,
+                    "n_pred": 1277,
+                    "n_ref": 520
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r058s058.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r058s058.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6510579257717655,
+                    "FN": 2474,
+                    "FP": 7586,
+                    "IoU": 0.4826433530470558,
+                    "TN": 19948555,
+                    "TP": 9385,
+                    "n_pred": 16971,
+                    "n_ref": 11859
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r058s059.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r058s059.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8769291650178077,
+                    "FN": 128,
+                    "FP": 183,
+                    "IoU": 0.780831571529246,
+                    "TN": 19966581,
+                    "TP": 1108,
+                    "n_pred": 1291,
+                    "n_ref": 1236
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r058s064.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r058s064.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.3194192377495463,
+                    "FN": 1994,
+                    "FP": 1756,
+                    "IoU": 0.1900647948164147,
+                    "TN": 12578282,
+                    "TP": 880,
+                    "n_pred": 2636,
+                    "n_ref": 2874
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r059s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r059s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8221454562203492,
+                    "FN": 12127,
+                    "FP": 26487,
+                    "IoU": 0.6980025339819493,
+                    "TN": 12455050,
+                    "TP": 89248,
+                    "n_pred": 115735,
+                    "n_ref": 101375
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r059s016.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r059s016.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6145753424657534,
+                    "FN": 6427,
+                    "FP": 607,
+                    "IoU": 0.44360069609239045,
+                    "TN": 12570270,
+                    "TP": 5608,
+                    "n_pred": 6215,
+                    "n_ref": 12035
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r059s029.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r059s029.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9166005830617774,
+                    "FN": 38446,
+                    "FP": 12561,
+                    "IoU": 0.8460412371756368,
+                    "TN": 12251609,
+                    "TP": 280296,
+                    "n_pred": 292857,
+                    "n_ref": 318742
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r059s030.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r059s030.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8858961313621037,
+                    "FN": 3958,
+                    "FP": 1761,
+                    "IoU": 0.7951647564469914,
+                    "TN": 12554992,
+                    "TP": 22201,
+                    "n_pred": 23962,
+                    "n_ref": 26159
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r059s033.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r059s033.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7296855859534503,
+                    "FN": 2223,
+                    "FP": 425,
+                    "IoU": 0.5744133719061395,
+                    "TN": 12576690,
+                    "TP": 3574,
+                    "n_pred": 3999,
+                    "n_ref": 5797
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r059s038.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r059s038.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7223285308528622,
+                    "FN": 20456,
+                    "FP": 11903,
+                    "IoU": 0.5653476251880507,
+                    "TN": 12508464,
+                    "TP": 42089,
+                    "n_pred": 53992,
+                    "n_ref": 62545
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r059s039.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r059s039.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.811932042670881,
+                    "FN": 719,
+                    "FP": 233,
+                    "IoU": 0.6834053874293315,
+                    "TN": 12776513,
+                    "TP": 2055,
+                    "n_pred": 2288,
+                    "n_ref": 2774
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r061s004.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r061s004.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.40441176470588236,
+                    "FN": 83,
+                    "FP": 79,
+                    "IoU": 0.2534562211981567,
+                    "TN": 12779303,
+                    "TP": 55,
+                    "n_pred": 134,
+                    "n_ref": 138
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r061s006.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r061s006.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8052391402793744,
+                    "FN": 638,
+                    "FP": 4953,
+                    "IoU": 0.6739751589013937,
+                    "TN": 12762371,
+                    "TP": 11558,
+                    "n_pred": 16511,
+                    "n_ref": 12196
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r061s008.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r061s008.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7693487429479103,
+                    "FN": 5967,
+                    "FP": 2455,
+                    "IoU": 0.6251557771052163,
+                    "TN": 12560444,
+                    "TP": 14046,
+                    "n_pred": 16501,
+                    "n_ref": 20013
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r064s003.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r064s003.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5485327313769752,
+                    "FN": 739,
+                    "FP": 61,
+                    "IoU": 0.37791601866251945,
+                    "TN": 12581626,
+                    "TP": 486,
+                    "n_pred": 547,
+                    "n_ref": 1225
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r064s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r064s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 0,
+                    "FP": 334,
+                    "IoU": 0.0,
+                    "TN": 9937166,
+                    "TP": 0,
+                    "n_pred": 334,
+                    "n_ref": 0
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r065s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r065s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.36770318964366744,
+                    "FN": 640,
+                    "FP": 23049,
+                    "IoU": 0.22526735781796775,
+                    "TN": 39291023,
+                    "TP": 6888,
+                    "n_pred": 29937,
+                    "n_ref": 7528
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r065s013.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r065s013.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7443542086808016,
+                    "FN": 21,
+                    "FP": 14050,
+                    "IoU": 0.5928058803102211,
+                    "TN": 47151364,
+                    "TP": 20485,
+                    "n_pred": 34535,
+                    "n_ref": 20506
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r065s023.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r065s023.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 7118,
+                    "FP": 418,
+                    "IoU": 0.0,
+                    "TN": 11526800,
+                    "TP": 0,
+                    "n_pred": 418,
+                    "n_ref": 7118
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r067s021.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r067s021.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.0,
+                    "FN": 2043,
+                    "FP": 147,
+                    "IoU": 0.0,
+                    "TN": 11532146,
+                    "TP": 0,
+                    "n_pred": 147,
+                    "n_ref": 2043
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r067s027.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r067s027.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8152763754409819,
+                    "FN": 11596,
+                    "FP": 34325,
+                    "IoU": 0.6881574390351562,
+                    "TN": 11387079,
+                    "TP": 101336,
+                    "n_pred": 135661,
+                    "n_ref": 112932
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r067s028.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r067s028.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5178048201040044,
+                    "FN": 14269,
+                    "FP": 3998,
+                    "IoU": 0.3493499554764025,
+                    "TN": 11506261,
+                    "TP": 9808,
+                    "n_pred": 13806,
+                    "n_ref": 24077
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r067s029.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r067s029.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5708673861019551,
+                    "FN": 18621,
+                    "FP": 387,
+                    "IoU": 0.3994502543363559,
+                    "TN": 11502685,
+                    "TP": 12643,
+                    "n_pred": 13030,
+                    "n_ref": 31264
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r067s036.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r067s036.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6417972541949799,
+                    "FN": 28975,
+                    "FP": 20102,
+                    "IoU": 0.47253420461507045,
+                    "TN": 11441293,
+                    "TP": 43966,
+                    "n_pred": 64068,
+                    "n_ref": 72941
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r067s041.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r067s041.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7996095894589154,
+                    "FN": 2111,
+                    "FP": 4459,
+                    "IoU": 0.6661246061591625,
+                    "TN": 8008482,
+                    "TP": 13108,
+                    "n_pred": 17567,
+                    "n_ref": 15219
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s004.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s004.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5555555555555556,
+                    "FN": 1819,
+                    "FP": 253,
+                    "IoU": 0.38461538461538464,
+                    "TN": 8024793,
+                    "TP": 1295,
+                    "n_pred": 1548,
+                    "n_ref": 3114
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s007.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s007.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.3633556356150283,
+                    "FN": 470,
+                    "FP": 767,
+                    "IoU": 0.2220125786163522,
+                    "TN": 8026570,
+                    "TP": 353,
+                    "n_pred": 1120,
+                    "n_ref": 823
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.555877243775333,
+                    "FN": 1422,
+                    "FP": 112,
+                    "IoU": 0.38492381716118684,
+                    "TN": 8025666,
+                    "TP": 960,
+                    "n_pred": 1072,
+                    "n_ref": 2382
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s017.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s017.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8547997495004921,
+                    "FN": 10712,
+                    "FP": 8764,
+                    "IoU": 0.7464194573199312,
+                    "TN": 7951356,
+                    "TP": 57328,
+                    "n_pred": 66092,
+                    "n_ref": 68040
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s022.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s022.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6451268167569107,
+                    "FN": 778,
+                    "FP": 9184,
+                    "IoU": 0.47615291581216806,
+                    "TN": 8009143,
+                    "TP": 9055,
+                    "n_pred": 18239,
+                    "n_ref": 9833
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s030.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s030.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6634318482576091,
+                    "FN": 2131,
+                    "FP": 158,
+                    "IoU": 0.49636963696369635,
+                    "TN": 8023615,
+                    "TP": 2256,
+                    "n_pred": 2414,
+                    "n_ref": 4387
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s031.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s031.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8133951987088965,
+                    "FN": 776,
+                    "FP": 149,
+                    "IoU": 0.685481128867732,
+                    "TN": 8025219,
+                    "TP": 2016,
+                    "n_pred": 2165,
+                    "n_ref": 2792
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r069s035.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r069s035.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6993064055487556,
+                    "FN": 538,
+                    "FP": 199,
+                    "IoU": 0.5376411543287327,
+                    "TN": 12777926,
+                    "TP": 857,
+                    "n_pred": 1056,
+                    "n_ref": 1395
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r070s004.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r070s004.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.22201317027281278,
+                    "FN": 771,
+                    "FP": 56,
+                    "IoU": 0.12486772486772486,
+                    "TN": 12581967,
+                    "TP": 118,
+                    "n_pred": 174,
+                    "n_ref": 889
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r071s002.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r071s002.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5779572749495164,
+                    "FN": 2296,
+                    "FP": 1675,
+                    "IoU": 0.40642750373692077,
+                    "TN": 12576222,
+                    "TP": 2719,
+                    "n_pred": 4394,
+                    "n_ref": 5015
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r071s016.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r071s016.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7004761377477577,
+                    "FN": 1916,
+                    "FP": 789,
+                    "IoU": 0.539025221540559,
+                    "TN": 12577044,
+                    "TP": 3163,
+                    "n_pred": 3952,
+                    "n_ref": 5079
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r071s020.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r071s020.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5219717233473443,
+                    "FN": 726,
+                    "FP": 525,
+                    "IoU": 0.3531540847983454,
+                    "TN": 12580978,
+                    "TP": 683,
+                    "n_pred": 1208,
+                    "n_ref": 1409
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r071s027.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r071s027.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8509447165850245,
+                    "FN": 159,
+                    "FP": 267,
+                    "IoU": 0.7405602923264312,
+                    "TN": 12581270,
+                    "TP": 1216,
+                    "n_pred": 1483,
+                    "n_ref": 1375
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/r071s031.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/r071s031.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7384148982243396,
+                    "FN": 254,
+                    "FP": 2162,
+                    "IoU": 0.5853072433916924,
+                    "TN": 17166910,
+                    "TP": 3410,
+                    "n_pred": 5572,
+                    "n_ref": 3664
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0164.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0164.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7013628620102215,
+                    "FN": 243,
+                    "FP": 3263,
+                    "IoU": 0.540076085530631,
+                    "TN": 12343540,
+                    "TP": 4117,
+                    "n_pred": 7380,
+                    "n_ref": 4360
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0267.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0267.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5517464424320828,
+                    "FN": 1343,
+                    "FP": 43,
+                    "IoU": 0.3809736489504243,
+                    "TN": 15454166,
+                    "TP": 853,
+                    "n_pred": 896,
+                    "n_ref": 2196
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0285.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0285.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7951317227145805,
+                    "FN": 3972,
+                    "FP": 2778,
+                    "IoU": 0.6599324903017785,
+                    "TN": 12841709,
+                    "TP": 13099,
+                    "n_pred": 15877,
+                    "n_ref": 17071
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0327.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0327.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.767030413833819,
+                    "FN": 8164,
+                    "FP": 4069,
+                    "IoU": 0.6221000278026628,
+                    "TN": 13096973,
+                    "TP": 20138,
+                    "n_pred": 24207,
+                    "n_ref": 28302
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0375.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0375.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9176653895819771,
+                    "FN": 1872,
+                    "FP": 5843,
+                    "IoU": 0.8478573823187205,
+                    "TN": 12253813,
+                    "TP": 42994,
+                    "n_pred": 48837,
+                    "n_ref": 44866
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0377.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0377.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8970487923142038,
+                    "FN": 4048,
+                    "FP": 8479,
+                    "IoU": 0.8133168412738626,
+                    "TN": 12581152,
+                    "TP": 54576,
+                    "n_pred": 63055,
+                    "n_ref": 58624
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0510.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0510.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9061944806348454,
+                    "FN": 714,
+                    "FP": 870,
+                    "IoU": 0.8284786139685977,
+                    "TN": 11797021,
+                    "TP": 7651,
+                    "n_pred": 8521,
+                    "n_ref": 8365
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0556.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0556.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7855945547823436,
+                    "FN": 218,
+                    "FP": 4003,
+                    "IoU": 0.6468964363393006,
+                    "TN": 14074027,
+                    "TP": 7733,
+                    "n_pred": 11736,
+                    "n_ref": 7951
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0783.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0783.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9494948594255753,
+                    "FN": 2801,
+                    "FP": 8527,
+                    "IoU": 0.903845990612082,
+                    "TN": 14543381,
+                    "TP": 106483,
+                    "n_pred": 115010,
+                    "n_ref": 109284
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0791.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0791.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9363146479440109,
+                    "FN": 2522,
+                    "FP": 11719,
+                    "IoU": 0.8802552805058523,
+                    "TN": 13593672,
+                    "TP": 104687,
+                    "n_pred": 116406,
+                    "n_ref": 107209
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0796.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0796.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.2755388940955951,
+                    "FN": 2521,
+                    "FP": 2117,
+                    "IoU": 0.15978260869565217,
+                    "TN": 6810224,
+                    "TP": 882,
+                    "n_pred": 2999,
+                    "n_ref": 3403
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop0808.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop0808.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.43675417661097854,
+                    "FN": 644,
+                    "FP": 772,
+                    "IoU": 0.27938931297709924,
+                    "TN": 11139155,
+                    "TP": 549,
+                    "n_pred": 1321,
+                    "n_ref": 1193
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1012.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1012.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8068313021167415,
+                    "FN": 9224,
+                    "FP": 2822,
+                    "IoU": 0.6762089078837729,
+                    "TN": 11917485,
+                    "TP": 25157,
+                    "n_pred": 27979,
+                    "n_ref": 34381
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1027.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1027.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7075247846578905,
+                    "FN": 28211,
+                    "FP": 7781,
+                    "IoU": 0.5474184543419762,
+                    "TN": 13607875,
+                    "TP": 43534,
+                    "n_pred": 51315,
+                    "n_ref": 71745
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1046.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1046.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.16868223519599668,
+                    "FN": 17,
+                    "FP": 7957,
+                    "IoU": 0.0921097574860526,
+                    "TN": 3063217,
+                    "TP": 809,
+                    "n_pred": 8766,
+                    "n_ref": 826
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1086.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1086.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.21547147552035056,
+                    "FN": 37145,
+                    "FP": 95,
+                    "IoU": 0.1207442036171318,
+                    "TN": 13228686,
+                    "TP": 5114,
+                    "n_pred": 5209,
+                    "n_ref": 42259
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1093.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1093.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7945355111671024,
+                    "FN": 7068,
+                    "FP": 21147,
+                    "IoU": 0.6591115030989864,
+                    "TN": 10481631,
+                    "TP": 54554,
+                    "n_pred": 75701,
+                    "n_ref": 61622
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1096.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1096.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7189942404161764,
+                    "FN": 9175,
+                    "FP": 13512,
+                    "IoU": 0.5612732300671037,
+                    "TN": 15349489,
+                    "TP": 29024,
+                    "n_pred": 42536,
+                    "n_ref": 38199
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1144.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1144.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7769159578687586,
+                    "FN": 9209,
+                    "FP": 11039,
+                    "IoU": 0.6352106078622131,
+                    "TN": 15375534,
+                    "TP": 35258,
+                    "n_pred": 46297,
+                    "n_ref": 44467
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1162.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1162.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.3211267605633803,
+                    "FN": 1515,
+                    "FP": 172,
+                    "IoU": 0.1912751677852349,
+                    "TN": 13746504,
+                    "TP": 399,
+                    "n_pred": 571,
+                    "n_ref": 1914
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1190.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1190.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7430329714314304,
+                    "FN": 12277,
+                    "FP": 8267,
+                    "IoU": 0.5911316323687458,
+                    "TN": 13220794,
+                    "TP": 29702,
+                    "n_pred": 37969,
+                    "n_ref": 41979
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1317.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1317.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6136030879808332,
+                    "FN": 240,
+                    "FP": 5566,
+                    "IoU": 0.4425883256528418,
+                    "TN": 12054076,
+                    "TP": 4610,
+                    "n_pred": 10176,
+                    "n_ref": 4850
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1336.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1336.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.5638980405756893,
+                    "FN": 525,
+                    "FP": 1990,
+                    "IoU": 0.39265877807292926,
+                    "TN": 11530195,
+                    "TP": 1626,
+                    "n_pred": 3616,
+                    "n_ref": 2151
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1342.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1342.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.7093694832508772,
+                    "FN": 3027,
+                    "FP": 10308,
+                    "IoU": 0.5496301800128339,
+                    "TN": 17995891,
+                    "TP": 16274,
+                    "n_pred": 26582,
+                    "n_ref": 19301
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1393.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1393.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6878130217028381,
+                    "FN": 38,
+                    "FP": 336,
+                    "IoU": 0.5241730279898219,
+                    "TN": 17510190,
+                    "TP": 412,
+                    "n_pred": 748,
+                    "n_ref": 450
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1435.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1435.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.4052260896192712,
+                    "FN": 1,
+                    "FP": 11653,
+                    "IoU": 0.2540962621607783,
+                    "TN": 6800120,
+                    "TP": 3970,
+                    "n_pred": 15623,
+                    "n_ref": 3971
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1456.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1456.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.6335084847962787,
+                    "FN": 18201,
+                    "FP": 3072,
+                    "IoU": 0.46360220883027814,
+                    "TN": 16784797,
+                    "TP": 18386,
+                    "n_pred": 21458,
+                    "n_ref": 36587
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1565.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1565.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.9507112724418719,
+                    "FN": 5130,
+                    "FP": 4918,
+                    "IoU": 0.9060530695439161,
+                    "TN": 13750253,
+                    "TP": 96906,
+                    "n_pred": 101824,
+                    "n_ref": 102036
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1590.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1590.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.01242812094231126,
+                    "FN": 10530,
+                    "FP": 118,
+                    "IoU": 0.006252916472235184,
+                    "TN": 16357637,
+                    "TP": 67,
+                    "n_pred": 185,
+                    "n_ref": 10597
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1607.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1607.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.293846761106969,
+                    "FN": 655,
+                    "FP": 15446,
+                    "IoU": 0.17222764896406353,
+                    "TN": 14165269,
+                    "TP": 3350,
+                    "n_pred": 18796,
+                    "n_ref": 4005
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1608.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1608.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8629236216489631,
+                    "FN": 128,
+                    "FP": 143,
+                    "IoU": 0.7588967971530249,
+                    "TN": 19678236,
+                    "TP": 853,
+                    "n_pred": 996,
+                    "n_ref": 981
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1669.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1669.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.880184331797235,
+                    "FN": 1,
+                    "FP": 103,
+                    "IoU": 0.7860082304526749,
+                    "TN": 13077978,
+                    "TP": 382,
+                    "n_pred": 485,
+                    "n_ref": 383
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1693.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1693.nii.gz"
+        },
+        {
+            "metrics": {
+                "1": {
+                    "Dice": 0.8341930729550479,
+                    "FN": 58,
+                    "FP": 167,
+                    "IoU": 0.7155499367888748,
+                    "TN": 5528809,
+                    "TP": 566,
+                    "n_pred": 733,
+                    "n_ref": 624
+                }
+            },
+            "prediction_file": "/kaggle/working/nnunet/nnUNet_results/Dataset601_ATLAS3/nnUNetTrainer_Kaggle__nnUNetPlans_Kaggle__3d_fullres/fold_0/validation/soop1701.nii.gz",
+            "reference_file": "/tmp/nnunet/nnUNet_preprocessed/Dataset601_ATLAS3/gt_segmentations/soop1701.nii.gz"
+        }
+    ]
+}

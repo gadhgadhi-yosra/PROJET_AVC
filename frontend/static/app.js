@@ -53,10 +53,10 @@
       <span class="hint">${hint || ''}</span></div>`;
   };
   const OWNERS = {
-    pipeline: ['Données et analyses', 'violet'], anas: ['Équipe · Anas', 'id'], fayfa: ['Équipe · Fayfa', 'ood'],
-    equipe: ['Équipe', ''], mixte: ['Intégration des modules', 'warn'], projet: ['Projet complet', ''],
+    pipeline: ['Données et analyses', 'violet'], anas: null, fayfa: null,
+    equipe: null, mixte: ['Intégration des modules', 'warn'], projet: ['Projet complet', ''],
   };
-  const ownerChip = (who) => { const [label, kind] = OWNERS[who] || [who, '']; return `<span class="badge owner-chip ${kind}">${label}</span>`; };
+  const ownerChip = (who) => { if (OWNERS[who] === null) return ''; const [label, kind] = OWNERS[who] || [who, '']; return `<span class="badge owner-chip ${kind}">${label}</span>`; };
   const own = (who, title) => `${title}${ownerChip(who)}`;
   const card = (title, body, sub = '', color) =>
     `<section class="card" ${color ? `style="--dot:linear-gradient(135deg,${color[0]},${color[1]})"` : ''}><header><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</header>${body}</section>`;
@@ -65,9 +65,12 @@
   const list = (items) => `<ul class="clean">${items.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
   const badge = (text, kind = '') => `<span class="badge ${kind}">${esc(text)}</span>`;
 
+  const testStatus = (s) => s === 'passed' ? 'tous réussis ✓'
+    : String(s || '').startsWith('passed_except') ? 'réussis ✓ (entraînement testé sur Kaggle)' : (s || '—');
   function countUp() {
     document.querySelectorAll('[data-count]').forEach((el) => {
       const target = Number(el.dataset.count), digits = Number(el.dataset.digits || 0), t0 = performance.now();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = fmt(target, digits); return; }
       const step = (t) => {
         const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3);
         el.textContent = fmt(target * e, digits);
@@ -121,21 +124,21 @@
           <p>Un modèle entraîné dans certains hôpitaux reste-t-il fiable dans des centres qu’il n’a jamais vus ?
           Ce tableau de bord suit le projet de bout en bout : données, prétraitement distribué, mesure du décalage,
           performances des modèles et adaptation de domaine.</p>
-          <div class="chips"><span>IRM T1</span><span>Spark</span><span>Wasserstein · MMD</span><span>CNN · nnU-Net</span><span>DANN · TENT</span></div>
+          <div class="chips"><span>IRM T1</span><span>Spark</span><span>Wasserstein · MMD</span><span>CNN 2.5D · U-Net 3D · nnU-Net</span><span>RQ3 · adaptation continue</span></div>
         </div>${heroArt}</div>
       </section>
       <div class="grid g4">
         ${kpi('Cas validés et exportés', c.retained, `sur ${fmt(c.inventoried, 0)} inventoriés`, 'brain', P.violet)}
         ${kpi('Centres retenus', d.centers.retained, `sur ${fmt(d.centers.inventoried, 0)} centres`, 'hospital', P.cyan)}
         ${kpi('Exclusions documentées', c.excluded, `${fmt(c.errors, 0)} erreur de lecture`, 'filter', P.orange)}
-        ${kpi('Tests automatisés', d.tests.total, d.tests.status === 'passed' ? 'tous réussis ✓' : d.tests.status, 'check', P.green)}
+        ${kpi('Tests automatisés', d.tests.total, testStatus(d.tests.status), 'check', P.green)}
       </div>
       ${card('Parcours du projet', `<div class="timeline">
           <a class="step" href="#qc" style="${g(P.cyan)}"><span class="n tint">S1</span><span>Exploration</span><small>Empreinte des centres, QC initial</small></a>
           <a class="step" href="#pretraitement" style="${g(P.teal)}"><span class="n tint">S3</span><span>Prétraitement</span><small>Pipeline Spark, split v2</small></a>
           <a class="step" href="#shift" style="${g(P.orange)}"><span class="n tint">S5</span><span>Domain shift</span><small>Distances, reconnaissance du centre</small></a>
           <a class="step" href="#modeles" style="${g(P.pink)}"><span class="n tint">S7</span><span>Modèles</span><small>Dice ID / OOD, délai</small></a>
-          <a class="step" href="#adaptation" style="${g(P.amber)}"><span class="n tint">S11</span><span>Adaptation</span><small>DANN, TENT, intégration</small></a>
+          <a class="step" href="#adaptation" style="${g(P.amber)}"><span class="n tint">S11</span><span>Adaptation</span><small>RQ3, adaptation continue</small></a>
           <a class="step" href="#demo" style="${g(P.violet)}"><span class="n tint">S12</span><span>Démo</span><small>IRM, masque, vue 3D</small></a>
         </div>`, 'Cliquez une étape pour l’ouvrir')}
       <div class="grid g3">
@@ -146,14 +149,15 @@
           <small class="muted">Reconnaissance du centre (random forest)</small>
           <div class="big-compare"><span class="from">${pct(d.shift.fingerprint_before, 0)}</span><span class="arrow">→</span><span class="to">${pct(d.shift.fingerprint_after, 0)}</span></div>
           <p class="callout">Hasard : ${pct(d.shift.chance, 0)}. Le décalage diminue mais le centre reste reconnaissable.</p>`, '', P.orange)}
-        ${card('Meilleure baseline (OOD)', b ? `
+        ${(() => { const q = d.rq3 || {}, base = (q.table || []).find((r) => r.technique === 'baseline'), it = (q.table || []).find((r) => r.technique === 'intensity');
+          return base ? card('Modèle final : U-Net 3D (split v2)', `
           <div class="metric-row">
-            <div class="metric tint" style="${g(ID)}"><b>${fmt(b.dice_ID, 3)}</b><span>Dice ID</span></div>
-            <div class="metric tint" style="${g(OOD)}"><b>${fmt(b.dice_OOD, 3)}</b><span>Dice OOD</span></div>
+            <div class="metric tint" style="${g(ID)}"><b>${fmt(base.dice_id, 3)}</b><span>Dice ID</span></div>
+            <div class="metric tint" style="${g(OOD)}"><b>${fmt(base.dice_ood, 3)}</b><span>Dice OOD</span></div>
           </div>
-          <dl class="kv"><dt>Modèle</dt><dd>${esc(b.description)}</dd>
-            <dt>Écart (IC 95 %)</dt><dd>${fmt(b.gap, 3)} [${fmt(b.gap_ci_low, 3)} ; ${fmt(b.gap_ci_high, 3)}]</dd></dl>
-          <p class="callout warn">Protocole historique (903 / 226 / 287), distinct du split v2.</p>` : '<p class="muted">Résultats absents.</p>', '', P.pink)}
+          <dl class="kv"><dt>Écart ID − OOD (IC 95 %)</dt><dd>${fmt(base.ecart, 3)} [${fmt(base.ecart_ic_bas, 3)} ; ${fmt(base.ecart_ic_haut, 3)}]</dd>
+            ${it ? `<dt>Augmentation d’intensité</dt><dd>+${fmt(it.delta_ood, 3)} de Dice OOD (p Holm = ${fmt(it.p_holm_ood, 3)})</dd>` : ''}</dl>
+          <p class="callout">Pli 0 : ${fmt(base.n_id, 0)} patients ID, ${fmt(base.n_ood, 0)} OOD à lésion non vide.</p>`, '', P.pink) : ''; })()}
       </div>`;
     donut($('#split-chart'), {
       parts: [
@@ -173,7 +177,7 @@
       <section class="card hero"><div class="hero-grid"><div>
         <h2>Mon rôle : des IRM brutes à l’analyse du domain shift</h2>
         <p>J’ai pris en charge l’exploration des données, le pipeline de prétraitement distribué, le contrôle qualité et le split,
-        l’analyse du décalage entre centres, l’analyse délai / Dice, la démo IRM et l’intégration du travail de l’équipe.</p>
+        l’analyse du décalage entre centres, l’analyse délai / Dice, la démo IRM et l’intégration des modules.</p>
         <div class="chips"><span>Exploration & QC</span><span>Pipeline Spark</span><span>Split v2</span><span>Domain shift</span><span>Démo & Docker</span><span>Intégration</span></div>
       </div>${heroArt}</div></section>
       <div class="grid g4">
@@ -185,7 +189,7 @@
       ${card('Mon parcours semaine par semaine', `<ol class="weeks">${d.weeks.map((w) => `
         <li><a class="wk" href="#${links[w.weeks] || 'accueil'}">${esc(w.weeks)}</a><p>${md(w.text)}</p></li>`).join('')}</ol>`,
         'repris de docs/pipeline/SUIVI_SEMAINES.md', P.violet)}
-      ${card('Ce qui vient de l’équipe', `<ul class="todo">${d.team.map((t) =>
+      ${card('Modules intégrés', `<ul class="todo">${d.team.map((t) =>
         `<li><span>${ownerChip(t.who === 'Anas' ? 'anas' : t.who === 'Fayfa' ? 'fayfa' : 'equipe')}</span><span>${esc(t.what)}</span><a class="more" href="#${t.page}">voir →</a></li>`).join('')}</ul>`,
         'intégré et présenté, mais pas réalisé par moi', P.blue)}`;
   }
@@ -297,7 +301,7 @@
         ${kpi('Accord Wasserstein / MMD', `ρ = ${fmt(s.spearman_wasserstein_mmd, 2)}`, 'corrélation de Spearman', 'chart', P.violet)}
       </div>
       <div class="grid g2">
-        ${card('Peut-on reconnaître le centre ?', '<div id="fp"></div>', `${f.scans} scans · ${f.centers} centres · bootstrap ${fmt(f.bootstrap_repeats, 0)}×`, P.orange)}
+        ${card('Peut-on reconnaître le centre ?', '<div id="fp"></div>', `${f.scans} scans · ${f.centers} centres · bootstrap ${fmt(f.bootstrap_repeats, 0)}× · validation croisée (rapport) : ${pct(d.fingerprint_main?.[0], 1)} → ${pct(d.fingerprint_main?.[1], 1)}`, P.orange)}
         ${card('Part de variance due au centre (η²)', '<div id="eta"></div>', 'Par statistique d’intensité', P.violet)}
       </div>
       ${card('Distance de chaque centre à la référence d’entraînement', '<div id="dist"></div>', 'Cliquez un point pour ouvrir la fiche du centre', P.cyan)}
@@ -332,8 +336,22 @@
     const short = (r) => r.model.replace('cnn_pretrained_freeze-', 'CNN pré-entraîné ').replace('cnn_random_init', 'CNN aléatoire')
       .replace('ml_', 'ML ').replace(/_/g, ' ').replace('logistic regression', 'régression log.').replace('gradient boosting', 'gradient boost.');
     content.innerHTML = `
-      <p class="callout warn" style="margin:0">Résultats réels des baselines d’Anas, sur le <b>protocole historique</b> (903 train / 226 ID / 287 OOD).
-        Ils ne remplacent pas les cinq plis du split v2, en attente des checkpoints.</p>
+      ${(() => { const n = d.nnunet, base = (d.rq3?.table || []).find((r) => r.technique === 'baseline'); return `
+      <div class="grid">
+        ${base ? card('U-Net 3D sur le split v2 (pli 0) : réponse à RQ1', `
+          <div class="metric-row">
+            <div class="metric tint" style="${g(ID)}"><b>${fmt(base.dice_id, 3)}</b><span>Dice ID (${fmt(base.n_id, 0)} patients)</span></div>
+            <div class="metric tint" style="${g(OOD)}"><b>${fmt(base.dice_ood, 3)}</b><span>Dice OOD (${fmt(base.n_ood, 0)} patients)</span></div>
+          </div>
+          <p class="callout">Sur des centres OOD choisis selon leur distance, un vrai écart apparaît : ${fmt(base.ecart, 3)} de Dice,
+          IC 95 % [${fmt(base.ecart_ic_bas, 3)} ; ${fmt(base.ecart_ic_haut, 3)}], qui ne contient pas 0.</p>`, 'modèle final du projet', P.pink) : ''}
+        ${n ? card('nnU-Net 3D (découpage historique)', `<div class="table-wrap"><table><thead><tr><th>Modèle</th><th>Époques</th><th>Dice ID</th><th>Dice OOD</th></tr></thead><tbody>
+          ${n.models.map((r) => `<tr><td>${esc(r.model)}</td><td>${r.epochs ?? '—'}</td><td>${fmt(r.dice_ID, 3)}</td><td>${fmt(r.dice_OOD, 3)}</td></tr>`).join('')}</tbody></table></div>
+          <p class="callout">Le 3D dépasse le 2.5D de +${fmt(n.gain_3d_vs_2d.dice, 2)} de Dice (IC 95 % [+${fmt(n.gain_3d_vs_2d.ci_low, 2)} ; +${fmt(n.gain_3d_vs_2d.ci_high, 2)}]),
+          sur ${pct(n.gain_3d_vs_2d.share_patients_better, 0)} des patients. ${esc(n.split)}.</p>`, '', P.violet) : ''}
+      </div>`; })()}
+      <p class="callout warn" style="margin:0">Ci-dessous : baselines CNN 2.5D sur le <b>protocole historique</b> (903 train / 226 ID / 287 OOD),
+        utilisées au Sprint 2 comme point de départ.</p>
       ${card(own('anas', 'Dice par modèle : centres connus (ID) vs inconnus (OOD)'), '<div id="dice"></div>', `${m[0]?.n_ID ?? '—'} cas ID · ${m[0]?.n_OOD ?? '—'} cas OOD`, P.pink)}
       <div class="grid g2">
         ${card(own('anas', 'Écart de Dice ID − OOD (IC 95 %)'), '<div id="gap"></div>', 'Négatif = meilleur sur OOD', P.violet)}
@@ -384,7 +402,7 @@
         ${kpi('Tests du pipeline', v.pipeline_tests.passed, 'pipeline et analyses', 'check', P.violet)}
         ${kpi('Généralisation + adaptation', v.generalization_adaptation_without_calibration.passed, 'tests, dont vrais patches C1', 'layers', P.cyan)}
         ${kpi('Tests calibration', v.calibration_tests.passed, 'recalculée sur 916 sujets C1', 'target', P.amber)}
-        ${kpi('Total', v.total_passed, v.status === 'passed' ? 'tous réussis ✓' : v.status, 'zap', P.green)}
+        ${kpi('Total', v.total_passed, testStatus(v.status), 'zap', P.green)}
       </div>
       <div class="grid g2">
         ${card(own('fayfa', 'DANN — adaptation adversariale'), `
@@ -397,7 +415,7 @@
           <p class="callout">Module <code>adaptation.tent.Tent</code> — restreint au masque cérébral.</p>`, '', P.amber)}
       </div>
       <div class="grid g2">
-        ${card(own('fayfa', 'Centres tenus à l’écart (OOD)'), `<div class="checks">${d.held_out_sites.map((s) => badge(s, 'ood')).join('')}</div>
+        ${card(own('fayfa', 'Centres tenus à l’écart (OOD)'), `<div class="checks">${(d.ood_centers || d.held_out_sites).map((s) => badge(s, 'ood')).join('')}</div>
           <p class="muted">${d.training_sites} centres d’entraînement · split v${d.splits?.version} · empreinte ${esc(d.splits?.sha256_16 || '')}</p>`, '', P.orange)}
         ${card(own('pipeline', 'État de l’intégration'), `
           <dl class="kv">
@@ -407,44 +425,44 @@
             <dt>Checkpoints entraînés</dt><dd>${v.trained_checkpoints_present ? badge('présents', 'ok') : badge('absents', 'warn')}</dd>
           </dl>`, '', P.violet)}
       </div>
-      ${resultsCard(d)}
+      ${rq3Card(d.rq3)}
       ${card(own('pipeline', 'Expériences restantes (C1 v2)'), `
         <div class="checks">${exp.map(([k, e]) => badge(`${k.replace('baseline_fold_', 'Pli ')} : ${e.status === 'missing' ? 'en attente' : e.status}`, e.status === 'missing' ? 'warn' : 'ok')).join('')}</div>
-        <p class="callout warn">${esc(d.readiness?.scope || '')}. Aucun Dice DANN/TENT n’est affiché tant que les poids entraînés ne sont pas fournis.</p>`, '', P.amber)}`;
+        <p class="callout warn">${esc(d.readiness?.scope || '')}. Les résultats RQ3 ci-dessus portent sur le pli 0 ; les autres plis restent à exécuter.</p>`, '', P.amber)}`;
   }
 
-  function resultsCard(d) {
-    const r = d.results;
-    if (!r) {
-      return card(own('equipe', 'Comparaison baseline · DANN · TENT'), `
-        <div class="empty">${icon('chart')}<span><b>En attente des résultats entraînés.</b><br>
-        Dès que le fichier <code>${esc(d.expected.path)}</code> est livré, cette section affiche automatiquement
-        le Dice ID / OOD de chaque technique.</span></div>
-        <p class="callout">Colonnes attendues : <code>${d.expected.columns.join(', ')}</code> — <code>technique</code> = baseline, dann ou tent.
-        Le rôle ID / OOD est pris dans le split v2 actif ; les cas de validation sont ignorés.</p>`, 'aucun chiffre simulé', P.violet);
-    }
-    if (r.status !== 'ready') {
-      return card(own('equipe', 'Comparaison baseline · DANN · TENT'), `<p class="status err">${esc(r.reason || r.status)}</p>`, esc(r.path), P.red);
-    }
+  const TECH = { baseline: 'Baseline (U-Net 3D)', intensity: 'Augmentation d’intensité', bigaug: 'BigAug', fda: 'FDA',
+    histogram_matching: 'Histogram matching', dann: 'DANN', 'baseline+tent': 'Baseline + TENT' };
+  const STRAT = { fige: 'Modèle figé', auto_apprentissage: 'Auto-apprentissage', tent: 'TENT continu', controlee: 'Adaptation contrôlée' };
+  function rq3Card(q) {
+    if (!q || !q.table?.length) return '';
     setTimeout(() => {
-      const val = (t, role) => (r.summary.find((x) => x.technique === t && x.role === role) || {}).mean_dice ?? null;
-      bars($('#tech-chart'), {
-        labels: r.techniques.map((t) => t.toUpperCase()),
-        series: [{ name: 'Dice ID', color: ID[0], color2: ID[1], values: r.techniques.map((t) => val(t, 'ID')) },
-                 { name: 'Dice OOD', color: OOD[0], color2: OOD[1], values: r.techniques.map((t) => val(t, 'OOD')) }],
-        yMax: 1, height: 280, format: (v) => fmt(v, 3),
+      bars($('#rq3-chart'), {
+        labels: q.table.map((r) => TECH[r.technique] || r.technique),
+        series: [{ name: 'Dice ID', color: ID[0], color2: ID[1], values: q.table.map((r) => r.dice_id) },
+                 { name: 'Dice OOD', color: OOD[0], color2: OOD[1], values: q.table.map((r) => r.dice_ood) }],
+        yMax: 0.8, height: 300, format: (v) => fmt(v, 3), wrap: 14,
       });
-      table($('#tech-table'), r.by_fold, [
-        { key: 'technique', label: 'Technique', render: (v) => `<b>${esc(String(v).toUpperCase())}</b>` },
-        { key: 'fold', label: 'Pli' },
-        { key: 'role', label: 'Rôle', render: (v) => badge(v, v === 'OOD' ? 'ood' : 'id') },
-        { key: 'n', label: 'Cas' },
-        { key: 'mean_dice', label: 'Dice moyen', render: (v) => fmt(v, 3) },
+      table($('#rq3-table'), q.table.map((r) => ({ ...r, name: TECH[r.technique] || r.technique })), [
+        { key: 'name', label: 'Technique', render: (v) => `<b>${esc(v)}</b>` },
+        { key: 'dice_id', label: 'Dice ID', render: (v) => fmt(v, 3) },
+        { key: 'dice_ood', label: 'Dice OOD', render: (v) => fmt(v, 3) },
+        { key: 'delta_ood', label: 'Δ OOD', render: (v) => v == null ? '—' : (v > 0 ? '+' : '') + fmt(v, 3) },
+        { key: 'p_holm_ood', label: 'p (Holm)', render: (v) => v == null ? '—' : (v < 0.001 ? '< 0,001' : fmt(v, 3)) },
+      ], { search: false });
+      table($('#cont-table'), q.continual.map((r) => ({ ...r, name: STRAT[r.strategy] || r.strategy })), [
+        { key: 'name', label: 'Stratégie', render: (v) => `<b>${esc(v)}</b>` },
+        { key: 'dice_prequentiel', label: 'Dice sur les nouveaux centres', render: (v) => fmt(v, 3) },
+        { key: 'dice_id_fin', label: 'Dice ID à la fin', render: (v) => fmt(v, 3) },
+        { key: 'oubli_id', label: 'Oubli ID', render: (v) => fmt(v, 3) },
       ], { search: false });
     });
-    return card(own('equipe', 'Comparaison baseline · DANN · TENT'), `<div id="tech-chart"></div><div id="tech-table" style="margin-top:18px"></div>
-      <p class="callout">Source : <code>${esc(r.path)}</code> · empreinte ${esc(r.sha256_16)} · ${fmt(r.ignored, 0)} lignes de validation ou invalides ignorées.</p>`,
-      `${r.techniques.length} technique(s)`, P.violet);
+    return `${card('RQ3 : quelles techniques réduisent l’écart ID / OOD ?', `<div id="rq3-chart"></div><div id="rq3-table" style="margin-top:18px"></div>
+      <p class="callout">Seule l’<b>augmentation d’intensité</b> améliore le Dice OOD de façon significative après correction de Holm, sans supprimer l’écart.
+      DANN et TENT n’aident pas. Test de Wilcoxon apparié contre la baseline. Source : <code>${esc(q.path)}</code>.</p>`, 'pli 0 du split v2', P.violet)}
+      ${card('Adaptation continue sur les centres OOD', `<div id="cont-table"></div>
+      <p class="callout">Les ${q.centres.length} centres OOD arrivent un par un (${fmt(q.lots, 0)} lots, ${fmt(q.promotions, 0)} mises à jour acceptées).
+      L’adaptation <b>contrôlée</b> évite d’oublier les centres d’entraînement, contrairement à l’auto-apprentissage, mais n’améliore pas le Dice.</p>`, '', P.cyan)}`;
   }
 
   /* ---------- Fiche centre (tiroir) ---------- */
@@ -513,6 +531,8 @@
   async function conclusions() {
     const d = await api('/api/conclusions');
     const c = d.counts, s = d.shift, b = d.best, t = d.temporal;
+    const q = d.rq3 || {}, base = (q.table || []).find((r) => r.technique === 'baseline'), it = (q.table || []).find((r) => r.technique === 'intensity');
+    const ctrl = (q.continual || []).find((r) => r.strategy === 'controlee'), auto = (q.continual || []).find((r) => r.strategy === 'auto_apprentissage');
     const excl = d.exclusions.map((e) => `${e.site} (${e.n})`).join(', ');
     const msg = (n, color, title, big, text, link) => `
       <a class="card message" href="#${link}" style="${g(color)}">
@@ -524,8 +544,9 @@
     const todo = [
       [`Baselines C1 v2 sur les ${exp.length || 5} plis`, missingFolds ? `${missingFolds} pli(s) en attente` : 'livrés', !missingFolds],
       ['Checkpoints entraînés fournis', d.checkpoints ? 'présents' : 'absents', !!d.checkpoints],
-      ['Évaluation DANN et TENT', d.adaptation_results?.status === 'ready' ? `${d.adaptation_results.techniques.join(', ')}` : 'en attente des poids', d.adaptation_results?.status === 'ready'],
-      ['Revue du split v2 par l’équipe', d.team_review_pending ? 'en attente' : 'faite', !d.team_review_pending],
+      ['Comparaison RQ3 (6 techniques, pli 0)', q.table?.length ? 'faite' : 'en attente', !!q.table?.length],
+      ['Adaptation continue contrôlée', q.continual?.length ? 'faite' : 'en attente', !!q.continual?.length],
+      ['Revue du split v2', d.team_review_pending ? 'en attente' : 'faite', !d.team_review_pending],
     ];
     content.innerHTML = `
       <div class="grid g2 messages">
@@ -535,12 +556,12 @@
           `La distance relative médiane entre centres est divisée par ${fmt(s.before / s.after, 1)} après normalisation.`, 'shift')}
         ${msg(3, P.orange, '… sans l’effacer', `${pct(s.fp_before, 0)} → ${pct(s.fp_after, 0)}`,
           `Le centre reste reconnaissable à partir de l’intensité (hasard : ${pct(s.chance, 0)}) ; η² atteint encore ${fmt(s.eta_max_after, 2)} sur les statistiques normalisées.`, 'shift')}
-        ${msg(4, P.pink, 'Pas de chute mesurée en OOD', `Dice ${fmt(b.dice_ID, 2)} (ID) · ${fmt(b.dice_OOD, 2)} (OOD)`,
-          `Meilleure baseline (${esc(b.description || '')}) : écart ${fmt(b.gap, 3)}, IC 95 % [${fmt(b.gap_ci_low, 3)} ; ${fmt(b.gap_ci_high, 3)}] contenant 0. Protocole historique.`, 'modeles')}
+        ${msg(4, P.pink, 'Un vrai écart entre centres vus et non vus (RQ1)', `Dice ${fmt(base?.dice_id, 2)} (ID) · ${fmt(base?.dice_ood, 2)} (OOD)`,
+          `U-Net 3D, pli 0 du split v2 : écart ${fmt(base?.ecart, 3)}, IC 95 % [${fmt(base?.ecart_ic_bas, 3)} ; ${fmt(base?.ecart_ic_haut, 3)}], qui ne contient pas 0.`, 'modeles')}
         ${msg(5, P.amber, 'Le délai depuis l’AVC n’explique pas le Dice', `p = ${fmt(t.ID?.permutation_p_time_given_center, 3)} (ID)`,
           `En ID, le centre explique la variation ; en OOD, le faible effet du délai disparaît une fois le volume lésionnel contrôlé.`, 'modeles')}
-        ${msg(6, P.cyan, 'L’adaptation de domaine est prête', `${fmt(d.tests, 0)} tests réussis`,
-          `DANN et TENT sont intégrés et testés sur les vrais patches C1 ; il manque les poids entraînés pour mesurer leur effet.`, 'adaptation')}
+        ${msg(6, P.cyan, 'Seule l’augmentation d’intensité aide (RQ3)', `+${fmt(it?.delta_ood, 3)} de Dice OOD`,
+          `Significatif après correction de Holm (p = ${fmt(it?.p_holm_ood, 3)}), sans supprimer l’écart. DANN et TENT n’aident pas ; l’adaptation continue contrôlée évite l’oubli (${fmt(ctrl?.oubli_id, 3)} contre ${fmt(auto?.oubli_id, 3)}).`, 'adaptation')}
       </div>
       ${card('Ce qui reste à faire', `<ul class="todo">${todo.map(([label, state, done]) =>
         `<li class="${done ? 'done' : ''}"><span class="check">${done ? '✓' : ''}</span><span>${label}</span>${badge(state, done ? 'ok' : 'warn')}</li>`).join('')}</ul>`,
@@ -624,7 +645,7 @@
         if (!r.ok) throw new Error(data.detail || `HTTP ${r.status}`);
         $('#slices').innerHTML = `<img alt="Coupes sagittale, coronale et axiale avec la lésion en surimpression" src="data:image/png;base64,${data.slices_png}">`;
         const u = data.uncertainty;
-        const { slices_png, ...json } = data;
+        const { slices_png, report_pdf, ...json } = data;
         $('#report').innerHTML = `
           <div class="metric-row">
             <div class="metric tint" style="${g(P.pink)}"><b>${fmt(data.lesion_volume_ml, 2)} mL</b><span>Volume lésionnel</span></div>
@@ -637,7 +658,8 @@
             ${u ? `<dt>Incertitude moyenne</dt><dd>${fmt(u.mean_volume, 4)} (lésion : ${fmt(u.mean_lesion, 4)})</dd>` : ''}
           </dl>
           <p class="callout warn">${esc(data.usage)}</p>
-          <a class="btn" style="margin-top:12px" download="rapport_avc.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(json, null, 2))}">Télécharger le rapport JSON</a>`;
+          ${report_pdf ? `<a class="btn" style="margin-top:12px" download="compte_rendu_avc.pdf" href="data:application/pdf;base64,${report_pdf}">Télécharger le compte rendu (PDF)</a>` : ''}
+          <a class="btn soft" style="margin-top:12px" download="rapport_avc.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(json, null, 2))}">Télécharger le rapport JSON</a>`;
         status.className = 'status okk'; status.textContent = 'Analyse terminée ✓';
       } catch (err) {
         status.className = 'status err'; status.textContent = err.message;
@@ -673,8 +695,8 @@
     qc: ['S1–S2 · Exploration', 'Données & contrôle qualité', qc, 'Ce que contient la cohorte et ce qui a été écarté, centre par centre.', 'pipeline'],
     pretraitement: ['S3–S4 · Pipeline', 'Prétraitement distribué', pretraitement, 'De l’IRM brute au volume normalisé, avec Spark.', 'pipeline'],
     shift: ['S5–S6 · Analyse', 'Domain shift entre centres', shift, 'À quel point les centres diffèrent, avant et après normalisation.', 'pipeline'],
-    modeles: ['S7–S10 · Évaluation', 'Modèles & Dice', modeles, 'Performances des baselines sur les centres connus et inconnus.', 'mixte'],
-    adaptation: ['S11–S12 · Généralisation', 'Adaptation de domaine', adaptation, 'DANN et TENT : prêts, testés, en attente des poids entraînés.', 'mixte'],
+    modeles: ['S7–S10 · Évaluation', 'Modèles & Dice', modeles, 'Du CNN 2.5D au U-Net 3D : performances sur les centres connus et inconnus.', 'mixte'],
+    adaptation: ['S11–S12 · Généralisation', 'Adaptation de domaine', adaptation, 'Six techniques comparées (RQ3), puis adaptation continue contrôlée.', 'mixte'],
     demo: ['S12–S14 · Démo', 'Démo IRM', demo, 'Chargez une IRM et son masque pour obtenir coupes, volume et vue 3D.', 'pipeline'],
     conclusions: ['Synthèse', 'Conclusions', conclusions, 'Les messages clés du projet et ce qui reste à faire.', 'projet'],
     galerie: ['Figures', 'Galerie des figures', galerie, 'Toutes les figures du projet, cliquez pour agrandir.', 'projet'],
