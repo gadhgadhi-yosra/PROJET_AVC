@@ -1,5 +1,16 @@
-gradio>=6,<7
-nibabel>=5.3,<6
-numpy>=2,<3
-matplotlib>=3.9,<4
+# Environnement de la démo et du frontend (Python 3.12), versions de demo/requirements.lock.txt.
+#   py -3.12 -m venv .venv-demo
+#   .venv-demo\Scripts\python.exe -m pip install -r demo\requirements.txt
+# Le fichier verrouillé complet (dépendances transitives comprises) reste demo/requirements.lock.txt.
+gradio==6.31.0
+nibabel==5.5.0
+numpy==2.5.4
+matplotlib==3.11.2
+
+# Frontend (frontend/server.py) et ses tests (fastapi.testclient demande httpx)
+fastapi==0.162.4
+uvicorn==0.54.0
+python-multipart==0.0.33   # envoi de fichiers (UploadFile)
+httpx==0.28.1
+
 # ANTsPy pour le recalage : utiliser l'environnement .venv-spark existant.
