@@ -168,7 +168,8 @@ def train(a):
               "ood_limit": a.ood_limit, "val_limit": a.val_limit, "planner": PLANNERS[a.model],
               "resume_from": a.resume_from, "gpu_memory_target": a.gpu_memory_target,
               "batch_size": a.batch_size, "compile": a.compile, "save_every": a.save_every, "keep_latest": True,
-              "restart": a.restart or None, "warmup": a.warmup, "oversample": a.oversample, "val_iters": a.val_iters}
+              "restart": a.restart or None, "warmup": a.warmup, "oversample": a.oversample, "val_iters": a.val_iters,
+              "seed": a.seed}
     config = {k: v for k, v in config.items() if v is not None}
     code = with_extras((HERE / "kernel_train.py").read_text(encoding="utf-8"))
     code = code.replace("CONFIG = {}  # __CONFIG__", f"CONFIG = json.loads({json.dumps(config)!r})")  # JSON, not a literal: true/false/null
@@ -432,6 +433,7 @@ if __name__ == "__main__":
     t.add_argument("--warmup", type=int, help="linear LR warm-up epochs")
     t.add_argument("--oversample", type=float, help="foreground oversampling fraction (default 0.33)")
     t.add_argument("--val-iters", type=int, help="pseudo-Dice iterations per epoch (default 50)")
+    t.add_argument("--seed", type=int, default=2026, help="random seed passed to the trainer as NNK_SEED")
     t.set_defaults(f=train)
     for c, f in (("status", status), ("fetch", fetch), ("watch", watch), ("log", log), ("mlflow", mlflow_log)):
         q = sp.add_parser(c)
