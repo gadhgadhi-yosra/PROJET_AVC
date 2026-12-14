@@ -1,4 +1,4 @@
-# Runs `run.py upload-data` detached from any terminal / Claude session and
+# Runs `run.py upload-data` detached from any terminal session and
 # retries until it succeeds (the Kaggle CLI skips files that are already sent).
 # Progress: kaggle\upload.log   Stop: delete kaggle\upload.pid's process tree
 #   taskkill /PID (Get-Content kaggle\upload.pid) /T /F

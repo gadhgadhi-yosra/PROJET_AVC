@@ -1,5 +1,5 @@
 {
-  "checkpoint": "/kaggle/input/notebooks/fayfahachicha/rq3-baseline-fp32-pli0/runs/unet3d_baseline_pli0/best.pt",
+  "checkpoint": "/kaggle/input/notebooks/<identifiant-kaggle>/rq3-baseline-fp32-pli0/runs/unet3d_baseline_pli0/best.pt",
   "technique": "baseline",
   "fold": 0,
   "subjects_per_center": 24,
