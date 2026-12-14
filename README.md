@@ -122,6 +122,10 @@ $env:AVC_PREDICT_ADAPTER = "c8_bridge:predict"               # facultatif : segm
 Détails (atlas, alerte d'atypie, Docker, vidéo de secours) : [`demo/README.md`](demo/README.md) et
 [`frontend/README.md`](frontend/README.md).
 
+Les commandes nnU-Net et `analyse_echecs` ci-dessus n'ont pas été relancées sur cette machine : elles
+demandent les données ATLAS prétraitées et, pour nnU-Net, un GPU Kaggle. Elles sont reprises telles quelles
+de [`baselines/kaggle/README.md`](baselines/kaggle/README.md) et de la documentation de `adaptation/analyse_echecs.py`.
+
 ## Tests
 
 ```powershell
