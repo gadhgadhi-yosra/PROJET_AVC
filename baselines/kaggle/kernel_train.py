@@ -45,7 +45,8 @@ def env():
     e = dict(os.environ, nnUNet_raw=str(RAW.parent), nnUNet_preprocessed=str(PREP.parent),
              nnUNet_results=str(RESULTS), nnUNet_n_proc_DA=str(CONFIG.get("n_proc_da", 4)),
              nnUNet_compile="t" if CONFIG.get("compile") else "f", PYTHONUNBUFFERED="1")
-    for k in ("EPOCHS", "HOURS", "LR", "ITERS", "SAVE_EVERY", "TTA", "RESTART", "WARMUP", "OVERSAMPLE", "VAL_ITERS"):
+    for k in ("EPOCHS", "HOURS", "LR", "ITERS", "SAVE_EVERY", "TTA", "RESTART", "WARMUP", "OVERSAMPLE", "VAL_ITERS",
+              "SEED"):
         if CONFIG.get(k.lower()) is not None:
             v = CONFIG[k.lower()]
             e["NNK_" + k] = str(int(v) if isinstance(v, bool) or k == "TTA" else v)

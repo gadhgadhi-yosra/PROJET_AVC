@@ -13,11 +13,26 @@ kernel_train.py; every setting comes from environment variables so a new run onl
   NNK_WARMUP      linear LR warm-up over this many epochs after the (re)start (default 0)
   NNK_OVERSAMPLE  fraction of patches forced to contain foreground (nnU-Net default 0.33)
   NNK_VAL_ITERS   pseudo-Dice validation iterations per epoch (nnU-Net default 50)
+  NNK_SEED        random seed (default 2026) for Python, NumPy and PyTorch, set before the network is built.
+                  It fixes the weight initialisation and the main-process draws; nnU-Net's multi-process data
+                  augmentation and cuDNN are not made deterministic, so two runs are not bit-for-bit identical.
+                  The published runs (final-*, opt-*) were trained before this option, without a fixed seed.
 """
 import os
+import random
 from time import time
 
+import numpy as np
 import torch
+
+DEFAULT_SEED = 2026
+
+
+def seed_everything(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
 from nnunetv2.training.nnUNetTrainer.nnUNetTrainer import nnUNetTrainer
 
 
@@ -49,6 +64,8 @@ class RestartPolyLR:
 class nnUNetTrainer_Kaggle(nnUNetTrainer):
     # explicit signature: nnUNetTrainer.__init__ reads the subclass's parameter names (no *args/**kwargs)
     def __init__(self, plans, configuration, fold, dataset_json, device=torch.device("cuda")):
+        self.seed = int(os.environ.get("NNK_SEED", DEFAULT_SEED))
+        seed_everything(self.seed)
         super().__init__(plans, configuration, fold, dataset_json, device)
         self.num_epochs = int(os.environ.get("NNK_EPOCHS", 1000))
         self.initial_lr = float(os.environ.get("NNK_LR", 1e-2))
@@ -76,7 +93,8 @@ class nnUNetTrainer_Kaggle(nnUNetTrainer):
             self.lr_scheduler = RestartPolyLR(self.optimizer, self.initial_lr, e0, self.num_epochs, self.warmup)
         self.print_to_log_file(f"NNK: start epoch {self._e0}, lr {self.initial_lr}, restart {self.restart}, warmup "
                                f"{self.warmup}, oversample {self.oversample_foreground_percent}, val iters "
-                               f"{self.num_val_iterations_per_epoch}, tta {self.tta}, budget {self.budget_s / 3600:.2f} h")
+                               f"{self.num_val_iterations_per_epoch}, tta {self.tta}, budget {self.budget_s / 3600:.2f} h, "
+                               f"seed {self.seed}")
 
     def on_epoch_end(self):
         super().on_epoch_end()  # increments current_epoch

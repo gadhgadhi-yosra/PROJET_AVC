@@ -71,5 +71,11 @@ REF_A=final-unet REF_B=final-resenc py -3.10 kaggle/report_figures.py report_opt
 py -3.10 kaggle/report_opt_pdf.py report.pdf
 ```
 
+Seed: `run.py train` passes `--seed` (default 2026) to the trainer as `NNK_SEED`, which seeds Python, NumPy and
+PyTorch before the network is built. This fixes the weight initialisation and the main-process draws, but nnU-Net's
+multi-process data augmentation and cuDNN stay non-deterministic, so a rerun is close to, not identical with, the
+original. The published runs (`final-*`, `opt-*`) were trained before this option, without a fixed seed; the
+committed `kernels/` are the exact kernels that produced them and are kept unchanged.
+
 Paths assume this folder sits next to `nnunet_full/` and `nnUNet_raw/` (as in `baselines/`). A Kaggle session
 stops after 12 h; check your weekly GPU quota before pushing (`launch_opt.py` waits for it).
