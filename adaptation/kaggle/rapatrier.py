@@ -1,6 +1,6 @@
 """Rapatrie les sorties légères d'un kernel Kaggle terminé, puis refait l'agrégation RQ3 et l'analyse des échecs.
 
-    .venv-dl\\Scripts\\python -m adaptation.kaggle.rapatrier fayfahachicha/rq3-bigaug-pli0
+    .venv-dl\\Scripts\\python -m adaptation.kaggle.rapatrier <identifiant-kaggle>/rq3-bigaug-pli0
 
 1. Vérifie que le kernel est COMPLETE (sinon : arrêt, rien n'est téléchargé ni recalculé).
 2. Télécharge les seuls .csv, .json, .log et .txt (jamais les .pt) dans data/kaggle_sorties/<slug>/.

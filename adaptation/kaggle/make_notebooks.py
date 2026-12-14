@@ -3,13 +3,15 @@
     .venv-dl\\Scripts\\python adaptation\\kaggle\\make_notebooks.py
     .venv-dl\\Scripts\\python adaptation\\kaggle\\make_notebooks.py --kernels-dir data\\kaggle_kernels --colab-dir data\\colab
 
-- `adaptation/kaggle/*.ipynb` : copies de référence (Kaggle), sans contrôle de commit ;
+- `adaptation/kaggle/*.ipynb` : copies de référence (Kaggle), chacune épinglée sur le commit du code qui a
+  produit la run publiée (PINNED) : leur VERSION.json doit porter ce commit (voir build_code_dataset.py --commit) ;
 - `--kernels-dir` : un dossier par notebook Kaggle (runs de ASSIGNMENT["kaggle"] et adaptation continue), avec
   kernel-metadata.json pour `kaggle kernels push` ;
 - `--colab-dir` : `<slug>.ipynb` pour Google Colab (runs de ASSIGNMENT["colab"] et adaptation continue) :
   datasets téléchargés par l'API Kaggle (jeton dans les secrets Colab), sorties et checkpoints sur Google Drive
   (MyDrive/PROJET_AVC/<slug>/), reprise automatique depuis last.pt (`--resume`, même trajectoire).
-Ces copies contrôlent que VERSION.json du dataset de code porte le commit HEAD.
+Ces copies contrôlent par défaut le commit épinglé de chaque run ; `--commit HEAD` (ou un commit donné) pour une
+nouvelle run. Le compte Kaggle vient de `--username`, de KAGGLE_USERNAME ou de kaggle.json (jamais du code).
 
 Même réglage partout : code du dataset privé `projet-avc-code` (voir build_code_dataset.py), données du dataset
 privé `atlas-c1-processed`, cherchés récursivement sous le dossier d'entrée ; fp32, pli 0, graine 2026, 4 workers.
@@ -19,8 +21,13 @@ import json
 import subprocess
 from pathlib import Path
 
+try:
+    from adaptation.kaggle.compte import kaggle_username
+except ModuleNotFoundError:  # lancé comme script : python adaptation\kaggle\make_notebooks.py
+    from compte import kaggle_username
+
 HERE = Path(__file__).resolve().parent
-USERNAME = "fayfahachicha"
+USERNAME = None  # compte Kaggle : --username, sinon KAGGLE_USERNAME ou kaggle.json (voir account())
 DATASET = "atlas-c1-processed"
 CODE_DATASET = "projet-avc-code"
 FOLD, SEED = 0, 2026
@@ -43,6 +50,15 @@ ASSIGNMENT = {"kaggle": ["baseline", "fda", "intensity", "bigaug"], "colab": ["d
 # Baseline fp32 et DANN v2 (classifieur normalisé, poids 0,1) : slugs propres, jamais les sorties des anciennes runs.
 SLUGS = {"baseline": f"rq3-baseline-fp32-pli{FOLD}", "dann": f"rq3-dann-v2-pli{FOLD}"}
 CONTINUAL = ("07_adaptation_continue", f"rq3-adaptation-continue-pli{FOLD}")
+# Commit du code (VERSION.json du dataset projet-avc-code) de chaque run publiée, relevé dans le fichier
+# version_code.json (ou PROJET_AVC/VERSION.json) de ses sorties Kaggle : data/kaggle_sorties/<slug>/.
+PINNED = {"baseline": "5e5c4dc", "intensity": "7449c49", "bigaug": "7449c49", "fda": "b34d483",
+          "histogram_matching": "dbf2f28", "dann": "7449c49", "continual": "7449c49", "diag": "55ca5a7"}
+
+
+def account():
+    """Compte Kaggle des notebooks et métadonnées générés ; jamais écrit en dur."""
+    return USERNAME or kaggle_username()
 
 
 def kernel_slug(technique):
@@ -306,7 +322,7 @@ def setup_cells(commit=None):
 
 def colab_cells(slug):
     return [code(COLAB_KEEPALIVE), code(fill(COLAB_SETUP, SLUG=slug)),
-            code(fill(COLAB_DOWNLOAD, USER=USERNAME, CODE_DATASET=CODE_DATASET, DATASET=DATASET))]
+            code(fill(COLAB_DOWNLOAD, USER=account(), CODE_DATASET=CODE_DATASET, DATASET=DATASET))]
 
 
 def notebook_metadata(colab=False):
@@ -411,7 +427,7 @@ de Wasserstein entre histogrammes d'intensité (`center_distance()`, analysis/).
 {where}
 """),
         *(colab_cells(slug) if colab else []),
-        *([code(fill(COLAB_BASELINE, USER=USERNAME, BASELINE=baseline, FOLD=FOLD))] if colab else []),
+        *([code(fill(COLAB_BASELINE, USER=account(), BASELINE=baseline, FOLD=FOLD))] if colab else []),
         *setup_cells(commit),
         code(fill(CONTINUAL_RUN, BASELINE=baseline, FOLD=FOLD)),
         code(CONTINUAL_MAIN),
@@ -422,7 +438,7 @@ de Wasserstein entre histogrammes d'intensité (`center_distance()`, analysis/).
 # --- Reprise sur Kaggle d'une run interrompue ailleurs (DANN v2 coupée sur Colab) ---
 
 RESUME = dict(name="08_dann_reprise", slug=f"rq3-dann-v2-reprise-pli{FOLD}", technique="dann",
-              checkpoints=f"rq3-dann-v2-checkpoints-pli{FOLD}", commit="7449c49", code_version=8)
+              checkpoints=f"rq3-dann-v2-checkpoints-pli{FOLD}", commit=PINNED["dann"], code_version=8)
 
 RESUME_SETUP = '''
 # Checkpoints de la run interrompue (dataset privé @@CHECKPOINTS@@) copiés dans le dossier de la run ; contrôles
@@ -571,7 +587,7 @@ des valeurs attendues.
 
 def resume_metadata():
     metadata = kernel_metadata(RESUME["name"], RESUME["slug"], code_version=RESUME["code_version"])
-    metadata["dataset_sources"].append(f"{USERNAME}/{RESUME['checkpoints']}")
+    metadata["dataset_sources"].append(f"{account()}/{RESUME['checkpoints']}")
     return metadata
 
 
@@ -608,11 +624,12 @@ def kernel_metadata(name, slug, kernel_sources=(), code_version=None):
 
     code_version : numéro de version du dataset de code à attacher (défaut : la dernière).
     """
-    code_source = f"{USERNAME}/{CODE_DATASET}" + (f"/{code_version}" if code_version else "")
-    return {"id": f"{USERNAME}/{slug}", "title": slug, "code_file": f"{name}.ipynb", "language": "python",
+    user = account()
+    code_source = f"{user}/{CODE_DATASET}" + (f"/{code_version}" if code_version else "")
+    return {"id": f"{user}/{slug}", "title": slug, "code_file": f"{name}.ipynb", "language": "python",
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_tpu": False,
-            "enable_internet": True, "dataset_sources": [f"{USERNAME}/{DATASET}", code_source],
-            "competition_sources": [], "kernel_sources": [f"{USERNAME}/{slug}" for slug in kernel_sources]}
+            "enable_internet": True, "dataset_sources": [f"{user}/{DATASET}", code_source],
+            "competition_sources": [], "kernel_sources": [f"{user}/{slug}" for slug in kernel_sources]}
 
 
 def write_notebook(path, content):
@@ -632,47 +649,54 @@ def main():
     parser.add_argument("--kernels-dir", type=Path, help="dossiers kaggle kernels push (runs Kaggle)")
     parser.add_argument("--colab-dir", type=Path, help="notebooks Google Colab (<slug>.ipynb)")
     parser.add_argument("--commit", help="commit(s) accepté(s) dans VERSION.json, séparés par des virgules, par ordre "
-                                          "de préférence (défaut : HEAD)")
+                                          "de préférence, ou HEAD (défaut : le commit épinglé de chaque run, PINNED)")
+    parser.add_argument("--username", help="compte Kaggle (défaut : KAGGLE_USERNAME, puis kaggle.json)")
     parser.add_argument("--code-version", type=int, help="kernels Kaggle : version du dataset de code à attacher")
     parser.add_argument("--dann-resume", type=Path, help="dossier du kernel de reprise de DANN v2 (seul généré)")
     args = parser.parse_args()
+    global USERNAME
+    USERNAME = args.username
     if args.dann_resume:
         write_kernel(args.dann_resume, RESUME["name"], resume_notebook(RESUME["commit"]), resume_metadata())
         print(args.dann_resume, RESUME["slug"], "commit attendu", RESUME["commit"])
         return
     for name, technique, title, duration in RUNS:
-        write_notebook(HERE / f"{name}.ipynb", notebook(name, technique, title, duration))
-    write_notebook(HERE / f"{CONTINUAL[0]}.ipynb", continual_notebook())
-    write_notebook(HERE / f"{DIAG[0]}.ipynb", diag_notebook())
+        write_notebook(HERE / f"{name}.ipynb", notebook(name, technique, title, duration, PINNED[technique]))
+    write_notebook(HERE / f"{CONTINUAL[0]}.ipynb", continual_notebook(PINNED["continual"]))
+    write_notebook(HERE / f"{DIAG[0]}.ipynb", diag_notebook(PINNED["diag"]))
     print("Notebooks de référence :", HERE)
     if not (args.kernels_dir or args.colab_dir):
         return
-    commit = args.commit or subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short",
-                                            "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
-    commit = tuple(commit.split(",")) if "," in commit else commit
+    commit = args.commit
+    if commit == "HEAD":
+        commit = subprocess.run(["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--short", "HEAD"],
+                                check=True, capture_output=True, text=True).stdout.strip()
+    if commit and "," in commit:
+        commit = tuple(commit.split(","))
+    pinned = lambda key: commit or PINNED[key]  # commit demandé, sinon celui de la run publiée
     by_technique = {technique: (name, title, duration) for name, technique, title, duration in RUNS}
     if args.kernels_dir:
         for technique in ASSIGNMENT["kaggle"]:
             if technique == "baseline":
                 continue  # déjà poussée (rq3-baseline-fp32-pli0, version 1) ; dossier 00_baseline inchangé
             name, title, duration = by_technique[technique]
-            write_kernel(args.kernels_dir / name, name, notebook(name, technique, title, duration, commit),
+            write_kernel(args.kernels_dir / name, name, notebook(name, technique, title, duration, pinned(technique)),
                          kernel_metadata(name, kernel_slug(technique), code_version=args.code_version))
             print(args.kernels_dir / name, kernel_slug(technique))
         name, slug = CONTINUAL
-        write_kernel(args.kernels_dir / name, name, continual_notebook(commit),
+        write_kernel(args.kernels_dir / name, name, continual_notebook(pinned("continual")),
                      kernel_metadata(name, slug, kernel_sources=[kernel_slug("baseline")], code_version=args.code_version))
         print(args.kernels_dir / name, slug)
     if args.colab_dir:
         for technique in ASSIGNMENT["colab"]:
             name, title, duration = by_technique[technique]
             path = args.colab_dir / f"{kernel_slug(technique)}.ipynb"
-            write_notebook(path, notebook(name, technique, title, duration, commit, colab=True))
+            write_notebook(path, notebook(name, technique, title, duration, pinned(technique), colab=True))
             print(path)
         path = args.colab_dir / f"{CONTINUAL[1]}.ipynb"
-        write_notebook(path, continual_notebook(commit, colab=True))
+        write_notebook(path, continual_notebook(pinned("continual"), colab=True))
         print(path)
-    print("Commit attendu dans VERSION.json :", commit)
+    print("Commit attendu dans VERSION.json :", commit or "commit épinglé de chaque run (PINNED)")
 
 
 if __name__ == "__main__":
