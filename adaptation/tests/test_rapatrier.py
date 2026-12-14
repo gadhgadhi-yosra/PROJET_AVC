@@ -38,10 +38,10 @@ def test_kernel_non_termine(tmp_path, monkeypatch):
 
     def fake(*args):
         calls.append(args)
-        return 'fayfahachicha/rq3-bigaug-pli0 has status "KernelWorkerStatus.RUNNING"'
+        return 'compte-test/rq3-bigaug-pli0 has status "KernelWorkerStatus.RUNNING"'
 
     monkeypatch.setattr(rapatrier, "kaggle", fake)
     with pytest.raises(SystemExit, match="pas terminé"):
-        rapatrier.fetch("fayfahachicha/rq3-bigaug-pli0", tmp_path)
-    assert calls == [("kernels", "status", "fayfahachicha/rq3-bigaug-pli0")]
+        rapatrier.fetch("compte-test/rq3-bigaug-pli0", tmp_path)
+    assert calls == [("kernels", "status", "compte-test/rq3-bigaug-pli0")]
     assert not any(tmp_path.iterdir())

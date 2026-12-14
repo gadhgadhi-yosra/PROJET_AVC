@@ -30,12 +30,20 @@ print({'progression': 200, 'heures': 0.05, 's_par_iteration': 0.5, 'perte': 1.1,
 '''
 
 
+@pytest.fixture(autouse=True)
+def compte_kaggle(tmp_path, monkeypatch):
+    """Compte fictif : aucun compte réel dans les tests, aucun kaggle.json de la machine lu."""
+    monkeypatch.setenv("KAGGLE_USERNAME", "compte-test")  # lu par main() sans --username
+    monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(tmp_path / "kaggle_config"))
+    monkeypatch.setattr(mk, "USERNAME", "compte-test")  # les tests Colab retirent KAGGLE_USERNAME de l'environnement
+
+
 @pytest.fixture
 def kaggle(tmp_path, monkeypatch):
     """Données montées sous datasets/<propriétaire>/<slug>/ (cas d'un dataset partagé), code en .zip ailleurs."""
     from generalization.synthetic import write_processed_dataset
     root, splits = write_processed_dataset(tmp_path / "source" / "processed")
-    data = tmp_path / "input" / "datasets" / "fayfahachicha" / "atlas-c1-processed"
+    data = tmp_path / "input" / "datasets" / "compte-test" / "atlas-c1-processed"
     for folder in root.iterdir():
         if folder.is_dir():
             shutil.copytree(folder, data / "processed_partie1" / "processed" / folder.name)
@@ -108,9 +116,9 @@ def test_fichiers_generes(tmp_path, monkeypatch):
     assert colab == ["rq3-adaptation-continue-pli0.ipynb", "rq3-dann-v2-pli0.ipynb", "rq3-histogram-matching-pli0.ipynb"]
     kernels = {path.parent.name: json.loads(path.read_text()) for path in (tmp_path / "k").rglob("kernel-metadata.json")}
     assert set(kernels) == {"01_intensite", "02_bigaug", "03_fda", "07_adaptation_continue"}
-    assert kernels["02_bigaug"]["id"] == "fayfahachicha/rq3-bigaug-pli0"
-    assert kernels["01_intensite"]["id"] == "fayfahachicha/rq3-intensity-pli0"
-    assert kernels["07_adaptation_continue"]["kernel_sources"] == ["fayfahachicha/rq3-baseline-fp32-pli0"]
+    assert kernels["02_bigaug"]["id"] == "compte-test/rq3-bigaug-pli0"
+    assert kernels["01_intensite"]["id"] == "compte-test/rq3-intensity-pli0"
+    assert kernels["07_adaptation_continue"]["kernel_sources"] == ["compte-test/rq3-baseline-fp32-pli0"]
     kaggle_cells = "".join(map("".join, (c["source"] for c in json.loads(
         (tmp_path / "k" / "01_intensite" / "01_intensite.ipynb").read_text(encoding="utf-8"))["cells"])))
     assert "--resume\"]" not in kaggle_cells and "google.colab" not in kaggle_cells  # Kaggle : comme avant
@@ -212,7 +220,7 @@ def test_commits_acceptes_par_ordre_de_preference(kaggle):
 
 def test_version_du_code_epinglee():
     metadata = mk.kernel_metadata("01_intensite", "rq3-intensity-pli0", code_version=7)
-    assert metadata["dataset_sources"] == ["fayfahachicha/atlas-c1-processed", "fayfahachicha/projet-avc-code/7"]
+    assert metadata["dataset_sources"] == ["compte-test/atlas-c1-processed", "compte-test/projet-avc-code/7"]
 
 
 # --- Reprise sur Kaggle de DANN v2 coupée sur Colab ---
@@ -314,7 +322,7 @@ def test_reprise_dann_checkpoint_altere(reprise):
 
 def test_reprise_dann_metadonnees():
     metadata = mk.resume_metadata()
-    assert metadata["id"] == "fayfahachicha/rq3-dann-v2-reprise-pli0" and metadata["code_file"] == "08_dann_reprise.ipynb"
-    assert metadata["dataset_sources"] == ["fayfahachicha/atlas-c1-processed", "fayfahachicha/projet-avc-code/8",
-                                           "fayfahachicha/rq3-dann-v2-checkpoints-pli0"]
+    assert metadata["id"] == "compte-test/rq3-dann-v2-reprise-pli0" and metadata["code_file"] == "08_dann_reprise.ipynb"
+    assert metadata["dataset_sources"] == ["compte-test/atlas-c1-processed", "compte-test/projet-avc-code/8",
+                                           "compte-test/rq3-dann-v2-checkpoints-pli0"]
     assert metadata["is_private"] and metadata["enable_gpu"] and mk.RESUME["commit"] == "7449c49"

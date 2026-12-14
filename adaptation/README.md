@@ -70,21 +70,43 @@ Chaque notebook s'arrête avec un message clair sans GPU, cherche récursivement
 ```powershell
 .venv-dl\Scripts\python adaptation\kaggle\make_notebooks.py --kernels-dir data\kaggle_kernels   # un dossier par notebook
 kaggle kernels push -p data\kaggle_kernels\03_fda --accelerator NvidiaTeslaT4 -t 43200
-kaggle kernels output fayfahachicha/rq3-fda-pli0 -p data\kaggle_sorties\rq3-fda-pli0   # à la fin
+kaggle kernels output <identifiant-kaggle>/rq3-fda-pli0 -p data\kaggle_sorties\rq3-fda-pli0   # à la fin
 .venv-dl\Scripts\python -m adaptation.aggregate_rq3 data\kaggle_sorties                  # tableau RQ3 et figures
 ```
 
-`kernel-metadata.json` : notebook privé, GPU, Internet, datasets `fayfahachicha/atlas-c1-processed` et `fayfahachicha/projet-avc-code`. Le CLI Kaggle 2.2.5 s'installe avec `uv tool install kaggle --with six` (dépendance `six` oubliée par le paquet) ; sous Windows, lancer `kaggle datasets create` depuis le dossier du dataset (`-p .`), sinon le CLI échoue sur un nom de fichier temporaire.
+**Compte Kaggle** : jamais écrit dans le code. Il vient de `--username`, sinon de la variable `KAGGLE_USERNAME`, sinon du
+champ `username` de `kaggle.json` (`KAGGLE_CONFIG_DIR`, défaut `%USERPROFILE%\.kaggle`), comme pour le CLI Kaggle
+(`kaggle/compte.py`).
+
+**Commits épinglés** : chaque notebook n'accepte que le code (`VERSION.json` du dataset `projet-avc-code`) du commit
+qui a produit la run publiée, relevé dans les sorties de la run (`make_notebooks.PINNED`). `--commit HEAD`, ou un
+commit donné, pour une nouvelle run.
+
+| Notebook | Run publiée | Commit du code |
+|---|---|---|
+| `00_baseline` | `rq3-baseline-fp32-pli0` | `5e5c4dc` |
+| `01_intensite`, `02_bigaug` | `rq3-intensity-pli0`, `rq3-bigaug-pli0` | `7449c49` |
+| `03_fda` | `rq3-fda-pli0` | `b34d483` |
+| `04_histogram_matching` | `rq3-histogram-matching-pli0` | `dbf2f28` |
+| `05_dann` (et la reprise `08_dann_reprise`) | `rq3-dann-v2-reprise-pli0` | `7449c49` |
+| `06_diag_nan` | `rq3-diag-nan` | `55ca5a7` |
+| `07_adaptation_continue` | `rq3-adaptation-continue-pli0` | `7449c49` |
+
+Pour relancer une run publiée, construire le dataset de code à son commit (`build_code_dataset.py --commit <commit>`,
+ci-dessous) et le joindre au notebook.
+
+`kernel-metadata.json` : notebook privé, GPU, Internet, datasets `<identifiant-kaggle>/atlas-c1-processed` et `<identifiant-kaggle>/projet-avc-code`. Le CLI Kaggle 2.2.5 s'installe avec `uv tool install kaggle --with six` (dépendance `six` oubliée par le paquet) ; sous Windows, lancer `kaggle datasets create` depuis le dossier du dataset (`-p .`), sinon le CLI échoue sur un nom de fichier temporaire.
 
 ### Dataset de code privé
 
 ```powershell
 .venv-dl\Scripts\python adaptation\kaggle\build_code_dataset.py      # code commité seulement (git archive HEAD)
+.venv-dl\Scripts\python adaptation\kaggle\build_code_dataset.py --commit 7449c49   # code d'une run publiée
 cd data\kaggle_projet_avc_code ; kaggle datasets create -p . -r skip                 # première fois
 cd data\kaggle_projet_avc_code ; kaggle datasets version -p . -r skip -m "message"   # après chaque commit utile
 ```
 
-`projet_avc_code.zip` contient `generalization/`, `adaptation/`, `baselines/common.py` (métriques importées par `train.py`), `analysis/center_distance.py` (distance de domaine utilisée par `continual.py`), `splits.json` et `VERSION.json`. Le script refuse de construire si `generalization/` ou `adaptation/` ont des modifications non commitées, et si l'archive contient une image, un volume ou un checkpoint.
+`projet_avc_code.zip` contient `generalization/`, `adaptation/`, `baselines/common.py` (métriques importées par `train.py`), `analysis/center_distance.py` (distance de domaine utilisée par `continual.py`), `splits.json` et `VERSION.json`. Le script refuse de construire si `generalization/` ou `adaptation/` ont des modifications non commitées, et si l'archive contient une image, un volume ou un checkpoint. Avec `--commit`, il reprend la liste des chemins du script à ce commit : le dataset reconstruit contient les mêmes fichiers que celui de la run (nombre vérifié par `adaptation/tests/test_kaggle_repro.py` pour les cinq commits épinglés).
 
 ### Dataset Kaggle privé des données
 
