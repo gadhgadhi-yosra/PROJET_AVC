@@ -1,11 +1,19 @@
+# Environnement des baselines (CNN 2.5D, modèles ML) et du pilotage nnU-Net sur Kaggle.
+# Seules les versions attestées dans le dépôt sont épinglées ; les autres restent à relever
+# dans l'environnement qui a produit les résultats (pip freeze).
 # GPU PyTorch: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
-torch
-segmentation-models-pytorch
-nnunetv2
-scikit-learn
-scipy
-nibabel
-numpy
-pandas
-pyarrow
-matplotlib
+torch                         # [À COMPLÉTER : version utilisée pour le CNN 2.5D]
+segmentation-models-pytorch   # [À COMPLÉTER : version utilisée pour le CNN 2.5D]
+nnunetv2==2.8.1               # version installée par les kernels Kaggle (kaggle/kernel_train.py, kaggle/kernel_preprocess.py)
+scikit-learn                  # [À COMPLÉTER : version utilisée pour les modèles ML]
+scipy                         # [À COMPLÉTER]
+nibabel                       # [À COMPLÉTER]
+numpy                         # [À COMPLÉTER]
+pandas                        # [À COMPLÉTER]
+pyarrow                       # [À COMPLÉTER]
+matplotlib                    # [À COMPLÉTER]
+
+# Pilotage Kaggle et rapports nnU-Net (kaggle/run.py, kaggle/report_opt_pdf.py), sous Python 3.11
+kaggle>=2                     # jeton KGAT_ (voir kaggle/run.py) ; [À COMPLÉTER : version exacte]
+reportlab                     # [À COMPLÉTER]
+mlflow                        # facultatif, journalisation des runs ; [À COMPLÉTER]
