@@ -76,6 +76,38 @@ kaggle kernels output fayfahachicha/rq3-fda-pli0 -p data\kaggle_sorties\rq3-fda-
 
 `kernel-metadata.json` : notebook privé, GPU, Internet, datasets `fayfahachicha/atlas-c1-processed` et `fayfahachicha/projet-avc-code`. Le CLI Kaggle 2.2.5 s'installe avec `uv tool install kaggle --with six` (dépendance `six` oubliée par le paquet) ; sous Windows, lancer `kaggle datasets create` depuis le dossier du dataset (`-p .`), sinon le CLI échoue sur un nom de fichier temporaire.
 
+### Résultats par sujet versionnés (`outputs/rq3/par_sujet/`)
+
+Les sorties brutes des runs restent hors du dépôt (`data/kaggle_sorties/`). Une copie allégée des résultats par
+sujet des six runs du tableau RQ3 est versionnée dans `outputs/rq3/par_sujet/<technique>/` :
+`resultats_id_test.csv` (185 sujets du test ID du pli 0) et `resultats_ood_test.csv` (268 sujets OOD), plus
+`resultats_*_tent.csv` pour la baseline. Les colonnes `model`, `fold` et `seconds` sont retirées et les valeurs
+recopiées sans conversion. Les fichiers contiennent les identifiants de sujets ATLAS (déjà dans `splits.json`),
+aucune image.
+
+| Dossier | Run d'origine |
+|---|---|
+| `baseline/` (et TENT) | `rq3-baseline-fp32-pli0` |
+| `intensity/` | `rq3-intensity-pli0` |
+| `bigaug/` | `rq3-bigaug-pli0` |
+| `fda/` | `rq3-fda-pli0` |
+| `histogram_matching/` | `rq3-histogram-matching-pli0` |
+| `dann/` | `rq3-dann-v2-reprise-pli0` |
+
+```powershell
+$K = "data\kaggle_sorties"
+.venv-dl\Scripts\python -m adaptation.export_par_sujet $K\rq3-baseline-fp32-pli0 $K\rq3-intensity-pli0 `
+    $K\rq3-bigaug-pli0 $K\rq3-fda-pli0 $K\rq3-histogram-matching-pli0 $K\rq3-dann-v2-reprise-pli0
+# Tableaux RQ3 recalculés à partir de ces seuls fichiers (sans les données Kaggle) :
+.venv-dl\Scripts\python -m adaptation.aggregate_rq3 adaptation\outputs\rq3\par_sujet `
+    --output adaptation\runs\rq3_par_sujet --figures adaptation\runs\rq3_par_sujet
+```
+
+`adaptation/tests/test_par_sujet.py` vérifie que chaque technique couvre exactement les sujets du pli 0, et que
+la réagrégation de ces fichiers redonne à l'identique `tableau_rq3.csv`, `par_centre.csv`, `par_taille.csv`,
+`comparaisons.csv` et `comparaisons_par_centre.csv`. `entrainement.csv` demande les `resume.json` des runs, qui ne
+sont pas copiés.
+
 ### Dataset de code privé
 
 ```powershell
