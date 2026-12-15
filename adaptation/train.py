@@ -655,13 +655,18 @@ def run_evaluation(model, cfg, output, test_transform=None, tent=False, state=No
     return summary
 
 
-def load_model(checkpoint_path, device=None):
-    """Recharge un modèle et sa configuration depuis un checkpoint de `train`."""
+def load_model(checkpoint_path, device=None, splits=None):
+    """Recharge un modèle et sa configuration depuis un checkpoint de `train`.
+
+    `splits` remplace le chemin de `splits.json` enregistré dans le checkpoint (celui de la machine
+    d'entraînement, par exemple /kaggle/working/...)."""
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     cfg = RunConfig(**{**checkpoint["config"], "channels": tuple(checkpoint["config"]["channels"]),
                        "strides": tuple(checkpoint["config"]["strides"]),
                        "evaluation_splits": tuple(checkpoint["config"]["evaluation_splits"])})
+    if splits is not None:
+        cfg.splits = splits
     network = build_network(cfg)
     centers = training_sites(load_splits(cfg.splits), cfg.fold)
     model = DANNWrapper(network, n_centers=len(centers)) if TECHNIQUES[cfg.technique].get("dann") else network
@@ -695,7 +700,7 @@ def main():
     args = parser.parse_args()
 
     if args.evaluate_only:
-        model, cfg = load_model(args.checkpoint)
+        model, cfg = load_model(args.checkpoint, splits=args.splits)
         cfg.data_root, cfg.splits = args.data_root, args.splits
         if args.smoke:
             cfg.evaluation_limit, cfg.tent_patches = 2, 2
