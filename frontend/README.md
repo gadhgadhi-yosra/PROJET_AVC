@@ -47,7 +47,7 @@ AVC_PREDICT_ADAPTER=c8_bridge:predict GRADIO_ANALYTICS_ENABLED=False .venv-demo/
 
 | Fichier | Rôle |
 |---|---|
-| `server.py` | API FastAPI : `/api/overview`, `/qc`, `/preprocessing`, `/shift`, `/models`, `/adaptation`, `/figures`, `/model-tests`, `/failures`, `POST /api/analyze`, `POST /api/model-tests/run` |
+| `server.py` | API FastAPI : `/api/overview`, `/qc`, `/preprocessing`, `/shift`, `/models`, `/adaptation`, `/figures`, `/model-tests`, `/failures`, `POST /api/analyze`, `POST /api/model-tests/run`, `POST /api/model-tests/upload` |
 | `static/index.html` | Squelette, navigation latérale |
 | `static/app.js` | Une fonction de rendu par page (routage par `#ancre`) |
 | `static/charts.js` | Barres, barres empilées, intervalles, nuage de points, courbe (SVG) |
