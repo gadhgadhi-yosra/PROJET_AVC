@@ -7,6 +7,8 @@ et réutilise demo/core.py pour l'analyse d'une IRM chargée par l'utilisateur.
     -> http://127.0.0.1:8000
 """
 import base64
+import copy
+import functools
 import hashlib
 import csv
 import io
@@ -463,6 +465,175 @@ def analyze(t1: UploadFile = File(...), mask: UploadFile | None = File(None),
         raise HTTPException(400, str(error)) from error
     finally:
         shutil.rmtree(folder, ignore_errors=True)
+
+
+# --- Tester les modèles : résultats par sujet (RQ3, pli 0) et exécution du C8 sur un cas ATLAS local ---
+
+# (clé, fichier par sujet relatif à par_sujet/, libellé) ; « intensity » est le modèle final C8.
+TECHNIQUES = (
+    ('intensity', 'intensity/resultats_{split}.csv', 'C8 · Intensité (modèle final)'),
+    ('baseline', 'baseline/resultats_{split}.csv', 'Baseline'),
+    ('baseline+tent', 'baseline/resultats_{split}_tent.csv', 'Baseline + TENT'),
+    ('bigaug', 'bigaug/resultats_{split}.csv', 'BigAug'),
+    ('fda', 'fda/resultats_{split}.csv', 'FDA'),
+    ('histogram_matching', 'histogram_matching/resultats_{split}.csv', 'Histogram matching'),
+    ('dann', 'dann/resultats_{split}.csv', 'DANN'),
+)
+# Cas mis en avant dans le README de la démo et dans l'analyse des échecs (echecs.md).
+FEATURED = {
+    'R031_sub-r031s006_ses-1': 'Bon cas OOD : vérification du branchement C8 (README de la démo)',
+    'R008_sub-r008s001_ses-1': 'Cas d’échec : lésion aiguë à J1, peu visible en T1 (echecs.md)',
+}
+ATLAS_ROOT = Path(os.environ.get('AVC_ATLAS_ROOT', ROOT / 'data' / 'ATLAS3_Training_Raw'))
+
+
+def case_files(case_id):
+    """IRM T1 et masque annoté d'un cas ATLAS présent localement (jamais versionné), ou None."""
+    site, subject, session = case_id.split('_', 2)
+    anat = ATLAS_ROOT / site / subject / session / 'anat'
+    t1 = next(anat.glob('*_desc-brain_T1w.nii.gz'), None) if anat.is_dir() else None
+    mask = next(anat.glob('*_label-lesion_*mask.nii.gz'), None) if anat.is_dir() else None
+    return (t1, mask) if t1 and mask else None
+
+
+@functools.lru_cache(maxsize=1)
+def subject_results():
+    """Un enregistrement par sujet de test (ID et OOD) avec le Dice de chaque technique RQ3."""
+    cases = {}
+    for split in ('id_test', 'ood_test'):
+        for key, pattern, _ in TECHNIQUES:
+            for row in read_csv(f'{RQ3}/par_sujet/' + pattern.format(split=split)):
+                case = cases.setdefault(row['case_id'], dict(
+                    case_id=row['case_id'], site=row['site'], split=split,
+                    days_post_stroke=row.get('days_post_stroke'), gt_ml=row.get('gt_ml'), dice={}))
+                case['dice'][key] = row.get('dice')
+                if key == 'intensity':
+                    case.update(c8_pred_ml=row.get('pred_ml'), c8_hd95_mm=row.get('hd95_mm'),
+                                c8_lesion_f1=row.get('lesion_f1'))
+    return cases
+
+
+def dice_score(prediction, lesion):
+    """Même définition que adaptation/continual.py : 2|A∩B| / (|A|+|B|), non défini sans lésion annotée."""
+    if not lesion.any():
+        return None
+    return 2 * int((prediction & lesion).sum()) / (int(prediction.sum()) + int(lesion.sum()))
+
+
+@app.get('/api/model-tests')
+def model_tests():
+    cases = sorted(copy.deepcopy(list(subject_results().values())), key=lambda c: (c['split'], c['site'], c['case_id']))
+    for case in cases:
+        case['available'] = case_files(case['case_id']) is not None
+        case['featured'] = FEATURED.get(case['case_id'])
+    checkpoint = ROOT / 'data' / 'modeles' / 'unet3d_intensity_pli0_best.pt'
+    return respond(dict(
+        techniques=[dict(key=k, label=label) for k, _, label in TECHNIQUES],
+        table=read_csv(f'{RQ3}/tableau_rq3.csv'), cases=cases,
+        adapter=os.environ.get('AVC_PREDICT_ADAPTER'), checkpoint=checkpoint.is_file(),
+        source=f'{RQ3}/par_sujet'))
+
+
+@app.get('/api/model-tests/file/{case_id}/{kind}', include_in_schema=False)
+def model_test_file(case_id: str, kind: str):
+    """IRM ou masque annoté d'un cas de test, pour la vue 3D locale (serveur lancé sur 127.0.0.1)."""
+    if case_id not in subject_results() or kind not in ('t1', 'mask'):
+        raise HTTPException(404)
+    files = case_files(case_id)
+    if files is None:
+        raise HTTPException(404, 'Cas absent de data/ATLAS3_Training_Raw')
+    return FileResponse(files[0 if kind == 't1' else 1], media_type='application/gzip')
+
+
+def run_model(t1_path, mask_path, position):
+    """Lance le modèle branché sur `t1_path` ; compare au masque annoté s'il est fourni (Dice, volumes)."""
+    import time
+    import matplotlib.pyplot as plt
+    import nibabel as nib
+    import numpy as np
+    sys.path.insert(0, str(ROOT / 'demo'))
+    from core import aligned, load_volume, plot_slices, predict, summarize
+    adapter = os.environ.get('AVC_PREDICT_ADAPTER')
+    if not adapter:
+        raise ValueError('Aucun modèle configuré : définir AVC_PREDICT_ADAPTER=c8_bridge:predict')
+    image, x = load_volume(t1_path)
+    lesion = aligned(mask_path, image, binary=True) if mask_path else None
+    start = time.perf_counter()
+    prediction = aligned(predict(t1_path, adapter)['mask_path'], image, binary=True)
+    seconds = time.perf_counter() - start
+    predicted = summarize(image, prediction)
+    fraction = min(max(position, 0.0), 1.0)
+    images = {}
+    for name, mask in (('slices_gt', lesion), ('slices_pred', prediction)):
+        if mask is None:
+            continue
+        figure = plot_slices(image, x, mask, fraction)
+        buffer = io.BytesIO()
+        figure.savefig(buffer, format='png', dpi=100, facecolor='white')
+        plt.close(figure)
+        images[name] = base64.b64encode(buffer.getvalue()).decode()
+    output = Path(t1_path).parent / 'prediction.nii.gz'
+    nib.save(nib.Nifti1Image(prediction.astype(np.uint8), image.affine), output)
+    return dict(provenance=f'Prédiction par {adapter}', seconds=seconds, usage=predicted['usage'],
+                pred_ml=predicted['lesion_volume_ml'], pred_voxels=predicted['lesion_voxels'],
+                shape=list(image.shape), voxel_mm=[round(float(v), 3) for v in image.header.get_zooms()[:3]],
+                dice=dice_score(prediction, lesion) if lesion is not None else None,
+                gt_ml=summarize(image, lesion)['lesion_volume_ml'] if lesion is not None else None,
+                prediction_nii=base64.b64encode(output.read_bytes()).decode(), **images)
+
+
+@app.post('/api/model-tests/run')
+def model_test_run(case_id: str, position: float = 0.5):
+    """Segmente un cas de test avec le modèle branché (C8) et compare au masque annoté."""
+    results = subject_results()
+    if case_id not in results:
+        raise HTTPException(404, 'Cas inconnu')
+    files = case_files(case_id)
+    if files is None:
+        raise HTTPException(404, 'Cas absent de data/ATLAS3_Training_Raw')
+    folder = Path(tempfile.mkdtemp(prefix='avc-test-'))
+    try:
+        t1_path = folder / files[0].name  # le pont écrit le masque à côté de l'IRM reçue
+        shutil.copyfile(files[0], t1_path)
+        result = run_model(t1_path, files[1], position)
+        reference = results[case_id]
+        return respond(dict(result, case_id=case_id, site=reference['site'], split=reference['split'],
+                            dice_reference=reference['dice'].get('intensity'),
+                            pred_ml_reference=reference.get('c8_pred_ml')))
+    except (ValueError, OSError, KeyError) as error:
+        raise HTTPException(400, str(error)) from error
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+@app.post('/api/model-tests/upload')
+def model_test_upload(t1: UploadFile = File(...), mask: UploadFile | None = File(None), position: float = 0.5):
+    """Segmente une IRM envoyée par l'utilisateur ; Dice seulement si un masque annoté est joint."""
+    folder = Path(tempfile.mkdtemp(prefix='avc-test-'))
+    try:
+        t1_path = save_upload(t1, folder, 't1')
+        if t1_path is None:
+            raise ValueError('IRM T1 manquante')
+        mask_path = save_upload(mask, folder, 'annotation')
+        return respond(dict(run_model(t1_path, mask_path, position), case_id=t1.filename))
+    except (ValueError, OSError, KeyError) as error:
+        raise HTTPException(400, str(error)) from error
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+@app.get('/api/failures')
+def failures():
+    """Analyse des échecs RQ3 (pli 0), lue dans adaptation/outputs/rq3/echecs."""
+    base = f'{RQ3}/echecs'
+    worst = sorted((dict(c) for c in subject_results().values()
+                    if c['split'] == 'ood_test' and c['dice'].get('intensity') is not None and (c['gt_ml'] or 0) > 0),
+                   key=lambda c: c['dice']['intensity'])[:15]
+    for case in worst:
+        case['available'] = case_files(case['case_id']) is not None
+    return respond(dict(path=base, centres=read_csv(f'{base}/par_centre_ood.csv'),
+                        zoom=read_csv(f'{base}/zoom_R008_R053.csv'), spearman=read_csv(f'{base}/spearman.csv'),
+                        by_size=read_csv(f'{base}/par_taille.csv'), worst=worst))
 
 
 @app.get('/', include_in_schema=False)

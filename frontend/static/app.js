@@ -667,6 +667,220 @@
     });
   }
 
+  /* ---------- Tester les modèles ---------- */
+  const caseLabel = (id) => String(id).replace(/_ses-\d+$/, '').replace(/^[^_]+_/, '');
+  const splitBadge = (s) => badge(s === 'ood_test' ? 'OOD' : 'ID', s === 'ood_test' ? 'ood' : 'id');
+  const diceCell = (v) => v == null ? '—' : `<b style="color:${v < 0.2 ? '#e11d48' : v < 0.5 ? '#ea580c' : '#16a34a'}">${fmt(v, 3)}</b>`;
+
+  async function tests() {
+    niivue = null;
+    const d = await api('/api/model-tests');
+    const tech = d.techniques, cases = d.cases;
+    const available = cases.filter((c) => c.available);
+    const featured = cases.filter((c) => c.featured);
+    const ready = d.adapter && d.checkpoint;
+    content.innerHTML = `
+      <div class="grid g4">
+        ${kpi('Sujets de test', cases.length, `${cases.filter((c) => c.split === 'id_test').length} ID · ${cases.filter((c) => c.split === 'ood_test').length} OOD`, 'db', P.violet)}
+        ${kpi('Présents sur ce poste', available.length, 'IRM + masque annoté (ATLAS, non versionné)', 'brain', P.cyan)}
+        ${kpi('Techniques comparées', tech.length, 'résultats par sujet, pli 0', 'layers', P.pink)}
+        ${kpi('Modèle branché', ready ? 'C8 ✓' : 'aucun', ready ? esc(d.adapter) : 'définir AVC_PREDICT_ADAPTER', 'zap', ready ? P.green : P.red)}
+      </div>
+      <div class="grid g2">
+        ${card('Envoyer votre propre IRM', `
+          <form class="form" id="uform">
+            ${drop('ut1', 'IRM T1 sans crâne', 'Cliquez ou déposez un .nii / .nii.gz', 'upload', P.violet, true)}
+            ${drop('umask', 'Masque annoté', 'Facultatif : s’il est fourni, le Dice est calculé', 'target', P.pink, false)}
+            <div><button class="btn" id="ugo" type="submit" ${ready ? '' : 'disabled'}>${icon('zap').replace('<svg', '<svg width="18" height="18" style="fill:none;stroke:#fff;stroke-width:2"')}Segmenter avec le C8</button></div>
+            <p class="status" id="ustatus">${ready ? 'Le fichier est envoyé au serveur local uniquement, puis supprimé. Le modèle tourne toujours, même si un masque est joint.' : 'Modèle non branché : relancer le serveur avec AVC_PREDICT_ADAPTER=c8_bridge:predict et le checkpoint dans data/modeles/.'}</p>
+          </form>`, 'N’importe quelle IRM T1 de votre ordinateur', P.violet)}
+        ${card('Ou prendre un sujet de test ATLAS', `
+          <form class="form" id="tform">
+            <div class="featured">${featured.map((c) => `<button type="button" class="btn soft" data-case="${esc(c.case_id)}" ${c.available ? '' : 'disabled'}>${splitBadge(c.split)} ${esc(caseLabel(c.case_id))}<small>${esc(c.featured)}</small></button>`).join('')}</div>
+            <label for="case"><b>Ou choisir un sujet</b> (${available.length} disponibles)</label>
+            <select id="case">${available.map((c) => `<option value="${esc(c.case_id)}">${c.split === 'ood_test' ? 'OOD' : 'ID'} · ${esc(c.site)} · ${esc(caseLabel(c.case_id))} · Dice C8 ${fmt(c.dice.intensity, 2)}</option>`).join('')}</select>
+            <div><button class="btn" id="tgo" type="submit" ${ready && available.length ? '' : 'disabled'}>${icon('zap').replace('<svg', '<svg width="18" height="18" style="fill:none;stroke:#fff;stroke-width:2"')}Segmenter et comparer</button></div>
+            <p class="status" id="tstatus">${available.length ? 'Comparé au masque annoté et au Dice de l’évaluation RQ3.' : 'Aucun sujet ATLAS dans data/ATLAS3_Training_Raw sur ce poste.'}</p>
+          </form>`, 'Prédiction comparée à l’annotation et aux autres techniques', P.blue)}
+      </div>
+      <div class="range"><label for="tpos"><b>Position des coupes</b></label><input id="tpos" type="range" min="0" max="1" step="0.01" value="0.5"><span id="tpos-v" class="badge violet">50 %</span></div>
+      ${card('Résultat', `<div id="tresult"><div class="empty">${icon('target')}<span>Envoyez une IRM ou choisissez un sujet, puis lancez le modèle.</span></div></div>`, '', P.pink)}
+      ${card('Coupes', '<div id="tslices" class="slices"><div class="empty">' + icon('brain') + '<span>Annotation (si fournie) puis prédiction C8.</span></div></div>', '', P.orange)}
+      ${card('Vue 3D interactive (NiiVue)', `
+        <div class="toolbar"><button class="btn soft" id="tmode" type="button">Basculer coupes / 3D</button>
+        <span class="status">Rouge : annotation · Vert : prédiction C8</span><span id="nv-status" class="status"></span></div>
+        <canvas id="nv" class="viewer"></canvas>`, 'WebGL2 requis', P.cyan)}
+      ${card('Dice par technique (RQ3, pli 0, IC 95 %)', '<div id="ttech"></div>', `${esc(d.source)}`, P.blue)}
+      ${card('Tous les sujets de test : Dice de chaque modèle', '<div id="tcases"></div>', 'Cliquez une ligne pour la charger dans le formulaire', P.teal)}`;
+
+    bars($('#ttech'), {
+      labels: d.table.map((r) => (tech.find((t) => t.key === r.technique) || {}).label || r.technique),
+      series: [{ name: 'Dice ID', color: ID[0], color2: ID[1], values: d.table.map((r) => r.dice_id) },
+               { name: 'Dice OOD', color: OOD[0], color2: OOD[1], values: d.table.map((r) => r.dice_ood) }],
+    });
+    const rows = cases.map((c) => ({ ...c, label: caseLabel(c.case_id), ...Object.fromEntries(tech.map((t) => [`d_${t.key}`, c.dice[t.key]])) }));
+    table($('#tcases'), rows, [
+      { key: 'label', label: 'Sujet' },
+      { key: 'site', label: 'Centre' },
+      { key: 'split', label: 'Test', render: (v) => splitBadge(v) },
+      { key: 'gt_ml', label: 'Lésion (mL)', render: (v) => fmt(v, 1) },
+      ...tech.map((t) => ({ key: `d_${t.key}`, label: t.key === 'intensity' ? 'C8' : t.label, render: diceCell })),
+      { key: 'available', label: 'Local', render: (v) => v ? '✓' : '—' },
+    ]);
+    $('#tcases').addEventListener('click', (e) => {
+      const tr = e.target.closest('tr'); if (!tr || !tr.cells.length) return;
+      const c = rows.find((r) => r.label === tr.cells[0].textContent && r.available);
+      if (c) { $('#case').value = c.case_id; showCase(c.case_id); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    });
+
+    const pos = $('#tpos');
+    pos.addEventListener('input', () => { $('#tpos-v').textContent = `${Math.round(pos.value * 100)} %`; });
+    let render3d = false;
+    $('#tmode').addEventListener('click', async () => {
+      try { const nv = await getNiivue(); render3d = !render3d; nv.setSliceType(render3d ? nv.sliceTypeRender : nv.sliceTypeMultiplanar); } catch (e) { $('#nv-status').textContent = String(e); }
+    });
+
+    // Vue 3D : IRM, annotation (rouge) et prédiction (vert), depuis le serveur ou des fichiers locaux
+    let blobs = [];
+    const blobOf = (data, name) => { const url = URL.createObjectURL(data); blobs.push(url); return { url, name }; };
+    const show3d = async (t1, annotation, predB64, label) => {
+      try {
+        const nv = await getNiivue();
+        blobs.forEach(URL.revokeObjectURL); blobs = [];
+        const asVol = (v, name) => (typeof v === 'string' ? { url: v, name } : blobOf(v, v.name || name));
+        const vols = [asVol(t1, 't1.nii.gz')];
+        if (annotation) vols.push({ ...asVol(annotation, 'annotation.nii.gz'), colormap: 'red', opacity: 0.5 });
+        if (predB64) vols.push({ ...blobOf(new Blob([Uint8Array.from(atob(predB64), (ch) => ch.charCodeAt(0))]), 'prediction.nii.gz'), colormap: 'green', opacity: 0.55 });
+        await nv.loadVolumes(vols);
+        $('#nv-status').textContent = `· ${label} chargé`;
+      } catch (e) { $('#nv-status').textContent = `Vue 3D indisponible (lancer demo/setup_viewer.py) : ${e.message || e}`; }
+    };
+    const fileUrl = (id, kind) => `/api/model-tests/file/${encodeURIComponent(id)}/${kind}`;
+    const showCase = (id, predB64) => show3d(fileUrl(id, 't1'), fileUrl(id, 'mask'), predB64, caseLabel(id));
+    const localFiles = () => [$('#ut1').files[0], $('#umask').files[0]];
+    ['ut1', 'umask'].forEach((id) => $(`#${id}`).addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (f) { $(`#${id}-name`).textContent = `✓ ${f.name}`; e.target.closest('.drop').classList.add('filled'); }
+      const [t1, m] = localFiles(); if (t1) show3d(t1, m, null, t1.name);
+    }));
+    $('#case').addEventListener('change', () => showCase($('#case').value));
+    content.querySelectorAll('[data-case]').forEach((b) => b.addEventListener('click', () => { $('#case').value = b.dataset.case; showCase(b.dataset.case); }));
+    if (available.length) showCase($('#case').value);
+
+    const metric = (value, label, color) => `<div class="metric tint" style="${g(color)}"><b>${value}</b><span>${label}</span></div>`;
+    const showResult = (x, ref) => {
+      const hasGt = x.gt_ml != null;
+      $('#tresult').innerHTML = `
+        <div class="metric-row">
+          ${hasGt ? metric(fmt(x.dice, 3), 'Dice en direct', x.dice == null ? P.violet : x.dice < 0.2 ? P.red : x.dice < 0.5 ? P.orange : P.green) : ''}
+          ${metric(`${fmt(x.pred_ml, 1)} mL`, 'Volume prédit', P.pink)}
+          ${hasGt ? metric(`${fmt(x.gt_ml, 1)} mL`, 'Volume annoté', P.blue) : metric(fmt(x.pred_voxels, 0), 'Voxels prédits', P.blue)}
+        </div>
+        <dl class="kv">
+          <dt>${ref ? 'Sujet' : 'Fichier'}</dt><dd>${ref ? `${esc(caseLabel(x.case_id))} · centre ${esc(x.site)} ${splitBadge(x.split)}` : esc(x.case_id)}</dd>
+          <dt>Provenance</dt><dd>${esc(x.provenance)}</dd>
+          <dt>Temps de calcul</dt><dd>${fmt(x.seconds, 1)} s</dd>
+          <dt>Dimensions</dt><dd>${x.shape.join(' × ')} · voxel ${x.voxel_mm.join(' × ')} mm</dd>
+          ${hasGt ? '' : '<dt>Dice</dt><dd>non calculé : aucun masque annoté joint</dd>'}
+          ${ref ? `<dt>Dice RQ3 (même sujet)</dt><dd>${fmt(x.dice_reference, 3)} · volume prédit ${fmt(x.pred_ml_reference, 1)} mL</dd>
+            <dt>Autres techniques</dt><dd>${tech.filter((t) => t.key !== 'intensity').map((t) => `${esc(t.label)} ${fmt(ref.dice[t.key], 2)}`).join(' · ')}</dd>` : ''}
+        </dl>
+        ${ref && ref.featured ? `<p class="callout">${esc(ref.featured)}</p>` : ''}
+        <p class="callout warn">${esc(x.usage)}</p>`;
+      $('#tslices').innerHTML = (x.slices_gt ? `<img alt="Coupes avec l’annotation" src="data:image/png;base64,${x.slices_gt}">` : '')
+        + `<img alt="Coupes avec la prédiction C8" src="data:image/png;base64,${x.slices_pred}">`;
+    };
+
+    const launch = async (status, go, label, request, after) => {
+      const t0 = performance.now();
+      document.querySelectorAll('#ugo, #tgo').forEach((b) => { b.disabled = true; }); status.className = 'status';
+      const tick = setInterval(() => { status.textContent = `Segmentation de ${label} en cours… ${Math.round((performance.now() - t0) / 1000)} s`; }, 500);
+      try {
+        const r = await request();
+        const x = await r.json();
+        if (!r.ok) throw new Error(x.detail || `HTTP ${r.status}`);
+        after(x);
+        status.className = 'status okk'; status.textContent = `Terminé en ${fmt(x.seconds, 1)} s ✓`;
+        $('#tresult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        status.className = 'status err'; status.textContent = err.message;
+      } finally {
+        clearInterval(tick);
+        $('#ugo').disabled = !ready; $('#tgo').disabled = !(ready && available.length);
+      }
+    };
+
+    $('#uform').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const [t1, m] = localFiles(); if (!t1) return;
+      const body = new FormData(); body.append('t1', t1); if (m) body.append('mask', m);
+      launch($('#ustatus'), $('#ugo'), t1.name,
+        () => fetch(`/api/model-tests/upload?position=${pos.value}`, { method: 'POST', body }),
+        (x) => { showResult(x, null); show3d(t1, m, x.prediction_nii, t1.name); });
+    });
+    $('#tform').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const caseId = $('#case').value;
+      launch($('#tstatus'), $('#tgo'), caseLabel(caseId),
+        () => fetch(`/api/model-tests/run?case_id=${encodeURIComponent(caseId)}&position=${pos.value}`, { method: 'POST' }),
+        (x) => { showResult(x, cases.find((c) => c.case_id === caseId)); showCase(caseId, x.prediction_nii); });
+    });
+  }
+
+  /* ---------- Cas d’échec ---------- */
+  async function echecs() {
+    const d = await api('/api/failures');
+    const tech = (await api('/api/model-tests')).techniques;
+    const r008 = d.centres.find((c) => c.site === 'R008');
+    const sp = d.spearman.find((r) => r.niveau === 'centres OOD' && r.x === 'wasserstein' && r.y === 'Dice intensity');
+    const vol = d.spearman.find((r) => r.niveau === 'sujets OOD' && r.x === 'volume de la lésion');
+    content.innerHTML = `
+      <div class="grid g4">
+        ${kpi('Dice C8 sur R008', r008 ? fmt(r008.intensity, 3) : '—', `${r008?.n_sujets ?? '—'} sujets · lésions aiguës à J${fmt(r008?.jours_post_avc, 0)}`, 'alert', P.red)}
+        ${kpi('Distance W1 de R008', r008 ? fmt(r008.wasserstein, 3) : '—', 'le centre OOD le plus éloigné', 'shift', P.orange)}
+        ${kpi('Distance → Dice (centres)', sp ? `ρ = ${fmt(sp.rho, 2)}` : '—', sp ? `p = ${fmt(sp.p, 2)} : la distance seule ne prédit pas l’échec` : '', 'chart', P.violet)}
+        ${kpi('Volume → Dice (sujets)', vol ? `ρ = ${fmt(vol.rho, 2)}` : '—', vol ? `p ${vol.p < 0.001 ? '< 0,001' : '= ' + fmt(vol.p, 3)} · n = ${vol.n}` : '', 'target', P.teal)}
+      </div>
+      ${card('Dice par centre OOD et par technique', '<div id="fcent"></div>', 'Centres triés par distance au domaine d’entraînement', P.orange)}
+      <div class="grid g2">
+        ${card('Dice selon le volume de la lésion (test OOD)', '<div id="fsize"></div>', 'Les petites lésions sont les plus difficiles', P.pink)}
+        ${card('Pourquoi R008 échoue', `<p>Les sept sujets de R008 sont des lésions <b>aiguës</b> (J1) : en T1, la lésion n’a pas encore le contraste
+          des lésions chroniques vues à l’entraînement (contraste lésion / anneau proche de 0). Toutes les techniques, adaptation comprise, restent à un Dice ≈ 0.</p>
+          <p class="callout">À montrer : charger <b>sub-r008s001</b> dans « Tester les modèles ». Le C8 prédit un volume, mais au mauvais endroit.</p>
+          <p><a class="btn soft" href="#tests">Ouvrir « Tester les modèles »</a></p>`, '', P.red)}
+      </div>
+      ${card('R008 et R053, sujet par sujet', '<div id="fzoom"></div>', `${esc(d.path)}/zoom_R008_R053.csv`, P.violet)}
+      ${card('Les 15 pires sujets OOD du modèle final C8', '<div id="fworst"></div>', 'Lésion annotée non vide', P.red)}`;
+
+    const order = [...d.centres].sort((a, b) => b.wasserstein - a.wasserstein);
+    const shown = tech.filter((t) => ['intensity', 'baseline', 'baseline+tent', 'dann'].includes(t.key));
+    const palette = [P.violet, P.blue, P.cyan, P.orange];
+    bars($('#fcent'), {
+      labels: order.map((c) => `${c.site} (W1 ${fmt(c.wasserstein, 2)})`),
+      series: shown.map((t, i) => ({ name: t.label, color: palette[i][0], color2: palette[i][1], values: order.map((c) => c[t.key]) })),
+    });
+    const sizes = ['< 1 ml', '1-10 ml', '10-50 ml', '>= 50 ml'];
+    const pick = (split, t, s) => (d.by_size.find((r) => r.split === split && r.technique === t && r.taille === s) || {}).dice;
+    bars($('#fsize'), {
+      labels: sizes,
+      series: [{ name: 'C8 · OOD', color: OOD[0], color2: OOD[1], values: sizes.map((s) => pick('ood_test', 'intensity', s)) },
+               { name: 'C8 · ID', color: ID[0], color2: ID[1], values: sizes.map((s) => pick('id_test', 'intensity', s)) }],
+    });
+    table($('#fzoom'), d.zoom.map((r) => ({ ...r, label: caseLabel(r.case_id) })), [
+      { key: 'label', label: 'Sujet' }, { key: 'site', label: 'Centre' },
+      { key: 'days_post_stroke', label: 'J post-AVC', render: (v) => fmt(v, 0) },
+      { key: 'gt_ml', label: 'Annoté (mL)', render: (v) => fmt(v, 2) }, { key: 'pred_ml', label: 'Prédit (mL)', render: (v) => fmt(v, 2) },
+      { key: 'dice', label: 'Dice C8', render: diceCell }, { key: 'hd95_mm', label: 'HD95 (mm)', render: (v) => fmt(v, 1) },
+      { key: 'contraste', label: 'Contraste', render: (v) => fmt(v, 2) },
+    ], { search: false });
+    table($('#fworst'), d.worst.map((c) => ({ ...c, label: caseLabel(c.case_id), d: c.dice.intensity })), [
+      { key: 'label', label: 'Sujet' }, { key: 'site', label: 'Centre' },
+      { key: 'days_post_stroke', label: 'J post-AVC', render: (v) => fmt(v, 0) },
+      { key: 'gt_ml', label: 'Annoté (mL)', render: (v) => fmt(v, 2) }, { key: 'c8_pred_ml', label: 'Prédit (mL)', render: (v) => fmt(v, 2) },
+      { key: 'd', label: 'Dice C8', render: diceCell }, { key: 'available', label: 'Local', render: (v) => v ? '✓' : '—' },
+    ], { search: false });
+  }
+
   /* ---------- Galerie ---------- */
   async function galerie() {
     const figs = await api('/api/figures');
@@ -698,6 +912,8 @@
     modeles: ['S7–S10 · Évaluation', 'Modèles & Dice', modeles, 'Du CNN 2.5D au U-Net 3D : performances sur les centres connus et inconnus.', 'mixte'],
     adaptation: ['S11–S12 · Généralisation', 'Adaptation de domaine', adaptation, 'Six techniques comparées (RQ3), puis adaptation continue contrôlée.', 'mixte'],
     demo: ['S12–S14 · Démo', 'Démo IRM', demo, 'Chargez une IRM et son masque pour obtenir coupes, volume et vue 3D.', 'pipeline'],
+    tests: ['Contrat C8 · Évaluation', 'Tester les modèles', tests, 'Le modèle final C8 en direct sur votre propre IRM ou sur un sujet de test, comparé à l’annotation si elle est fournie.', 'mixte'],
+    echecs: ['RQ3 · Analyse', 'Cas d’échec', echecs, 'Où et pourquoi les modèles échouent : centres OOD, petites lésions, lésions aiguës.', 'mixte'],
     conclusions: ['Synthèse', 'Conclusions', conclusions, 'Les messages clés du projet et ce qui reste à faire.', 'projet'],
     galerie: ['Figures', 'Galerie des figures', galerie, 'Toutes les figures du projet, cliquez pour agrandir.', 'projet'],
   };
@@ -724,7 +940,7 @@
   let lastW = window.innerWidth, timer;
   window.addEventListener('resize', () => {
     clearTimeout(timer);
-    timer = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) > 80 && location.hash !== '#demo') { lastW = window.innerWidth; route(); } }, 300);
+    timer = setTimeout(() => { if (Math.abs(window.innerWidth - lastW) > 80 && !['#demo', '#tests'].includes(location.hash)) { lastW = window.innerWidth; route(); } }, 300);
   });
 
   // Thème

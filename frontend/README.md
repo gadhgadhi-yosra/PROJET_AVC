@@ -21,6 +21,19 @@ voir `demo/README.md`) :
 AVC_PREDICT_ADAPTER=c8_bridge:predict GRADIO_ANALYTICS_ENABLED=False .venv-demo/bin/python frontend/server.py
 ```
 
+## Tester les modèles et cas d'échec
+
+- **Tester les modèles** (`#tests`) : choisir un sujet de test ID ou OOD présent dans `data/ATLAS3_Training_Raw`
+  (non versionné), lancer le modèle branché (`AVC_PREDICT_ADAPTER=c8_bridge:predict`) et comparer sa prédiction au
+  masque annoté : Dice en direct, volumes, coupes annotation / prédiction et vue 3D NiiVue (rouge : annotation,
+  vert : prédiction). Le tableau rappelle le Dice de chaque technique RQ3 pour ce sujet
+  (`adaptation/outputs/rq3/par_sujet`). Deux cas sont mis en avant : `sub-r031s006` (bon cas OOD, Dice ≈ 0,745)
+  et `sub-r008s001` (lésion aiguë à J1, Dice ≈ 0).
+- **Cas d'échec** (`#echecs`) : Dice par centre OOD et par technique, par volume de lésion, zoom R008 / R053 et
+  pires sujets OOD du C8, lus dans `adaptation/outputs/rq3/echecs`.
+- Le bouton **Gradio** du menu ouvre la démo Gradio (port 7860), qui garde les régions de l'atlas, l'alerte OOD
+  et le visualiseur `/viewer/`.
+
 ## Principes
 
 - Les chiffres viennent **uniquement** des rapports versionnés (`analysis/reports`,
@@ -34,7 +47,7 @@ AVC_PREDICT_ADAPTER=c8_bridge:predict GRADIO_ANALYTICS_ENABLED=False .venv-demo/
 
 | Fichier | Rôle |
 |---|---|
-| `server.py` | API FastAPI : `/api/overview`, `/qc`, `/preprocessing`, `/shift`, `/models`, `/adaptation`, `/figures`, `POST /api/analyze` |
+| `server.py` | API FastAPI : `/api/overview`, `/qc`, `/preprocessing`, `/shift`, `/models`, `/adaptation`, `/figures`, `/model-tests`, `/failures`, `POST /api/analyze`, `POST /api/model-tests/run` |
 | `static/index.html` | Squelette, navigation latérale |
 | `static/app.js` | Une fonction de rendu par page (routage par `#ancre`) |
 | `static/charts.js` | Barres, barres empilées, intervalles, nuage de points, courbe (SVG) |
