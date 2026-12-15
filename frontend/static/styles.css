@@ -338,3 +338,12 @@ ol.weeks .wk:hover { background: #7c5ce6; color: #fff; border-color: #7c5ce6; }
 ol.weeks p { margin: 2px 0 0; font-size: .9rem; color: var(--ink); line-height: 1.6; }
 ol.weeks p b { color: #7c5ce6; }
 @media (max-width: 640px) { ol.weeks li { grid-template-columns: 64px 1fr; gap: 12px; } ol.weeks::before { left: 34px; } }
+
+/* Tester les modèles */
+.form select { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line, rgba(127,127,127,.25)); background: var(--panel-2); color: inherit; font: inherit; }
+.featured { display: grid; gap: 8px; }
+.featured .btn { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 6px; text-align: left; }
+.featured .btn small { flex-basis: 100%; font-weight: 400; opacity: .8; }
+.featured .btn:disabled { opacity: .45; cursor: not-allowed; }
+.slices img + img { margin-top: 10px; }
+.sidebar-foot { flex-wrap: wrap; }

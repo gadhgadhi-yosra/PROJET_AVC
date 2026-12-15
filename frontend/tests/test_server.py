@@ -22,6 +22,15 @@ def nifti(data):
     return buffer.getvalue()
 
 
+def fake_predict(path):
+    """Adaptateur de test : prédit le cube central, dans la grille de l'IRM reçue."""
+    image = nib.load(path)
+    mask = np.zeros(image.shape, np.uint8); mask[8:12, 8:12, 8:14] = 1
+    target = Path(path).with_name('masque_test.nii.gz')
+    nib.save(nib.Nifti1Image(mask, image.affine), target)
+    return {'mask_path': str(target)}
+
+
 class FrontendTest(unittest.TestCase):
     def test_sections(self):
         for path in ('overview', 'qc', 'preprocessing', 'shift', 'models', 'adaptation', 'figures'):
@@ -86,6 +95,47 @@ class FrontendTest(unittest.TestCase):
         response = client.post('/api/analyze', files={
             't1': ('t1.nii.gz', nifti(np.ones((10, 10, 10)))), 'mask': ('m.nii.gz', nifti(np.zeros((8, 8, 8))))})
         self.assertEqual(response.status_code, 400)
+
+    def test_model_tests_read_rq3_per_subject(self):
+        data = client.get('/api/model-tests').json()
+        self.assertEqual(data['techniques'][0]['key'], 'intensity')
+        r031 = next(c for c in data['cases'] if c['case_id'] == 'R031_sub-r031s006_ses-1')
+        self.assertEqual(r031['split'], 'ood_test')
+        self.assertAlmostEqual(r031['dice']['intensity'], 0.744, places=3)
+        self.assertTrue(r031['featured'])
+        self.assertEqual(client.get('/api/model-tests/file/inconnu_sub-x_ses-1/t1').status_code, 404)
+        self.assertEqual(client.post('/api/model-tests/run?case_id=inconnu_sub-x_ses-1').status_code, 404)
+
+    def test_failures_read_echecs(self):
+        data = client.get('/api/failures').json()
+        r008 = next(c for c in data['centres'] if c['site'] == 'R008')
+        self.assertLess(r008['intensity'], 0.01)
+        self.assertEqual(len(data['zoom']), 12)
+        self.assertTrue(all(c['split'] == 'ood_test' for c in data['worst']))
+
+    def test_dice_score(self):
+        from server import dice_score
+        a = np.zeros((4, 4, 4), bool); a[:2] = True
+        b = np.zeros((4, 4, 4), bool); b[1:3] = True
+        self.assertAlmostEqual(dice_score(a, b), 0.5)
+        self.assertIsNone(dice_score(a, np.zeros_like(a)))
+
+    def test_upload_own_mri(self):
+        import os
+        from unittest import mock
+        t1 = np.random.default_rng(1).random((20, 20, 20))
+        mask = np.zeros((20, 20, 20)); mask[8:12, 8:12, 8:12] = 1
+        with mock.patch.dict(os.environ, {'AVC_PREDICT_ADAPTER': 'test_server:fake_predict'}):
+            alone = client.post('/api/model-tests/upload', files={'t1': ('irm.nii.gz', nifti(t1))})
+            both = client.post('/api/model-tests/upload', files={
+                't1': ('irm.nii.gz', nifti(t1)), 'mask': ('m.nii.gz', nifti(mask))})
+        self.assertEqual(alone.status_code, 200, alone.text)
+        self.assertIsNone(alone.json()['dice'])
+        self.assertAlmostEqual(alone.json()['pred_ml'], 96 / 1000)
+        self.assertNotIn('slices_gt', alone.json())
+        self.assertEqual(both.status_code, 200, both.text)
+        self.assertAlmostEqual(both.json()['dice'], 2 * 64 / (64 + 96))
+        self.assertTrue(both.json()['slices_gt'] and both.json()['prediction_nii'])
 
 
 if __name__ == '__main__':
