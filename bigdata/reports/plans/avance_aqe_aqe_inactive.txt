@@ -1,0 +1,57 @@
+== Physical Plan ==
+* HashAggregate (8)
++- Exchange (7)
+   +- * HashAggregate (6)
+      +- * HashAggregate (5)
+         +- Exchange (4)
+            +- * HashAggregate (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [z#2, intensite#3, patient_id#7]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+ReadSchema: struct<z:int,intensite:float>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [z#2, intensite#3, patient_id#7]
+
+(3) HashAggregate [codegen id : 1]
+Input [3]: [z#2, intensite#3, patient_id#7]
+Keys [2]: [patient_id#7, z#2]
+Functions [1]: [partial_avg(intensite#3)]
+Aggregate Attributes [2]: [sum#244, count#245L]
+Results [4]: [patient_id#7, z#2, sum#246, count#247L]
+
+(4) Exchange
+Input [4]: [patient_id#7, z#2, sum#246, count#247L]
+Arguments: hashpartitioning(patient_id#7, z#2, 200), ENSURE_REQUIREMENTS, [plan_id=1218]
+
+(5) HashAggregate [codegen id : 2]
+Input [4]: [patient_id#7, z#2, sum#246, count#247L]
+Keys [2]: [patient_id#7, z#2]
+Functions [1]: [avg(intensite#3)]
+Aggregate Attributes [1]: [avg(intensite#3)#234]
+Results [2]: [patient_id#7, avg(intensite#3)#234 AS m#225]
+
+(6) HashAggregate [codegen id : 2]
+Input [2]: [patient_id#7, m#225]
+Keys [1]: [patient_id#7]
+Functions [1]: [partial_avg(m#225)]
+Aggregate Attributes [2]: [sum#240, count#241L]
+Results [3]: [patient_id#7, sum#242, count#243L]
+
+(7) Exchange
+Input [3]: [patient_id#7, sum#242, count#243L]
+Arguments: hashpartitioning(patient_id#7, 200), ENSURE_REQUIREMENTS, [plan_id=1223]
+
+(8) HashAggregate [codegen id : 3]
+Input [3]: [patient_id#7, sum#242, count#243L]
+Keys [1]: [patient_id#7]
+Functions [1]: [avg(m#225)]
+Aggregate Attributes [1]: [avg(m#225)#239]
+Results [2]: [patient_id#7, round(avg(m#225)#239, 3) AS moyenne_coupes#235]
+
+

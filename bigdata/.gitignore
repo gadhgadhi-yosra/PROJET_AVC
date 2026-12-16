@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+logs/
+
+# données dérivées des IRM ATLAS (accord d'utilisation : pas de redistribution)
+data/
+models/

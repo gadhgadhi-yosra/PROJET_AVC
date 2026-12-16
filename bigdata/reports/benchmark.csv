@@ -1,0 +1,11 @@
+experience,variante,duree_mediane_s,durees_s,cache_memoire_mo,cache_disque_mo,retenu,taches,fichiers,taille_mo
+cache,sans cache,14.87,19.7 / 14.9 / 14.2,0.0,0.0,False,,,
+cache,persist MEMORY_AND_DISK,7.73,10.0 / 7.7 / 7.6,57.6,0.0,True,,,
+cache,persist DISK_ONLY,8.11,8.1 / 7.9 / 8.2,0.0,57.6,False,,,
+partitions de shuffle,"200, AQE désactivé",53.84,53.8 / 59.0 / 50.2,,,False,1053.0,,
+partitions de shuffle,"16, AQE désactivé",4.48,4.6 / 4.5 / 4.2,,,False,133.0,,
+partitions de shuffle,"4, AQE désactivé",4.4,4.4 / 4.4 / 3.8,,,False,73.0,,
+partitions de shuffle,"200, AQE activé",6.82,8.5 / 6.8 / 6.7,,,False,157.0,,
+partitions de shuffle,"16, AQE activé (config du projet)",4.67,4.7 / 4.8 / 4.5,,,True,189.0,,
+écriture partitionnée,sans repartition,5.01,6.9 / 4.9 / 5.0,,,False,,80.0,13.1
+écriture partitionnée,repartition(patient_id),2.0,2.0 / 2.0 / 1.8,,,True,,10.0,6.5

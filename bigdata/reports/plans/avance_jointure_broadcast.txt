@@ -1,0 +1,143 @@
+== Physical Plan ==
+AdaptiveSparkPlan (23)
++- == Final Plan ==
+   ResultQueryStage (15)
+   +- * HashAggregate (14)
+      +- AQEShuffleRead (13), coalesced
+         +- ShuffleQueryStage (12), Statistics(sizeInBytes=1536.0 B, rowCount=32)
+            +- Exchange (11)
+               +- * HashAggregate (10)
+                  +- * Project (9)
+                     +- * BroadcastHashJoin Inner BuildRight (8)
+                        :- * ColumnarToRow (2)
+                        :  +- Scan parquet  (1)
+                        +- BroadcastQueryStage (7), Statistics(sizeInBytes=8.0 MiB, rowCount=40)
+                           +- BroadcastExchange (6)
+                              +- * Filter (5)
+                                 +- * ColumnarToRow (4)
+                                    +- Scan parquet  (3)
++- == Initial Plan ==
+   HashAggregate (22)
+   +- Exchange (21)
+      +- HashAggregate (20)
+         +- Project (19)
+            +- BroadcastHashJoin Inner BuildRight (18)
+               :- Scan parquet  (1)
+               +- BroadcastExchange (17)
+                  +- Filter (16)
+                     +- Scan parquet  (3)
+
+
+(1) Scan parquet 
+Output [2]: [intensite#3, patient_id#7]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+PartitionFilters: [isnotnull(patient_id#7)]
+ReadSchema: struct<intensite:float>
+
+(2) ColumnarToRow [codegen id : 2]
+Input [2]: [intensite#3, patient_id#7]
+
+(3) Scan parquet 
+Output [2]: [patient_id#8, site#9]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/patients]
+PushedFilters: [IsNotNull(patient_id)]
+ReadSchema: struct<patient_id:string,site:string>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [2]: [patient_id#8, site#9]
+
+(5) Filter [codegen id : 1]
+Input [2]: [patient_id#8, site#9]
+Condition : isnotnull(patient_id#8)
+
+(6) BroadcastExchange
+Input [2]: [patient_id#8, site#9]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=138]
+
+(7) BroadcastQueryStage
+Output [2]: [patient_id#8, site#9]
+Arguments: 0
+
+(8) BroadcastHashJoin [codegen id : 2]
+Left keys [1]: [patient_id#7]
+Right keys [1]: [patient_id#8]
+Join type: Inner
+Join condition: None
+
+(9) Project [codegen id : 2]
+Output [2]: [intensite#3, site#9]
+Input [4]: [intensite#3, patient_id#7, patient_id#8, site#9]
+
+(10) HashAggregate [codegen id : 2]
+Input [2]: [intensite#3, site#9]
+Keys [1]: [site#9]
+Functions [2]: [partial_count(1), partial_avg(intensite#3)]
+Aggregate Attributes [3]: [count#51L, sum#52, count#53L]
+Results [4]: [site#9, count#54L, sum#55, count#56L]
+
+(11) Exchange
+Input [4]: [site#9, count#54L, sum#55, count#56L]
+Arguments: hashpartitioning(site#9, 16), ENSURE_REQUIREMENTS, [plan_id=188]
+
+(12) ShuffleQueryStage
+Output [4]: [site#9, count#54L, sum#55, count#56L]
+Arguments: 1
+
+(13) AQEShuffleRead
+Input [4]: [site#9, count#54L, sum#55, count#56L]
+Arguments: coalesced
+
+(14) HashAggregate [codegen id : 3]
+Input [4]: [site#9, count#54L, sum#55, count#56L]
+Keys [1]: [site#9]
+Functions [2]: [count(1), avg(intensite#3)]
+Aggregate Attributes [2]: [count(1)#49L, avg(intensite#3)#50]
+Results [3]: [site#9, count(1)#49L AS n#38L, avg(intensite#3)#50 AS moyenne#39]
+
+(15) ResultQueryStage
+Output [3]: [site#9, n#38L, moyenne#39]
+Arguments: 2
+
+(16) Filter
+Input [2]: [patient_id#8, site#9]
+Condition : isnotnull(patient_id#8)
+
+(17) BroadcastExchange
+Input [2]: [patient_id#8, site#9]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=111]
+
+(18) BroadcastHashJoin
+Left keys [1]: [patient_id#7]
+Right keys [1]: [patient_id#8]
+Join type: Inner
+Join condition: None
+
+(19) Project
+Output [2]: [intensite#3, site#9]
+Input [4]: [intensite#3, patient_id#7, patient_id#8, site#9]
+
+(20) HashAggregate
+Input [2]: [intensite#3, site#9]
+Keys [1]: [site#9]
+Functions [2]: [partial_count(1), partial_avg(intensite#3)]
+Aggregate Attributes [3]: [count#51L, sum#52, count#53L]
+Results [4]: [site#9, count#54L, sum#55, count#56L]
+
+(21) Exchange
+Input [4]: [site#9, count#54L, sum#55, count#56L]
+Arguments: hashpartitioning(site#9, 16), ENSURE_REQUIREMENTS, [plan_id=116]
+
+(22) HashAggregate
+Input [4]: [site#9, count#54L, sum#55, count#56L]
+Keys [1]: [site#9]
+Functions [2]: [count(1), avg(intensite#3)]
+Aggregate Attributes [2]: [count(1)#49L, avg(intensite#3)#50]
+Results [3]: [site#9, count(1)#49L AS n#38L, avg(intensite#3)#50 AS moyenne#39]
+
+(23) AdaptiveSparkPlan
+Output [3]: [site#9, n#38L, moyenne#39]
+Arguments: isFinalPlan=true
+
+

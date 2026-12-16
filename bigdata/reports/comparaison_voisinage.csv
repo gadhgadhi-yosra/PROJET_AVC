@@ -1,0 +1,6 @@
+methode,n_patients,duree_mediane_s,durees_s,exchange,sort,window,sort_merge_join,broadcast_join,hash_aggregate,generate,n,total_voisins,somme_moy6,plan
+"fenetres, 6 voisins",10,7.4,10.8 / 7.4 / 6.5,3,3,3,0,0,0,0,2001820,11725604,12177.4,voisinage_fenetres_6_voisins.txt
+"explode + jointure, 6 voisins",10,5.8,6.2 / 5.7 / 5.8,2,2,0,1,0,2,1,2001820,11725604,12177.4,voisinage_explode_jointure_6_voisins.txt
+"6 jointures successives, 6 voisins",10,13.5,14.1 / 13.5 / 10.2,7,7,0,6,0,0,0,2001820,11725604,12177.4,voisinage_6_jointures_successives_6_voisins.txt
+"fenetres, 6 + 12 voisins",10,6.9,6.9 / 7.1 / 5.6,3,3,3,0,0,0,0,2001820,11725604,12177.4,voisinage_fenetres_6_12_voisins.txt
+"explode + jointure, 6 + 12 voisins",10,7.2,7.2,2,2,0,1,0,2,1,2001820,11725604,12177.4,voisinage_explode_jointure_6_12_voisins.txt

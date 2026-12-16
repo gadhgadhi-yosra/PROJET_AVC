@@ -1,0 +1,17 @@
+experience,variante,duree_mediane_s,durees_s,taches,meme_resultat,exchange,sort,window,sort_merge_join,broadcast_join,hash_aggregate,generate,plan,commentaire
+jointure,broadcast,1.14,1.91 / 1.14 / 1.01,18.0,True,2,0,0,0,1.0,2.0,0.0,avance_jointure_broadcast.txt,indice F.broadcast
+jointure,sort_merge,2.99,3.26 / 2.56 / 2.99,50.0,True,3,2,0,1,0.0,2.0,0.0,avance_jointure_sort_merge.txt,diffusion désactivée (seuils à -1)
+aqe,aqe_active,1.31,2.68 / 1.31 / 1.30,27.0,True,2,0,0,0,0.0,4.0,0.0,avance_aqe_aqe_active.txt,"200 partitions de shuffle, fusion à l'exécution"
+aqe,aqe_inactive,6.3,6.49 / 6.30 / 5.59,408.0,True,2,0,0,0,0.0,4.0,0.0,avance_aqe_aqe_inactive.txt,"200 partitions de shuffle, toutes exécutées"
+elagage,filtre_partition,0.12,0.17 / 0.12 / 0.12,3.0,True,1,0,0,0,0.0,2.0,0.0,avance_elagage_filtre_partition.txt,PartitionFilters dans le plan
+elagage,filtre_mixte,0.25,0.40 / 0.19 / 0.25,17.0,True,1,0,0,0,0.0,2.0,0.0,avance_elagage_filtre_mixte.txt,patient_id = p OR x < 0 : pas d'élagage
+udf,native,0.34,0.44 / 0.34 / 0.23,17.0,True,1,0,0,0,0.0,2.0,0.0,avance_udf_native.txt,"expression Catalyst, sans Python"
+udf,pandas_udf,9.64,11.35 / 9.64 / 9.37,17.0,True,1,0,0,0,0.0,2.0,0.0,avance_udf_pandas_udf.txt,"lots Arrow, calcul vectorisé numpy"
+udf,udf_python,12.42,13.07 / 12.19 / 12.42,17.0,True,1,0,0,0,0.0,2.0,0.0,avance_udf_udf_python.txt,"une ligne à la fois, sérialisation pickle"
+fenetres,"plan des features complètes, sans cache",,,,,22,8,6,1,8.0,12.0,0.0,features_complet.txt,3 fenêtres (une par axe) dans chaque branche de la symétrie
+fenetres,"plan des features complètes, voisinage en cache",,,,,8,2,0,1,4.0,4.0,0.0,features_complet_cache.txt,"3 fenêtres calculées une fois, dans le sous-plan en cache"
+fenetres,"fenetres, 6 voisins",7.4,10.8 / 7.4 / 6.5,,,3,3,3,0,,,,voisinage_fenetres_6_voisins.txt,"comparaison du voisinage, 10 patients"
+fenetres,"explode + jointure, 6 voisins",5.8,6.2 / 5.7 / 5.8,,,2,2,0,1,,,,voisinage_explode_jointure_6_voisins.txt,"comparaison du voisinage, 10 patients"
+fenetres,"6 jointures successives, 6 voisins",13.5,14.1 / 13.5 / 10.2,,,7,7,0,6,,,,voisinage_6_jointures_successives_6_voisins.txt,"comparaison du voisinage, 10 patients"
+fenetres,"fenetres, 6 + 12 voisins",6.9,6.9 / 7.1 / 5.6,,,3,3,3,0,,,,voisinage_fenetres_6_12_voisins.txt,"comparaison du voisinage, 10 patients"
+fenetres,"explode + jointure, 6 + 12 voisins",7.2,7.2,,,2,2,0,1,,,,voisinage_explode_jointure_6_12_voisins.txt,"comparaison du voisinage, 10 patients"

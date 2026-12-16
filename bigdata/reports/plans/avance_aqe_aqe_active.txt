@@ -1,0 +1,132 @@
+== Physical Plan ==
+AdaptiveSparkPlan (20)
++- == Final Plan ==
+   ResultQueryStage (13)
+   +- * HashAggregate (12)
+      +- AQEShuffleRead (11), coalesced
+         +- ShuffleQueryStage (10), Statistics(sizeInBytes=1920.0 B, rowCount=40)
+            +- Exchange (9)
+               +- * HashAggregate (8)
+                  +- * HashAggregate (7)
+                     +- AQEShuffleRead (6), coalesced
+                        +- ShuffleQueryStage (5), Statistics(sizeInBytes=166.6 KiB, rowCount=3.05E+3)
+                           +- Exchange (4)
+                              +- * HashAggregate (3)
+                                 +- * ColumnarToRow (2)
+                                    +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (19)
+   +- Exchange (18)
+      +- HashAggregate (17)
+         +- HashAggregate (16)
+            +- Exchange (15)
+               +- HashAggregate (14)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [z#2, intensite#3, patient_id#7]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+ReadSchema: struct<z:int,intensite:float>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [z#2, intensite#3, patient_id#7]
+
+(3) HashAggregate [codegen id : 1]
+Input [3]: [z#2, intensite#3, patient_id#7]
+Keys [2]: [patient_id#7, z#2]
+Functions [1]: [partial_avg(intensite#3)]
+Aggregate Attributes [2]: [sum#207, count#208L]
+Results [4]: [patient_id#7, z#2, sum#209, count#210L]
+
+(4) Exchange
+Input [4]: [patient_id#7, z#2, sum#209, count#210L]
+Arguments: hashpartitioning(patient_id#7, z#2, 200), ENSURE_REQUIREMENTS, [plan_id=1130]
+
+(5) ShuffleQueryStage
+Output [4]: [patient_id#7, z#2, sum#209, count#210L]
+Arguments: 0
+
+(6) AQEShuffleRead
+Input [4]: [patient_id#7, z#2, sum#209, count#210L]
+Arguments: coalesced
+
+(7) HashAggregate [codegen id : 2]
+Input [4]: [patient_id#7, z#2, sum#209, count#210L]
+Keys [2]: [patient_id#7, z#2]
+Functions [1]: [avg(intensite#3)]
+Aggregate Attributes [1]: [avg(intensite#3)#197]
+Results [2]: [patient_id#7, avg(intensite#3)#197 AS m#188]
+
+(8) HashAggregate [codegen id : 2]
+Input [2]: [patient_id#7, m#188]
+Keys [1]: [patient_id#7]
+Functions [1]: [partial_avg(m#188)]
+Aggregate Attributes [2]: [sum#203, count#204L]
+Results [3]: [patient_id#7, sum#205, count#206L]
+
+(9) Exchange
+Input [3]: [patient_id#7, sum#205, count#206L]
+Arguments: hashpartitioning(patient_id#7, 200), ENSURE_REQUIREMENTS, [plan_id=1165]
+
+(10) ShuffleQueryStage
+Output [3]: [patient_id#7, sum#205, count#206L]
+Arguments: 1
+
+(11) AQEShuffleRead
+Input [3]: [patient_id#7, sum#205, count#206L]
+Arguments: coalesced
+
+(12) HashAggregate [codegen id : 3]
+Input [3]: [patient_id#7, sum#205, count#206L]
+Keys [1]: [patient_id#7]
+Functions [1]: [avg(m#188)]
+Aggregate Attributes [1]: [avg(m#188)#202]
+Results [2]: [patient_id#7, round(avg(m#188)#202, 3) AS moyenne_coupes#198]
+
+(13) ResultQueryStage
+Output [2]: [patient_id#7, moyenne_coupes#198]
+Arguments: 2
+
+(14) HashAggregate
+Input [3]: [z#2, intensite#3, patient_id#7]
+Keys [2]: [patient_id#7, z#2]
+Functions [1]: [partial_avg(intensite#3)]
+Aggregate Attributes [2]: [sum#207, count#208L]
+Results [4]: [patient_id#7, z#2, sum#209, count#210L]
+
+(15) Exchange
+Input [4]: [patient_id#7, z#2, sum#209, count#210L]
+Arguments: hashpartitioning(patient_id#7, z#2, 200), ENSURE_REQUIREMENTS, [plan_id=1106]
+
+(16) HashAggregate
+Input [4]: [patient_id#7, z#2, sum#209, count#210L]
+Keys [2]: [patient_id#7, z#2]
+Functions [1]: [avg(intensite#3)]
+Aggregate Attributes [1]: [avg(intensite#3)#197]
+Results [2]: [patient_id#7, avg(intensite#3)#197 AS m#188]
+
+(17) HashAggregate
+Input [2]: [patient_id#7, m#188]
+Keys [1]: [patient_id#7]
+Functions [1]: [partial_avg(m#188)]
+Aggregate Attributes [2]: [sum#203, count#204L]
+Results [3]: [patient_id#7, sum#205, count#206L]
+
+(18) Exchange
+Input [3]: [patient_id#7, sum#205, count#206L]
+Arguments: hashpartitioning(patient_id#7, 200), ENSURE_REQUIREMENTS, [plan_id=1110]
+
+(19) HashAggregate
+Input [3]: [patient_id#7, sum#205, count#206L]
+Keys [1]: [patient_id#7]
+Functions [1]: [avg(m#188)]
+Aggregate Attributes [1]: [avg(m#188)#202]
+Results [2]: [patient_id#7, round(avg(m#188)#202, 3) AS moyenne_coupes#198]
+
+(20) AdaptiveSparkPlan
+Output [2]: [patient_id#7, moyenne_coupes#198]
+Arguments: isFinalPlan=true
+
+

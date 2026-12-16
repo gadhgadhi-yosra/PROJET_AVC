@@ -1,0 +1,53 @@
+{
+  "n_blocs": 7931189,
+  "n_blocs_lesion": 159565,
+  "pct_lesion": 2.012,
+  "ratio_sain_lesion": 48.7,
+  "vol_lesion_ml_median": 9.66,
+  "classes_taille": [
+    {
+      "classe": "1. < 1 mL",
+      "n_patients": 9,
+      "min_ml": 0.03,
+      "max_ml": 0.97
+    },
+    {
+      "classe": "2. 1-10 mL",
+      "n_patients": 12,
+      "min_ml": 1.12,
+      "max_ml": 9.92
+    },
+    {
+      "classe": "3. 10-50 mL",
+      "n_patients": 14,
+      "min_ml": 12.27,
+      "max_ml": 47.33
+    },
+    {
+      "classe": "4. >= 50 mL",
+      "n_patients": 5,
+      "min_ml": 80.53,
+      "max_ml": 289.69
+    }
+  ],
+  "mediane_intensite_min": 43.8,
+  "mediane_intensite_max": 2540.3,
+  "facteur_medianes": 58.1,
+  "inter_intra_brut": 1.752,
+  "inter_intra_zscore": 0.056,
+  "z_moyen_par_label": [
+    {
+      "label": 0,
+      "z_moyen": 0.011
+    },
+    {
+      "label": 1,
+      "z_moyen": -0.514
+    }
+  ],
+  "centres_histogrammes": [
+    "R009",
+    "SOOP",
+    "R003"
+  ]
+}
