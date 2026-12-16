@@ -1,0 +1,14 @@
+,sain,lesion
+int_norm,0.009,-0.564
+moy6,0.015,-0.53
+std6,0.389,0.302
+contraste6,-0.006,-0.033
+moy_r2,0.018,-0.505
+contraste_r2,-0.009,-0.059
+n_voisins,5.857,5.994
+asym,0.017,-1.106
+asym_moy6,0.017,-1.063
+pos_lateral,0.38,0.505
+pos_ap,0.462,0.472
+pos_is,0.532,0.597
+frac_cerveau,0.986,0.997

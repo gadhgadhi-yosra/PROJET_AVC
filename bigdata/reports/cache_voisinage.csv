@@ -1,0 +1,3 @@
+variante,duree_mediane_s,durees_s,taches,window_plan_execute,window_hors_cache,reused_exchange,exchange_hors_cache,meme_resultat,plan
+sans cache,45.6,45.6 / 46.4 / 42.6,382,6,6,4,13,True,features_execute_sans_cache.txt
+voisinage en cache (MEMORY_AND_DISK),36.6,39.4 / 36.6 / 36.5,616,3,0,1,1,True,features_execute_avec_cache.txt

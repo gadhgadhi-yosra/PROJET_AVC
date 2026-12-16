@@ -1,0 +1,286 @@
+== Physical Plan ==
+AdaptiveSparkPlan (44)
++- Project (43)
+   +- Project (42)
+      +- SortMergeJoin LeftOuter (41)
+         :- Sort (30)
+         :  +- Exchange (29)
+         :     +- InMemoryTableScan (1)
+         :           +- InMemoryRelation (2)
+         :                 +- AdaptiveSparkPlan (28)
+                              +- == Final Plan ==
+                                 ResultQueryStage (18)
+                                 +- * Project (17)
+                                    +- * BroadcastHashJoin Inner BuildRight (16)
+                                       :- * ColumnarToRow (4)
+                                       :  +- Scan parquet  (3)
+                                       +- BroadcastQueryStage (15), Statistics(sizeInBytes=16.0 MiB, rowCount=40)
+                                          +- BroadcastExchange (14)
+                                             +- * HashAggregate (13)
+                                                +- AQEShuffleRead (12), coalesced
+                                                   +- ShuffleQueryStage (11), Statistics(sizeInBytes=2.8 KiB, rowCount=40)
+                                                      +- Exchange (10)
+                                                         +- * HashAggregate (9)
+                                                            +- * Project (8)
+                                                               +- * Filter (7)
+                                                                  +- * ColumnarToRow (6)
+                                                                     +- Scan parquet  (5)
+                              +- == Initial Plan ==
+                                 Project (27)
+                                 +- BroadcastHashJoin Inner BuildRight (26)
+                                    :- Scan parquet  (19)
+                                    +- BroadcastExchange (25)
+                                       +- HashAggregate (24)
+                                          +- Exchange (23)
+                                             +- HashAggregate (22)
+                                                +- Project (21)
+                                                   +- Filter (20)
+                                                      +- Scan parquet  (5)
+         +- Sort (40)
+            +- HashAggregate (39)
+               +- Exchange (38)
+                  +- HashAggregate (37)
+                     +- Project (36)
+                        +- Filter (35)
+                           +- Generate (34)
+                              +- Filter (33)
+                                 +- InMemoryTableScan (31)
+                                       +- InMemoryRelation (32)
+                                             +- AdaptiveSparkPlan (28)
+                                                +- == Final Plan ==
+                                                   ResultQueryStage (18)
+                                                   +- * Project (17)
+                                                      +- * BroadcastHashJoin Inner BuildRight (16)
+                                                         :- * ColumnarToRow (4)
+                                                         :  +- Scan parquet  (3)
+                                                         +- BroadcastQueryStage (15), Statistics(sizeInBytes=16.0 MiB, rowCount=40)
+                                                            +- BroadcastExchange (14)
+                                                               +- * HashAggregate (13)
+                                                                  +- AQEShuffleRead (12), coalesced
+                                                                     +- ShuffleQueryStage (11), Statistics(sizeInBytes=2.8 KiB, rowCount=40)
+                                                                        +- Exchange (10)
+                                                                           +- * HashAggregate (9)
+                                                                              +- * Project (8)
+                                                                                 +- * Filter (7)
+                                                                                    +- * ColumnarToRow (6)
+                                                                                       +- Scan parquet  (5)
+                                                +- == Initial Plan ==
+                                                   Project (27)
+                                                   +- BroadcastHashJoin Inner BuildRight (26)
+                                                      :- Scan parquet  (19)
+                                                      +- BroadcastExchange (25)
+                                                         +- HashAggregate (24)
+                                                            +- Exchange (23)
+                                                               +- HashAggregate (22)
+                                                                  +- Project (21)
+                                                                     +- Filter (20)
+                                                                        +- Scan parquet  (5)
+
+
+(1) InMemoryTableScan
+Output [5]: [patient_id#7, x#0, y#1, z#2, int_norm#94]
+Arguments: [patient_id#7, x#0, y#1, z#2, int_norm#94]
+
+(2) InMemoryRelation
+Arguments: [patient_id#7, x#0, y#1, z#2, int_norm#94], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) Scan parquet 
+Output [5]: [x#0, y#1, z#2, intensite#3, patient_id#7]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+PartitionFilters: [isnotnull(patient_id#7), dynamicpruningexpression(patient_id#7 IN dynamicpruning#95)]
+ReadSchema: struct<x:int,y:int,z:int,intensite:float>
+
+(4) ColumnarToRow [codegen id : 3]
+Input [5]: [x#0, y#1, z#2, intensite#3, patient_id#7]
+
+(5) Scan parquet 
+Output [3]: [intensite#72, frac_cerveau#73, patient_id#76]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+PartitionFilters: [isnotnull(patient_id#76)]
+PushedFilters: [IsNotNull(frac_cerveau), IsNotNull(intensite), GreaterThanOrEqual(frac_cerveau,0.5), GreaterThan(intensite,0.0)]
+ReadSchema: struct<intensite:float,frac_cerveau:float>
+
+(6) ColumnarToRow [codegen id : 1]
+Input [3]: [intensite#72, frac_cerveau#73, patient_id#76]
+
+(7) Filter [codegen id : 1]
+Input [3]: [intensite#72, frac_cerveau#73, patient_id#76]
+Condition : (((isnotnull(frac_cerveau#73) AND isnotnull(intensite#72)) AND (frac_cerveau#73 >= 0.5)) AND (intensite#72 > 0.0))
+
+(8) Project [codegen id : 1]
+Output [2]: [intensite#72, patient_id#76]
+Input [3]: [intensite#72, frac_cerveau#73, patient_id#76]
+
+(9) HashAggregate [codegen id : 1]
+Input [2]: [intensite#72, patient_id#76]
+Keys [1]: [patient_id#76]
+Functions [2]: [partial_avg(intensite#72), partial_stddev(cast(intensite#72 as double))]
+Aggregate Attributes [5]: [sum#112, count#113L, n#77, avg#78, m2#79]
+Results [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+
+(10) Exchange
+Input [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+Arguments: hashpartitioning(patient_id#76, 16), ENSURE_REQUIREMENTS, [plan_id=93]
+
+(11) ShuffleQueryStage
+Output [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+Arguments: 0
+
+(12) AQEShuffleRead
+Input [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+Arguments: coalesced
+
+(13) HashAggregate [codegen id : 2]
+Input [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+Keys [1]: [patient_id#76]
+Functions [2]: [avg(intensite#72), stddev(cast(intensite#72 as double))]
+Aggregate Attributes [2]: [avg(intensite#72)#35, stddev(cast(intensite#72 as double))#44]
+Results [3]: [patient_id#76, avg(intensite#72)#35 AS mu#25, stddev(cast(intensite#72 as double))#44 AS sigma#26]
+
+(14) BroadcastExchange
+Input [3]: [patient_id#76, mu#25, sigma#26]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=136]
+
+(15) BroadcastQueryStage
+Output [3]: [patient_id#76, mu#25, sigma#26]
+Arguments: 1
+
+(16) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [patient_id#7]
+Right keys [1]: [patient_id#76]
+Join type: Inner
+Join condition: None
+
+(17) Project [codegen id : 3]
+Output [5]: [patient_id#7, x#0, y#1, z#2, cast(((cast(intensite#3 as double) - mu#25) / sigma#26) as float) AS int_norm#94]
+Input [8]: [x#0, y#1, z#2, intensite#3, patient_id#7, patient_id#76, mu#25, sigma#26]
+
+(18) ResultQueryStage
+Output [5]: [patient_id#7, x#0, y#1, z#2, int_norm#94]
+Arguments: 2
+
+(19) Scan parquet 
+Output [5]: [x#0, y#1, z#2, intensite#3, patient_id#7]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+PartitionFilters: [isnotnull(patient_id#7), dynamicpruningexpression(patient_id#7 IN dynamicpruning#95)]
+ReadSchema: struct<x:int,y:int,z:int,intensite:float>
+
+(20) Filter
+Input [3]: [intensite#72, frac_cerveau#73, patient_id#76]
+Condition : (((isnotnull(frac_cerveau#73) AND isnotnull(intensite#72)) AND (frac_cerveau#73 >= 0.5)) AND (intensite#72 > 0.0))
+
+(21) Project
+Output [2]: [intensite#72, patient_id#76]
+Input [3]: [intensite#72, frac_cerveau#73, patient_id#76]
+
+(22) HashAggregate
+Input [2]: [intensite#72, patient_id#76]
+Keys [1]: [patient_id#76]
+Functions [2]: [partial_avg(intensite#72), partial_stddev(cast(intensite#72 as double))]
+Aggregate Attributes [5]: [sum#112, count#113L, n#77, avg#78, m2#79]
+Results [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+
+(23) Exchange
+Input [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+Arguments: hashpartitioning(patient_id#76, 16), ENSURE_REQUIREMENTS, [plan_id=43]
+
+(24) HashAggregate
+Input [6]: [patient_id#76, sum#114, count#115L, n#82, avg#83, m2#84]
+Keys [1]: [patient_id#76]
+Functions [2]: [avg(intensite#72), stddev(cast(intensite#72 as double))]
+Aggregate Attributes [2]: [avg(intensite#72)#35, stddev(cast(intensite#72 as double))#44]
+Results [3]: [patient_id#76, avg(intensite#72)#35 AS mu#25, stddev(cast(intensite#72 as double))#44 AS sigma#26]
+
+(25) BroadcastExchange
+Input [3]: [patient_id#76, mu#25, sigma#26]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=46]
+
+(26) BroadcastHashJoin
+Left keys [1]: [patient_id#7]
+Right keys [1]: [patient_id#76]
+Join type: Inner
+Join condition: None
+
+(27) Project
+Output [5]: [patient_id#7, x#0, y#1, z#2, cast(((cast(intensite#3 as double) - mu#25) / sigma#26) as float) AS int_norm#94]
+Input [8]: [x#0, y#1, z#2, intensite#3, patient_id#7, patient_id#76, mu#25, sigma#26]
+
+(28) AdaptiveSparkPlan
+Output [5]: [patient_id#7, x#0, y#1, z#2, int_norm#94]
+Arguments: isFinalPlan=true
+
+(29) Exchange
+Input [5]: [patient_id#7, x#0, y#1, z#2, int_norm#94]
+Arguments: hashpartitioning(patient_id#7, x#0, y#1, z#2, 16), ENSURE_REQUIREMENTS, [plan_id=1216]
+
+(30) Sort
+Input [5]: [patient_id#7, x#0, y#1, z#2, int_norm#94]
+Arguments: [patient_id#7 ASC NULLS FIRST, x#0 ASC NULLS FIRST, y#1 ASC NULLS FIRST, z#2 ASC NULLS FIRST], false, 0
+
+(31) InMemoryTableScan
+Output [5]: [patient_id#828, x#821, y#822, z#823, int_norm#847]
+Arguments: [patient_id#828, x#821, y#822, z#823, int_norm#847], [isnotnull(patient_id#828)]
+
+(32) InMemoryRelation
+Arguments: [patient_id#828, x#821, y#822, z#823, int_norm#847], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(33) Filter
+Input [5]: [patient_id#828, x#821, y#822, z#823, int_norm#847]
+Condition : isnotnull(patient_id#828)
+
+(34) Generate
+Input [5]: [patient_id#828, x#821, y#822, z#823, int_norm#847]
+Arguments: explode(array(struct(cx, (x#821 + -1), cy, y#822, cz, z#823), struct(cx, (x#821 + 1), cy, y#822, cz, z#823), struct(cx, x#821, cy, (y#822 + -1), cz, z#823), struct(cx, x#821, cy, (y#822 + 1), cz, z#823), struct(cx, x#821, cy, y#822, cz, (z#823 + -1)), struct(cx, x#821, cy, y#822, cz, (z#823 + 1)))), [patient_id#828, int_norm#847], false, [c#802]
+
+(35) Filter
+Input [3]: [patient_id#828, int_norm#847, c#802]
+Condition : ((isnotnull(c#802.cx) AND isnotnull(c#802.cy)) AND isnotnull(c#802.cz))
+
+(36) Project
+Output [5]: [patient_id#828, int_norm#847 AS v#801, c#802.cx AS _groupingexpression#994, c#802.cy AS _groupingexpression#995, c#802.cz AS _groupingexpression#996]
+Input [3]: [patient_id#828, int_norm#847, c#802]
+
+(37) HashAggregate
+Input [5]: [patient_id#828, v#801, _groupingexpression#994, _groupingexpression#995, _groupingexpression#996]
+Keys [4]: [patient_id#828, _groupingexpression#994, _groupingexpression#995, _groupingexpression#996]
+Functions [2]: [partial_sum(v#801), partial_count(v#801)]
+Aggregate Attributes [2]: [sum#1047, count#1048L]
+Results [6]: [patient_id#828, _groupingexpression#994, _groupingexpression#995, _groupingexpression#996, sum#1049, count#1050L]
+
+(38) Exchange
+Input [6]: [patient_id#828, _groupingexpression#994, _groupingexpression#995, _groupingexpression#996, sum#1049, count#1050L]
+Arguments: hashpartitioning(patient_id#828, _groupingexpression#994, _groupingexpression#995, _groupingexpression#996, 16), ENSURE_REQUIREMENTS, [plan_id=1212]
+
+(39) HashAggregate
+Input [6]: [patient_id#828, _groupingexpression#994, _groupingexpression#995, _groupingexpression#996, sum#1049, count#1050L]
+Keys [4]: [patient_id#828, _groupingexpression#994, _groupingexpression#995, _groupingexpression#996]
+Functions [2]: [sum(v#801), count(v#801)]
+Aggregate Attributes [2]: [sum(v#801)#818, count(v#801)#819L]
+Results [6]: [patient_id#828, _groupingexpression#994 AS x#803, _groupingexpression#995 AS y#804, _groupingexpression#996 AS z#805, sum(v#801)#818 AS _s6#806, count(v#801)#819L AS n_voisins#807L]
+
+(40) Sort
+Input [6]: [patient_id#828, x#803, y#804, z#805, _s6#806, n_voisins#807L]
+Arguments: [patient_id#828 ASC NULLS FIRST, x#803 ASC NULLS FIRST, y#804 ASC NULLS FIRST, z#805 ASC NULLS FIRST], false, 0
+
+(41) SortMergeJoin
+Left keys [4]: [patient_id#7, x#0, y#1, z#2]
+Right keys [4]: [patient_id#828, x#803, y#804, z#805]
+Join type: LeftOuter
+Join condition: None
+
+(42) Project
+Output [3]: [int_norm#94, _s6#806, cast(coalesce(n_voisins#807L, 0) as int) AS n_voisins#858]
+Input [11]: [patient_id#7, x#0, y#1, z#2, int_norm#94, patient_id#828, x#803, y#804, z#805, _s6#806, n_voisins#807L]
+
+(43) Project
+Output [2]: [cast(CASE WHEN (n_voisins#858 > 0) THEN (_s6#806 / cast(n_voisins#858 as double)) ELSE cast(int_norm#94 as double) END as float) AS moy6#859, n_voisins#858]
+Input [3]: [int_norm#94, _s6#806, n_voisins#858]
+
+(44) AdaptiveSparkPlan
+Output [2]: [moy6#859, n_voisins#858]
+Arguments: isFinalPlan=false
+
+

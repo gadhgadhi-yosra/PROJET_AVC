@@ -1,0 +1,4 @@
+jeu,patients,blocs,blocs_lesion,pct_lesion
+train avant sous-échantillonnage,27,5229785,117606,2.25
+train après sous-échantillonnage,27,471152,117606,24.96
+test (non modifié),13,2701404,41959,1.55

@@ -1,0 +1,13 @@
+# Réglages du tableau de bord (streamlit run dashboard/app.py, lancé depuis bigdata/)
+[theme]
+base = "light"
+primaryColor = "#2f6b9a"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f3f5f8"
+textColor = "#1f2933"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+address = "localhost"   # accessible seulement depuis ce PC

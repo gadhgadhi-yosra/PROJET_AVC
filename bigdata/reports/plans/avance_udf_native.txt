@@ -1,0 +1,85 @@
+== Physical Plan ==
+AdaptiveSparkPlan (13)
++- == Final Plan ==
+   ResultQueryStage (8)
+   +- * HashAggregate (7)
+      +- ShuffleQueryStage (6), Statistics(sizeInBytes=192.0 B, rowCount=8)
+         +- Exchange (5)
+            +- * HashAggregate (4)
+               +- * Project (3)
+                  +- * ColumnarToRow (2)
+                     +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (12)
+   +- Exchange (11)
+      +- HashAggregate (10)
+         +- Project (9)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [intensite#3, patient_id#7]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+ReadSchema: struct<intensite:float>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [intensite#3, patient_id#7]
+
+(3) Project [codegen id : 1]
+Output [1]: [LOG1P(greatest(cast(intensite#3 as double), 0.0)) AS v#485]
+Input [2]: [intensite#3, patient_id#7]
+
+(4) HashAggregate [codegen id : 1]
+Input [1]: [v#485]
+Keys: []
+Functions [2]: [partial_sum(FLOOR((v#485 * 1000.0))), partial_count(v#485)]
+Aggregate Attributes [2]: [sum#491L, count#492L]
+Results [2]: [sum#493L, count#494L]
+
+(5) Exchange
+Input [2]: [sum#493L, count#494L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1915]
+
+(6) ShuffleQueryStage
+Output [2]: [sum#493L, count#494L]
+Arguments: 0
+
+(7) HashAggregate [codegen id : 2]
+Input [2]: [sum#493L, count#494L]
+Keys: []
+Functions [2]: [sum(FLOOR((v#485 * 1000.0))), count(v#485)]
+Aggregate Attributes [2]: [sum(FLOOR((v#485 * 1000.0)))#490L, count(v#485)#489L]
+Results [2]: [sum(FLOOR((v#485 * 1000.0)))#490L AS somme_milliemes#486L, count(v#485)#489L AS n#487L]
+
+(8) ResultQueryStage
+Output [2]: [somme_milliemes#486L, n#487L]
+Arguments: 1
+
+(9) Project
+Output [1]: [LOG1P(greatest(cast(intensite#3 as double), 0.0)) AS v#485]
+Input [2]: [intensite#3, patient_id#7]
+
+(10) HashAggregate
+Input [1]: [v#485]
+Keys: []
+Functions [2]: [partial_sum(FLOOR((v#485 * 1000.0))), partial_count(v#485)]
+Aggregate Attributes [2]: [sum#491L, count#492L]
+Results [2]: [sum#493L, count#494L]
+
+(11) Exchange
+Input [2]: [sum#493L, count#494L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1898]
+
+(12) HashAggregate
+Input [2]: [sum#493L, count#494L]
+Keys: []
+Functions [2]: [sum(FLOOR((v#485 * 1000.0))), count(v#485)]
+Aggregate Attributes [2]: [sum(FLOOR((v#485 * 1000.0)))#490L, count(v#485)#489L]
+Results [2]: [sum(FLOOR((v#485 * 1000.0)))#490L AS somme_milliemes#486L, count(v#485)#489L AS n#487L]
+
+(13) AdaptiveSparkPlan
+Output [2]: [somme_milliemes#486L, n#487L]
+Arguments: isFinalPlan=true
+
+

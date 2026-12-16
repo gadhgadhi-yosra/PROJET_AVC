@@ -1,0 +1,105 @@
+== Physical Plan ==
+AdaptiveSparkPlan (17)
++- == Final Plan ==
+   ResultQueryStage (10)
+   +- * HashAggregate (9)
+      +- ShuffleQueryStage (8), Statistics(sizeInBytes=192.0 B, rowCount=8)
+         +- Exchange (7)
+            +- * HashAggregate (6)
+               +- * Project (5)
+                  +- ArrowEvalPython (4)
+                     +- * Project (3)
+                        +- * ColumnarToRow (2)
+                           +- Scan parquet  (1)
++- == Initial Plan ==
+   HashAggregate (16)
+   +- Exchange (15)
+      +- HashAggregate (14)
+         +- Project (13)
+            +- ArrowEvalPython (12)
+               +- Project (11)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [intensite#3, patient_id#7]
+Batched: true
+Location: InMemoryFileIndex [file:/C:/Users/Anas/Desktop/bureau/fayfa/tek-up_3/PROJET_AVC/bigdata/data/voxels]
+ReadSchema: struct<intensite:float>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [2]: [intensite#3, patient_id#7]
+
+(3) Project [codegen id : 1]
+Output [1]: [intensite#3]
+Input [2]: [intensite#3, patient_id#7]
+
+(4) ArrowEvalPython
+Input [1]: [intensite#3]
+Arguments: [_log1p_pandas(cast(intensite#3 as double))#499], [pythonUDF0#506], 200
+
+(5) Project [codegen id : 2]
+Output [1]: [pythonUDF0#506 AS v#500]
+Input [2]: [intensite#3, pythonUDF0#506]
+
+(6) HashAggregate [codegen id : 2]
+Input [1]: [v#500]
+Keys: []
+Functions [2]: [partial_sum(FLOOR((v#500 * 1000.0))), partial_count(v#500)]
+Aggregate Attributes [2]: [sum#507L, count#508L]
+Results [2]: [sum#509L, count#510L]
+
+(7) Exchange
+Input [2]: [sum#509L, count#510L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1979]
+
+(8) ShuffleQueryStage
+Output [2]: [sum#509L, count#510L]
+Arguments: 0
+
+(9) HashAggregate [codegen id : 3]
+Input [2]: [sum#509L, count#510L]
+Keys: []
+Functions [2]: [sum(FLOOR((v#500 * 1000.0))), count(v#500)]
+Aggregate Attributes [2]: [sum(FLOOR((v#500 * 1000.0)))#505L, count(v#500)#504L]
+Results [2]: [sum(FLOOR((v#500 * 1000.0)))#505L AS somme_milliemes#501L, count(v#500)#504L AS n#502L]
+
+(10) ResultQueryStage
+Output [2]: [somme_milliemes#501L, n#502L]
+Arguments: 1
+
+(11) Project
+Output [1]: [intensite#3]
+Input [2]: [intensite#3, patient_id#7]
+
+(12) ArrowEvalPython
+Input [1]: [intensite#3]
+Arguments: [_log1p_pandas(cast(intensite#3 as double))#499], [pythonUDF0#506], 200
+
+(13) Project
+Output [1]: [pythonUDF0#506 AS v#500]
+Input [2]: [intensite#3, pythonUDF0#506]
+
+(14) HashAggregate
+Input [1]: [v#500]
+Keys: []
+Functions [2]: [partial_sum(FLOOR((v#500 * 1000.0))), partial_count(v#500)]
+Aggregate Attributes [2]: [sum#507L, count#508L]
+Results [2]: [sum#509L, count#510L]
+
+(15) Exchange
+Input [2]: [sum#509L, count#510L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=1952]
+
+(16) HashAggregate
+Input [2]: [sum#509L, count#510L]
+Keys: []
+Functions [2]: [sum(FLOOR((v#500 * 1000.0))), count(v#500)]
+Aggregate Attributes [2]: [sum(FLOOR((v#500 * 1000.0)))#505L, count(v#500)#504L]
+Results [2]: [sum(FLOOR((v#500 * 1000.0)))#505L AS somme_milliemes#501L, count(v#500)#504L AS n#502L]
+
+(17) AdaptiveSparkPlan
+Output [2]: [somme_milliemes#501L, n#502L]
+Arguments: isFinalPlan=true
+
+
